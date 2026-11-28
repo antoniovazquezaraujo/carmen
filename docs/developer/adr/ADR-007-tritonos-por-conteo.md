@@ -7,6 +7,7 @@
 - **Relacionado:**
   - `docs/developer/adr/ADR-005-tritonos-modulacion.md` (anclaje por tritono)
   - `docs/developer/adr/ADR-006-vistas-de-escala.md` (vistas y `COLLAPSE`)
+  - `docs/developer/adr/ADR-008-navegacion-por-span.md` (extensión `SPAN` para el nivel 2)
   - `packages/core/src/tritone-count.ts` (búsqueda pura)
   - `scripts/tritone-lab.html` (laboratorio previo)
   - `docs/user/manual.md` (lenguaje `.mr`)
@@ -30,6 +31,8 @@ La promoción se hizo después de validar el laboratorio con el usuario. El labo
 4. **`KEEP <n>` es 1-based.**
    - Al añadir, `n` es la posición del tritono conservado en el **destino**.
    - Al quitar, `n` es la posición del tritono conservado en el **origen**.
+   - Dicho de forma simétrica: `n` cuenta siempre en la **escala con más
+     tritonos del par**. La extensión `SPAN` de ADR-008 mantiene esta regla.
 5. **Prioridad de la búsqueda:**
    1. conservar el tritono de la posición indicada;
    2. maximizar los tritonos orientados conservados;

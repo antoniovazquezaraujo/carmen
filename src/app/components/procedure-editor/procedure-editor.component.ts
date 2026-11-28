@@ -23,6 +23,12 @@ import {
     VaryOperation
 } from 'src/app/model/operation';
 import { ScaleTypes } from 'src/app/model/scale';
+import {
+    scaleForTritoneSpan,
+    tritoneSpanForScale,
+    TritoneSide,
+    TritoneSpan
+} from 'src/app/model/tritone-span';
 import { VariableContext } from 'src/app/model/variable.context';
 import {
     playModeDescription as playModeDescriptionText,
@@ -46,6 +52,8 @@ interface OperationView {
     fromOrdinal?: number;
     toOrdinal?: number;
     keepPosition?: number;
+    /** `''`, `2`, `3 LEFT`, `3 RIGHT` or `4`. */
+    span?: string;
 }
 
 /**
@@ -200,6 +208,7 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
                 operation.keepPosition = Number.isInteger(operation.keepPosition) && operation.keepPosition! >= 1
                     ? operation.keepPosition
                     : 1;
+                operation.span = operation.span || '';
             } else if (operation.type === OperationType.INVERT_TRITONE) {
                 operation.variableName = '';
             }
@@ -274,6 +283,22 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
         this.availableVariables = buildAvailableVariables(this.playModeNames, this.scaleNames);
     }
 
+    private tritoneTargetForSpan(span?: string): ReturnType<typeof scaleForTritoneSpan> {
+        if (!span) {
+            return null;
+        }
+        const side: TritoneSide | null = span === '3 LEFT'
+            ? 'LEFT'
+            : span === '3 RIGHT'
+                ? 'RIGHT'
+                : null;
+        const value = Number(span === '3 LEFT' || span === '3 RIGHT' ? 3 : span) as TritoneSpan;
+        if (value !== 2 && value !== 3 && value !== 4) {
+            return null;
+        }
+        return scaleForTritoneSpan(value, side);
+    }
+
     private initializeOperationsFromProcedure(): void {
         this.operations = this.procedure.operations.map(operation => {
             if (operation instanceof ModulateOperation) {
@@ -287,19 +312,27 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
                 };
             }
             if (operation instanceof AddTritoneOperation) {
+                const span = operation.targetScale
+                    ? tritoneSpanForScale(operation.targetScale)
+                    : null;
                 return {
                     type: OperationType.ADD_TRITONE,
                     variableName: '',
                     value: 0,
-                    keepPosition: operation.keepPosition
+                    keepPosition: operation.keepPosition,
+                    span: span?.label ?? ''
                 };
             }
             if (operation instanceof RemoveTritoneOperation) {
+                const span = operation.targetScale
+                    ? tritoneSpanForScale(operation.targetScale)
+                    : null;
                 return {
                     type: OperationType.REMOVE_TRITONE,
                     variableName: '',
                     value: 0,
-                    keepPosition: operation.keepPosition
+                    keepPosition: operation.keepPosition,
+                    span: span?.label ?? ''
                 };
             }
             if (operation instanceof InvertTritoneOperation) {
@@ -348,14 +381,20 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
                 const keepPosition = Number.isInteger(operation.keepPosition) && operation.keepPosition! >= 1
                     ? operation.keepPosition!
                     : 1;
-                return new AddTritoneOperation(keepPosition);
+                return new AddTritoneOperation(
+                    keepPosition,
+                    this.tritoneTargetForSpan(operation.span)
+                );
             }
 
             if (operation.type === OperationType.REMOVE_TRITONE) {
                 const keepPosition = Number.isInteger(operation.keepPosition) && operation.keepPosition! >= 1
                     ? operation.keepPosition!
                     : 1;
-                return new RemoveTritoneOperation(keepPosition);
+                return new RemoveTritoneOperation(
+                    keepPosition,
+                    this.tritoneTargetForSpan(operation.span)
+                );
             }
 
             if (operation.type === OperationType.INVERT_TRITONE) {

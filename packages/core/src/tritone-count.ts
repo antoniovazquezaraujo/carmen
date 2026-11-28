@@ -60,7 +60,9 @@ export interface TritoneCountCandidate {
 export type TritoneCountSearchReason =
   | 'OK'
   | 'INVALID_DELTA'
+  | 'INVALID_TARGET_SCALE'
   | 'NO_TARGET_COUNT'
+  | 'TARGET_TRITONE_COUNT_MISMATCH'
   | 'KEEP_POSITION_OUT_OF_RANGE'
   | 'NO_CANDIDATE';
 
@@ -72,6 +74,8 @@ export interface TritoneCountSearch {
   readonly delta: number;
   readonly targetTritoneCount: number;
   readonly keepPosition: number | null;
+  /** Optional destination scale filter (`SPAN` navigation). */
+  readonly targetScale: TritoneCountScaleName | null;
   readonly best: TritoneCountCandidate | null;
   readonly ties: readonly TritoneCountCandidate[];
   readonly candidates: readonly TritoneCountCandidate[];
@@ -258,9 +262,12 @@ function buildCandidate(
 /**
  * Search a target scale/key that adds or removes `delta` tritones.
  *
- * `keepPosition` is 1-based. When adding, it is the position of the preserved
- * tritone in the target. When removing, it is the position of the source
- * tritone that must survive. `null`/`undefined` disables the position filter.
+ * `keepPosition` is 1-based and counts in the scale with more tritones:
+ * the destination when adding, the source when removing. `null`/`undefined`
+ * disables the position filter.
+ *
+ * `targetScale` optionally restricts the destination to one scale. The parser
+ * uses it for `SPAN` navigation; the core only sees a target scale filter.
  *
  * `delta = -1` from WHITE (1 -> 0) and `delta = +1` from BLACK/FULL (5/7
  * tritones) have no parent-scale target and return `NO_TARGET_COUNT`.
@@ -269,13 +276,15 @@ export function findTritoneCountModulation(
   source: TritoneCountScaleName,
   sourceKey: number,
   delta: number,
-  keepPosition?: number | null
+  keepPosition?: number | null,
+  targetScale?: TritoneCountScaleName | null
 ): TritoneCountSearch {
   const normalizedKey = modulo(sourceKey, 12);
   const sourceNotes = orderedNotes(source, normalizedKey);
   const sourceTritones = orderedTritones(source, normalizedKey);
   const targetTritoneCount = sourceTritones.length + delta;
   const position = keepPosition ?? null;
+  const target = targetScale ?? null;
   const base = {
     source,
     sourceKey: normalizedKey,
@@ -283,7 +292,8 @@ export function findTritoneCountModulation(
     sourceTritones,
     delta,
     targetTritoneCount,
-    keepPosition: position
+    keepPosition: position,
+    targetScale: target
   };
 
   if (!Number.isInteger(delta) || delta === 0) {
@@ -293,6 +303,16 @@ export function findTritoneCountModulation(
       ties: [],
       candidates: [],
       reason: 'INVALID_DELTA'
+    };
+  }
+
+  if (target !== null && !TRITONE_COUNT_SCALE_NAMES.includes(target)) {
+    return {
+      ...base,
+      best: null,
+      ties: [],
+      candidates: [],
+      reason: 'INVALID_TARGET_SCALE'
     };
   }
 
@@ -307,6 +327,19 @@ export function findTritoneCountModulation(
       ties: [],
       candidates: [],
       reason: 'NO_TARGET_COUNT'
+    };
+  }
+
+  if (
+    target !== null &&
+    orderedTritones(target, 0).length !== targetTritoneCount
+  ) {
+    return {
+      ...base,
+      best: null,
+      ties: [],
+      candidates: [],
+      reason: 'TARGET_TRITONE_COUNT_MISMATCH'
     };
   }
 
@@ -329,6 +362,9 @@ export function findTritoneCountModulation(
 
   const candidates: TritoneCountCandidate[] = [];
   for (const scale of TRITONE_COUNT_SCALE_NAMES) {
+    if (target !== null && scale !== target) {
+      continue;
+    }
     for (let key = 0; key < 12; key += 1) {
       if (orderedTritones(scale, key).length !== targetTritoneCount) {
         continue;

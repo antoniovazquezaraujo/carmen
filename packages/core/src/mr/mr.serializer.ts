@@ -27,6 +27,7 @@ import { Part } from '../part';
 import { getPlayModeNames, PlayMode } from '../play.mode';
 import { Scale, ScaleTypes } from '../scale';
 import { COLLAPSE_MODE_NAMES, isCollapseMode } from '../scale-view';
+import { tritoneSpanForScale } from '../tritone-span';
 import { DEFAULT_BPM, DEFAULT_REPEATS, MAX_BPM, MIN_BPM, MIN_REPEATS, Song } from '../song';
 import { MrParseError, MrSerializeError } from './mr.errors';
 import { DURATION_PATTERN, escapeMrString, formatName, IDENTIFIER_PATTERN } from './mr.text';
@@ -395,13 +396,29 @@ function formatOperation(operation: BaseOperation, context: string): string {
     if (!Number.isInteger(operation.keepPosition) || operation.keepPosition < 1) {
       throw new MrSerializeError(`ADD TRITONE KEEP requiere una posición entera >= 1 en ${context}`);
     }
-    return `ADD TRITONE KEEP ${operation.keepPosition}`;
+    const span = operation.targetScale
+      ? tritoneSpanForScale(operation.targetScale)
+      : null;
+    if (operation.targetScale && !span) {
+      throw new MrSerializeError(
+        `ADD TRITONE SPAN solo admite BLUE, GREEN, PINK o RED en ${context}: ${String(operation.targetScale)}`
+      );
+    }
+    return `ADD TRITONE KEEP ${operation.keepPosition}${span ? ` SPAN ${span.label}` : ''}`;
   }
   if (operation instanceof RemoveTritoneOperation) {
     if (!Number.isInteger(operation.keepPosition) || operation.keepPosition < 1) {
       throw new MrSerializeError(`REMOVE TRITONE KEEP requiere una posición entera >= 1 en ${context}`);
     }
-    return `REMOVE TRITONE KEEP ${operation.keepPosition}`;
+    const span = operation.targetScale
+      ? tritoneSpanForScale(operation.targetScale)
+      : null;
+    if (operation.targetScale && !span) {
+      throw new MrSerializeError(
+        `REMOVE TRITONE SPAN solo admite BLUE, GREEN, PINK o RED en ${context}: ${String(operation.targetScale)}`
+      );
+    }
+    return `REMOVE TRITONE KEEP ${operation.keepPosition}${span ? ` SPAN ${span.label}` : ''}`;
   }
   if (operation instanceof InvertTritoneOperation) {
     return 'INVERT TRITONE';

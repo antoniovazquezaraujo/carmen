@@ -536,13 +536,26 @@ Un `procedure` es una colección ordenada y reutilizable de operaciones. Su cuer
 | `VARY $variable paso` | Suma `paso` a la variable | entero (puede ser negativo) | `VARY $oct 1` |
 | `ASSIGN $variable valor` | Asigna un valor | número, escala, playmode o string entre comillas | `ASSIGN $mode RANDOM` |
 | `MODULATE <destino> FROM <origen> TO <destino>` | Ancla el tritono actual al tritono destino y cambia escala + `KEY` | nombre de escala y dos ordinales 1-based | `MODULATE BLUE FROM 1 TO 2` |
-| `ADD TRITONE KEEP <posición>` | Añade un tritono conservando la orientación actual | posición 1-based en el destino | `ADD TRITONE KEEP 1` |
-| `REMOVE TRITONE KEEP <posición>` | Quita un tritono conservando el tritono elegido del origen | posición 1-based en el origen | `REMOVE TRITONE KEEP 2` |
+| `ADD TRITONE KEEP <posición> [SPAN <span>]` | Añade un tritono conservando la orientación actual | posición 1-based en la escala grande; span opcional de nivel 2 | `ADD TRITONE KEEP 1 SPAN 3 LEFT` |
+| `REMOVE TRITONE KEEP <posición> [SPAN <span>]` | Quita un tritono conservando el tritono elegido del origen | posición 1-based en la escala grande; span opcional de nivel 2 | `REMOVE TRITONE KEEP 3 SPAN 2` |
 | `INVERT TRITONE` | Conserva escala y vista, mueve `KEY` seis semitonos e invierte cada tritono | — | `INVERT TRITONE` |
 
 `MODULATE` cambia la escala y la `KEY` actuales para el resto de la canción (o hasta el siguiente cambio de escala). Se escribe el ancla, no la key: `FROM` es el ordinal del tritono actual y `TO` el del tritono destino, contados de grave a agudo. La key exacta se deriva de las clases de altura reales; ver ADR-005.
 
-`ADD TRITONE`, `REMOVE TRITONE` e `INVERT TRITONE` también cambian escala/key para el resto de la canción y sobreviven a los overrides de bloque como `MODULATE`. Los tritonos están **orientados por su primera aparición en la escala**: `F–B` y `B–F` no son el mismo objeto. `ADD TRITONE KEEP n` conserva el tritono actual como n-ésimo tritono del destino; `REMOVE TRITONE KEEP n` conserva el n-ésimo tritono del origen. La búsqueda maximiza los tritonos orientados conservados y después minimiza las notas que salen/entran. Ejemplos desde `WHITE` en `D`: `ADD TRITONE KEEP 1` → `RED` en `E`, `ADD TRITONE KEEP 2` → `GREEN` (cambian menos notas que con `RED`), `INVERT TRITONE` → `WHITE` en `G#`.
+`ADD TRITONE`, `REMOVE TRITONE` e `INVERT TRITONE` también cambian escala/key para el resto de la canción y sobreviven a los overrides de bloque como `MODULATE`. Los tritonos están **orientados por su primera aparición en la escala**: `F–B` y `B–F` no son el mismo objeto. La búsqueda maximiza los tritonos orientados conservados y después minimiza las notas que salen/entran. Ejemplos desde `WHITE` en `D`: `ADD TRITONE KEEP 1` → `RED` en `E`, `ADD TRITONE KEEP 2` → `GREEN` (cambian menos notas que con `RED`), `INVERT TRITONE` → `WHITE` en `G#`.
+
+`KEEP n` es 1-based y cuenta en la **escala grande del par**: el destino al añadir, el origen al quitar. Por eso `TONES` → `BLACK` usa `KEEP 1–4` (BLACK tiene cuatro tritonos), no `1–3`.
+
+`SPAN` es opcional y solo se usa al entrar en el **nivel 2** (dos tritonos): `ADD` desde `WHITE` o `REMOVE` desde `TONES`. Elige el destino por la distancia entre sus tritonos:
+
+| `SPAN` | Destino |
+|---|---|
+| `SPAN 2` | `BLUE` |
+| `SPAN 3 LEFT` | `GREEN` |
+| `SPAN 3 RIGHT` | `PINK` |
+| `SPAN 4` | `RED` |
+
+`SPAN 3` exige `LEFT` o `RIGHT`; `SPAN 2` y `SPAN 4` los rechazan. Sin `SPAN`, la búsqueda elige la mejor candidata. Ejemplos: `ADD TRITONE KEEP 1 SPAN 2` desde `WHITE` en `D` → `BLUE` en `Eb`; `ADD TRITONE KEEP 2 SPAN 3 LEFT` → `GREEN` en `D`; `REMOVE TRITONE KEEP 3 SPAN 2` desde `TONES` en `C` → `BLUE` en `C` (limpio); `REMOVE TRITONE KEEP 3 SPAN 3 LEFT` → `GREEN` en `E` (swap). `SPAN` fuera del nivel 2 no tiene efecto: la operación se omite y la escala/key actuales no cambian. Si no pones `SPAN`, la búsqueda elige el destino más apropiado.
 
 `REMOVE TRITONE` desde `WHITE` no tiene efecto: llegar a cero tritonos es una vista, así que usa `COLLAPSE` (por ejemplo `COLLAPSE LOW_HIGH` para llegar a una vista de cinco notas sin tritonos). No hay escala padre con cinco tritonos, así que `ADD TRITONE` desde `BLACK`/`FULL` y `REMOVE TRITONE` desde `FULL` tampoco tienen efecto. `TONES` ↔ `BLACK` cambia el número de tritonos en uno pero solo conserva dos; es un intercambio, no un add/remove limpio.
 

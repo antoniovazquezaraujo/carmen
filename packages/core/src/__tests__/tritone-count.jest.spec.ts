@@ -3,7 +3,8 @@ import {
   formatCandidate,
   invertTritone,
   orderedNotes,
-  orderedTritones
+  orderedTritones,
+  TritoneCountScaleName
 } from '../tritone-count';
 
 describe('tritone-count lab', () => {
@@ -122,6 +123,96 @@ describe('tritone-count lab', () => {
     expect(findTritoneCountModulation('WHITE', 2, 1, 0).reason).toBe(
       'KEEP_POSITION_OUT_OF_RANGE'
     );
+  });
+
+  describe('target-scale filter (SPAN)', () => {
+    it('filters an addition from WHITE to BLUE', () => {
+      const result = findTritoneCountModulation('WHITE', 0, 1, 1, 'BLUE');
+
+      expect(result.reason).toBe('OK');
+      expect(result.targetScale).toBe('BLUE');
+      expect(result.best?.scale).toBe('BLUE');
+      expect(result.best?.key).toBe(1);
+      expect(result.best?.preserved).toEqual([[3, 9]]);
+      expect(result.best?.isClean).toBe(true);
+    });
+
+    it('distinguishes GREEN and PINK with the same span', () => {
+      const green = findTritoneCountModulation('WHITE', 0, 1, 2, 'GREEN');
+      const pink = findTritoneCountModulation('WHITE', 0, 1, 2, 'PINK');
+
+      expect(green.reason).toBe('OK');
+      expect(pink.reason).toBe('OK');
+      expect(green.best?.scale).toBe('GREEN');
+      expect(pink.best?.scale).toBe('PINK');
+      expect(green.best?.key).toBe(0);
+      expect(pink.best?.key).toBe(0);
+      expect(green.best?.preserved).toEqual([[3, 9]]);
+      expect(pink.best?.preserved).toEqual([[3, 9]]);
+    });
+
+    it('filters a clean removal from TONES to BLUE', () => {
+      const result = findTritoneCountModulation('TONES', 0, -1, 3, 'BLUE');
+
+      expect(result.reason).toBe('OK');
+      expect(result.best?.scale).toBe('BLUE');
+      expect(result.best?.key).toBe(0);
+      expect(result.best?.preserved).toEqual([
+        [2, 8],
+        [4, 10]
+      ]);
+      expect(result.best?.removed).toEqual([[0, 6]]);
+      expect(result.best?.isClean).toBe(true);
+    });
+
+    it('filters a swap from TONES to GREEN', () => {
+      const result = findTritoneCountModulation('TONES', 0, -1, 3, 'GREEN');
+
+      expect(result.reason).toBe('OK');
+      expect(result.best?.scale).toBe('GREEN');
+      expect(result.best?.key).toBe(4);
+      expect(result.best?.preserved).toEqual([[4, 10]]);
+      expect(result.best?.isClean).toBe(false);
+    });
+
+    it('filters a clean removal from TONES to RED', () => {
+      const result = findTritoneCountModulation('TONES', 0, -1, 3, 'RED');
+
+      expect(result.reason).toBe('OK');
+      expect(result.best?.scale).toBe('RED');
+      expect(result.best?.key).toBe(11);
+      expect(result.best?.isClean).toBe(true);
+    });
+
+    it('counts KEEP 4 in BLACK when adding from TONES', () => {
+      const result = findTritoneCountModulation('TONES', 0, 1, 4);
+
+      expect(result.reason).toBe('OK');
+      expect(result.best?.scale).toBe('BLACK');
+      expect(result.best?.key).toBe(11);
+      expect(result.best?.keptSourcePosition).toBe(3);
+      expect(result.best?.keptTargetPosition).toBe(4);
+    });
+
+    it('rejects a target scale with the wrong tritone count', () => {
+      const result = findTritoneCountModulation('WHITE', 0, 1, 1, 'TONES');
+
+      expect(result.reason).toBe('TARGET_TRITONE_COUNT_MISMATCH');
+      expect(result.best).toBeNull();
+    });
+
+    it('rejects an unknown target scale', () => {
+      const result = findTritoneCountModulation(
+        'WHITE',
+        0,
+        1,
+        1,
+        'NOPE' as unknown as TritoneCountScaleName
+      );
+
+      expect(result.reason).toBe('INVALID_TARGET_SCALE');
+      expect(result.best).toBeNull();
+    });
   });
 
   it('rejects a zero delta', () => {
