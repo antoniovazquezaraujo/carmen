@@ -15,10 +15,10 @@
             }
             <select class="command-type"
               [(ngModel)]="operation.variableName"
-              (ngModelChange)="onVariableSelected($event)"
+              (ngModelChange)="onVariableSelected($event, operation)"
               [attr.data-operation-variable]="operation.variableName">
-              <option value="" disabled>Select variable</option>
-              @for (variable of availableVariables; track trackByVariable($index, variable)) {
+              <option value="" disabled>{{ variablePlaceholder(operation) }}</option>
+              @for (variable of variablesForOperation(operation); track trackByVariable($index, variable)) {
                 <option [value]="variable.value">{{variable.label}}</option>
               }
             </select>
@@ -101,6 +101,14 @@
                 }
               </select>
             }
+            @if (isVariableOfType(operation.variableName, 'string')) {
+              <input type="text"
+                class="command-value string-value"
+                [(ngModel)]="operation.value"
+                (ngModelChange)="onOperationValueChange(operation, $event)"
+                placeholder="Text"
+                aria-label="String value">
+            }
             @if (isVariableOfType(operation.variableName, 'number')) {
               <input type="number"
                 class="command-value number-input"
@@ -117,7 +125,10 @@
               [(ngModel)]="operation.value"
               (ngModelChange)="onOperationValueChange(operation, $event)"
               placeholder="Step"
-              step="1">
+              step="1"
+              pTooltip="Step: adds to numbers; moves through a scale or playmode list"
+              tooltipPosition="top"
+              aria-label="Vary step">
           }
           <div class="command-controls">
             <p-button icon="pi pi-times" (click)="removeOperation(i)"></p-button>

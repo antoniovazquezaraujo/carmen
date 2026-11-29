@@ -37,6 +37,7 @@ import {
 } from 'src/app/model/play-mode-display';
 import {
     buildAvailableVariables,
+    buildStringVariables,
     commandTypeLabel,
     isVariableOfType,
     resolveEditorOptions,
@@ -76,6 +77,7 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
     playModeOptions: PlayModeOption[] = [];
     scaleNames: string[] = [];
     availableVariables: VariableOption[] = [];
+    stringVariables: VariableOption[] = [];
     selectedVariable: string | null = null;
     operations: OperationView[] = [];
 
@@ -113,28 +115,28 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
 
     addOperation(): void {
         const defaultOpType = OperationType.ASSIGN;
-        if (!this.selectedVariable && this.availableVariables.length > 0) {
-            this.selectedVariable = this.availableVariables[0].value;
+        const variables = this.variablesForType(defaultOpType);
+        if (
+            !this.selectedVariable ||
+            !variables.some(variable => variable.value === this.selectedVariable)
+        ) {
+            this.selectedVariable = variables[0]?.value ?? null;
         }
         if (!this.selectedVariable) {
-            if (this.availableVariables.length > 0) {
-                this.selectedVariable = this.availableVariables[0].value;
-            } else {
-                this.operations = [
-                    ...this.operations,
-                    {
-                        type: OperationType.MODULATE,
-                        variableName: '',
-                        value: 0,
-                        targetScale: this.scaleNames[0] || 'WHITE',
-                        fromOrdinal: 1,
-                        toOrdinal: 1
-                    }
-                ];
-                this.updateProcedureOperations();
-                this.cdr.detectChanges();
-                return;
-            }
+            this.operations = [
+                ...this.operations,
+                {
+                    type: OperationType.MODULATE,
+                    variableName: '',
+                    value: 0,
+                    targetScale: this.scaleNames[0] || 'WHITE',
+                    fromOrdinal: 1,
+                    toOrdinal: 1
+                }
+            ];
+            this.updateProcedureOperations();
+            this.cdr.detectChanges();
+            return;
         }
 
         let initialValue: string | number = 0;
@@ -143,6 +145,8 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
                 initialValue = this.scaleNames[0] || 'WHITE';
             } else if (this.isVariableOfType(this.selectedVariable, 'playmode')) {
                 initialValue = this.playModeNames[0] || 'CHORD';
+            } else if (this.isVariableOfType(this.selectedVariable, 'string')) {
+                initialValue = '';
             }
         } else if (defaultOpType === OperationType.VARY) {
             initialValue = 1;
@@ -169,28 +173,35 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
     onOperationTypeChange(): void {
         this.operations.forEach(operation => {
             if (
-                (operation.type === OperationType.ASSIGN || operation.type === OperationType.VARY) &&
-                !operation.variableName &&
-                this.availableVariables.length > 0
+                operation.type === OperationType.ASSIGN ||
+                operation.type === OperationType.VARY
             ) {
-                operation.variableName = this.availableVariables[0].value;
-            }
-            if (operation.type === OperationType.ASSIGN) {
-                if (this.isVariableOfType(operation.variableName, 'scale')) {
-                    operation.value = String(operation.value || this.scaleNames[0] || 'WHITE');
-                } else if (this.isVariableOfType(operation.variableName, 'playmode')) {
-                    operation.value = String(operation.value || this.playModeNames[0] || 'CHORD');
+                const variables = this.variablesForType(operation.type);
+                if (
+                    !operation.variableName ||
+                    !variables.some(variable => variable.value === operation.variableName)
+                ) {
+                    operation.variableName = variables[0]?.value ?? '';
+                }
+                if (operation.type === OperationType.ASSIGN) {
+                    if (this.isVariableOfType(operation.variableName, 'scale')) {
+                        operation.value = String(operation.value || this.scaleNames[0] || 'WHITE');
+                    } else if (this.isVariableOfType(operation.variableName, 'playmode')) {
+                        operation.value = String(operation.value || this.playModeNames[0] || 'CHORD');
+                    } else if (this.isVariableOfType(operation.variableName, 'string')) {
+                        operation.value = String(operation.value ?? '');
+                    } else {
+                        operation.value =
+                            typeof operation.value === 'number'
+                                ? operation.value
+                                : (parseFloat(String(operation.value)) || 0);
+                    }
                 } else {
                     operation.value =
                         typeof operation.value === 'number'
                             ? operation.value
-                            : (parseFloat(String(operation.value)) || 0);
+                            : (parseInt(String(operation.value)) || 1);
                 }
-            } else if (operation.type === OperationType.VARY) {
-                operation.value =
-                    typeof operation.value === 'number'
-                        ? operation.value
-                        : (parseInt(String(operation.value)) || 1);
             } else if (operation.type === OperationType.MODULATE) {
                 operation.variableName = '';
                 operation.targetScale = operation.targetScale || this.scaleNames[0] || 'WHITE';
@@ -217,8 +228,26 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
         this.cdr.detectChanges();
     }
 
-    onVariableSelected(value: string): void {
+    onVariableSelected(value: string, operation?: OperationView): void {
         this.selectedVariable = value;
+        if (operation) {
+            if (operation.type === OperationType.VARY) {
+                operation.value = typeof operation.value === 'number'
+                    ? operation.value
+                    : (parseInt(String(operation.value)) || 1);
+            } else if (this.isVariableOfType(value, 'scale')) {
+                operation.value = String(operation.value || this.scaleNames[0] || 'WHITE');
+            } else if (this.isVariableOfType(value, 'playmode')) {
+                operation.value = String(operation.value || this.playModeNames[0] || 'CHORD');
+            } else if (this.isVariableOfType(value, 'string')) {
+                operation.value = String(operation.value ?? '');
+            } else if (this.isVariableOfType(value, 'number')) {
+                operation.value = typeof operation.value === 'number'
+                    ? operation.value
+                    : (parseFloat(String(operation.value)) || 0);
+            }
+            this.updateProcedureOperations();
+        }
         this.cdr.detectChanges();
     }
 
@@ -249,8 +278,32 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
         return showOperationColon(operation);
     }
 
-    isVariableOfType(variableName: string, type: 'number' | 'playmode' | 'scale'): boolean {
+    isVariableOfType(
+        variableName: string,
+        type: 'number' | 'playmode' | 'scale' | 'string'
+    ): boolean {
         return isVariableOfType(variableName, type, this.playModeNames, this.scaleNames);
+    }
+
+    variablesForOperation(operation: OperationView): VariableOption[] {
+        return this.variablesForType(operation.type);
+    }
+
+    variablePlaceholder(operation: OperationView): string {
+        return this.variablesForOperation(operation).length === 0
+            ? 'No compatible variables'
+            : 'Select variable';
+    }
+
+    private variablesForType(type: OperationType): VariableOption[] {
+        if (type === OperationType.VARY) {
+            return this.availableVariables.filter(variable =>
+                this.isVariableOfType(variable.value, 'number') ||
+                this.isVariableOfType(variable.value, 'scale') ||
+                this.isVariableOfType(variable.value, 'playmode')
+            );
+        }
+        return [...this.availableVariables, ...this.stringVariables];
     }
 
     onOperationValueChange(operation: OperationView, event: unknown): void {
@@ -281,6 +334,7 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
 
     private updateAvailableVariables(): void {
         this.availableVariables = buildAvailableVariables(this.playModeNames, this.scaleNames);
+        this.stringVariables = buildStringVariables(this.playModeNames, this.scaleNames);
     }
 
     private tritoneTargetForSpan(span?: string): ReturnType<typeof scaleForTritoneSpan> {
@@ -405,6 +459,8 @@ export class ProcedureEditorComponent implements OnInit, OnChanges, OnDestroy {
                 value = String(value || this.scaleNames[0] || 'WHITE');
             } else if (this.isVariableOfType(variableName, 'playmode')) {
                 value = String(value || this.playModeNames[0] || 'CHORD');
+            } else if (this.isVariableOfType(variableName, 'string')) {
+                value = String(value ?? '');
             } else {
                 value = typeof value === 'number' ? value : (parseFloat(String(value)) || 0);
             }

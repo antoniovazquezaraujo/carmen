@@ -533,12 +533,14 @@ A `procedure` is an ordered, reusable collection of operations. Its body has one
 
 | Operation | Effect | Values | Example |
 |---|---|---|---|
-| `VARY $variable step` | Adds `step` to the variable | integer (can be negative) | `VARY $oct 1` |
+| `VARY $variable step` | Adds `step` to a number, or moves `step` positions through a scale/playmode variable | integer (can be negative) | `VARY $oct 1` |
 | `ASSIGN $variable value` | Assigns a value | number, scale, playmode or quoted string | `ASSIGN $mode RANDOM` |
 | `MODULATE <target> FROM <from> TO <to>` | Anchors the current scale's tritone to a target tritone and changes scale + `KEY` | scale name and two 1-based ordinals | `MODULATE BLUE FROM 1 TO 2` |
 | `ADD TRITONE KEEP <position> [SPAN <span>]` | Adds one tritone while preserving the current tritone orientation | 1-based position in the larger scale; optional level-2 span | `ADD TRITONE KEEP 1 SPAN 3 LEFT` |
 | `REMOVE TRITONE KEEP <position> [SPAN <span>]` | Removes one tritone while preserving the chosen source tritone | 1-based position in the larger scale; optional level-2 span | `REMOVE TRITONE KEEP 3 SPAN 2` |
 | `INVERT TRITONE` | Keeps scale and view, moves `KEY` six semitones and flips every tritone | — | `INVERT TRITONE` |
+
+`VARY` accepts numeric, scale and playmode variables: numbers add the step; scales/playmodes advance through their list (wrapping). Free string variables are only valid with `ASSIGN`.
 
 `MODULATE` changes the current scale and `KEY` for the rest of the song (or until another scale change). You write the anchor, not the key: `FROM` is the current scale's tritone ordinal and `TO` is the target scale's tritone ordinal, both counted from low to high. The exact key is derived from the real pitch classes; see ADR-005.
 
