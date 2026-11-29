@@ -1186,6 +1186,142 @@ part
     procedure "Procedure 1"
     melody "Melody 2"
 `
+    },
+    {
+        id: 'argumental',
+        title: 'Argumental',
+        description: 'An eight-cycle, three-part study of SPAN 3 LEFT navigation, inversion and decorated patterns.',
+        tags: ['Eight cycles', 'Three parts', 'SPAN 3 LEFT'],
+        bpm: 120,
+        mr: `song Argumental
+version 3
+repeats 8
+
+melodies
+  melody M1
+    notes default 2m
+      1
+
+  melody M2
+    notes default 2m
+      3
+
+  melody M3
+    notes default 2m
+      5
+
+presets
+  preset X
+    DECORATION 4n:0 4n:2 4n:-1
+    PLAYMODE EVEN_ASC_ODD_ASC
+    PATTERN 4n:0 4n:2
+    WIDTH 3
+    INV 2
+    OCT 1
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
+
+  preset Y
+    OCT 1
+    PLAYMODE ASC_DESC
+    COLLAPSE NONE
+    DECORATION 4n:0 4n:2 4n:1
+    PATTERN 4n:2 4n:2
+    SCALE WHITE
+    WIDTH 3
+    INTENSITY 30
+
+  preset Z
+    OCT 3
+    PLAYMODE CHORD
+    COLLAPSE NONE
+    DECORATION 4n:0 4n:2 4n:1
+    PATTERN 4n:2 4n:2
+    SCALE WHITE
+    WIDTH 3
+
+procedures
+  procedure P1
+    ADD TRITONE KEEP 1 SPAN 3 LEFT
+
+  procedure P2
+    INVERT TRITONE
+
+  procedure P3
+    INVERT TRITONE
+
+part
+  block A
+    preset X
+    melody M1
+
+  block B
+    preset X
+    melody M2
+
+  block C
+    preset X
+    procedure P1
+    melody M3
+
+  block D
+    preset X
+    procedure P3
+    melody M3
+
+  block E
+    preset X
+    procedure P2
+    melody M3
+
+part
+  block A
+    preset Y
+    melody M1
+
+  block B
+    preset Y
+    melody M2
+
+  block C
+    preset Y
+    procedure P1
+    melody M3
+
+  block D
+    preset Y
+    procedure P3
+    melody M3
+
+  block E
+    preset Y
+    procedure P2
+    melody M3
+
+part
+  block A
+    preset Y
+    melody M1
+
+  block B
+    preset Y
+    melody M2
+
+  block C
+    preset Y
+    procedure P1
+    melody M3
+
+  block D
+    preset Y
+    procedure P3
+    melody M3
+
+  block E
+    preset Y
+    procedure P2
+    melody M3
+`
     }
 ];
 
