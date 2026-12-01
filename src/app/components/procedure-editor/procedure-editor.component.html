@@ -15,10 +15,10 @@
             }
             <select class="command-type"
               [(ngModel)]="operation.variableName"
-              (ngModelChange)="onVariableSelected($event)"
+              (ngModelChange)="onVariableSelected($event, operation)"
               [attr.data-operation-variable]="operation.variableName">
-              <option value="" disabled>Select variable</option>
-              @for (variable of availableVariables; track trackByVariable($index, variable)) {
+              <option value="" disabled>{{ variablePlaceholder(operation) }}</option>
+              @for (variable of variablesForOperation(operation); track trackByVariable($index, variable)) {
                 <option [value]="variable.value">{{variable.label}}</option>
               }
             </select>
@@ -59,9 +59,21 @@
               (ngModelChange)="onTritoneChange()"
               min="1"
               step="1"
-              pTooltip="Keep position (1 = first tritone)"
+              pTooltip="Keep position (counted in the larger scale)"
               tooltipPosition="top"
               aria-label="Keep position">
+            <select class="command-type"
+              [(ngModel)]="operation.span"
+              (ngModelChange)="onTritoneChange()"
+              pTooltip="SPAN only applies when entering level 2; otherwise the operation has no effect"
+              tooltipPosition="top"
+              aria-label="SPAN">
+              <option value="">— (no SPAN)</option>
+              <option value="2">SPAN 2</option>
+              <option value="3 LEFT">SPAN 3 LEFT</option>
+              <option value="3 RIGHT">SPAN 3 RIGHT</option>
+              <option value="4">SPAN 4</option>
+            </select>
           }
           @if (operation.type === 'INVERT_TRITONE') {
             <span class="modulate-arrow" pTooltip="Same scale and view, KEY + 6" tooltipPosition="top">+6</span>
@@ -89,6 +101,14 @@
                 }
               </select>
             }
+            @if (isVariableOfType(operation.variableName, 'string')) {
+              <input type="text"
+                class="command-value string-value"
+                [(ngModel)]="operation.value"
+                (ngModelChange)="onOperationValueChange(operation, $event)"
+                placeholder="Text"
+                aria-label="String value">
+            }
             @if (isVariableOfType(operation.variableName, 'number')) {
               <input type="number"
                 class="command-value number-input"
@@ -105,7 +125,10 @@
               [(ngModel)]="operation.value"
               (ngModelChange)="onOperationValueChange(operation, $event)"
               placeholder="Step"
-              step="1">
+              step="1"
+              pTooltip="Step: adds to numbers; moves through a scale or playmode list"
+              tooltipPosition="top"
+              aria-label="Vary step">
           }
           <div class="command-controls">
             <p-button icon="pi pi-times" (click)="removeOperation(i)"></p-button>

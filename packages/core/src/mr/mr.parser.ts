@@ -26,6 +26,12 @@ import { Part } from '../part';
 import { getPlayModeNames } from '../play.mode';
 import { Scale, ScaleTypes } from '../scale';
 import { COLLAPSE_MODE_NAMES, isCollapseMode, tritonesOf } from '../scale-view';
+import {
+  scaleForTritoneSpan,
+  TritoneSide,
+  TritoneSpan
+} from '../tritone-span';
+import { TritoneCountScaleName } from '../tritone-count';
 import { DEFAULT_BPM, DEFAULT_REPEATS, MAX_BPM, MIN_BPM, MIN_REPEATS, Song } from '../song';
 import { VariableValue } from '../variable.context';
 import { MrParseError } from './mr.errors';
@@ -1238,14 +1244,77 @@ class MrDocumentParser {
     return new ModulateOperation(targetScale, fromOrdinal, toOrdinal);
   }
 
+  /**
+   * Parse the optional `SPAN <2|4>` / `SPAN 3 <LEFT|RIGHT>` suffix.
+   * Returns the target scale used by the core filter, or `null` when omitted.
+   */
+  private parseTritoneSpan(
+    line: SourceLine,
+    words: MrLineWord[],
+    operation: 'ADD' | 'REMOVE'
+  ): TritoneCountScaleName | null {
+    if (words.length === 3) {
+      return null;
+    }
+    const spanWord = words[3];
+    if (spanWord.text !== 'SPAN') {
+      throw errorAt(
+        line,
+        spanWord.column,
+        `${operation} TRITONE KEEP <n> [SPAN <2|4> | SPAN 3 <LEFT|RIGHT>]`
+      );
+    }
+    if (words.slice(3).some(word => word.quoted)) {
+      throw errorAt(line, spanWord.column, 'SPAN no admite palabras entre comillas');
+    }
+
+    const value = words[4];
+    if (!value) {
+      throw errorAt(
+        line,
+        spanWord.column,
+        'SPAN requiere 2, 3 o 4 (p. ej. SPAN 3 LEFT)'
+      );
+    }
+    if (value.text === '3') {
+      if (words.length !== 6) {
+        throw errorAt(line, value.column, 'SPAN 3 requiere LEFT o RIGHT');
+      }
+      const side = words[5].text;
+      if (side !== 'LEFT' && side !== 'RIGHT') {
+        throw errorAt(
+          line,
+          words[5].column,
+          `SPAN 3 requiere LEFT o RIGHT (recibido '${side}')`
+        );
+      }
+      return scaleForTritoneSpan(3, side as TritoneSide);
+    }
+    if (value.text !== '2' && value.text !== '4') {
+      throw errorAt(
+        line,
+        value.column,
+        `SPAN debe ser 2, 3 o 4 (recibido '${value.text}')`
+      );
+    }
+    if (words.length !== 5) {
+      throw errorAt(
+        line,
+        value.column,
+        `SPAN ${value.text} no admite LEFT ni RIGHT`
+      );
+    }
+    return scaleForTritoneSpan(Number(value.text) as TritoneSpan, null);
+  }
+
   private parseAddTritoneOperation(line: SourceLine, rest: string): AddTritoneOperation {
     const restColumn = line.indent + line.code.length - rest.length + 1;
     const words = splitLineWords(rest, line.number, restColumn - 1);
-    if (words.length !== 3 || words[0].text !== 'TRITONE' || words[1].text !== 'KEEP') {
+    if (words.length < 3 || words[0].text !== 'TRITONE' || words[1].text !== 'KEEP') {
       throw errorAt(
         line,
         restColumn,
-        'ADD requiere TRITONE KEEP <posición> (p. ej. ADD TRITONE KEEP 1)'
+        'ADD requiere TRITONE KEEP <posición> [SPAN <2|4> | SPAN 3 <LEFT|RIGHT>] (p. ej. ADD TRITONE KEEP 1 SPAN 3 LEFT)'
       );
     }
     if (words[0].quoted || words[1].quoted) {
@@ -1259,17 +1328,20 @@ class MrDocumentParser {
         `ADD TRITONE KEEP requiere una posición entera >= 1 (recibido '${words[2].text}')`
       );
     }
-    return new AddTritoneOperation(keepPosition);
+    return new AddTritoneOperation(
+      keepPosition,
+      this.parseTritoneSpan(line, words, 'ADD')
+    );
   }
 
   private parseRemoveTritoneOperation(line: SourceLine, rest: string): RemoveTritoneOperation {
     const restColumn = line.indent + line.code.length - rest.length + 1;
     const words = splitLineWords(rest, line.number, restColumn - 1);
-    if (words.length !== 3 || words[0].text !== 'TRITONE' || words[1].text !== 'KEEP') {
+    if (words.length < 3 || words[0].text !== 'TRITONE' || words[1].text !== 'KEEP') {
       throw errorAt(
         line,
         restColumn,
-        'REMOVE requiere TRITONE KEEP <posición> (p. ej. REMOVE TRITONE KEEP 1)'
+        'REMOVE requiere TRITONE KEEP <posición> [SPAN <2|4> | SPAN 3 <LEFT|RIGHT>] (p. ej. REMOVE TRITONE KEEP 1 SPAN 2)'
       );
     }
     if (words[0].quoted || words[1].quoted) {
@@ -1283,7 +1355,10 @@ class MrDocumentParser {
         `REMOVE TRITONE KEEP requiere una posición entera >= 1 (recibido '${words[2].text}')`
       );
     }
-    return new RemoveTritoneOperation(keepPosition);
+    return new RemoveTritoneOperation(
+      keepPosition,
+      this.parseTritoneSpan(line, words, 'REMOVE')
+    );
   }
 
   private parseInvertTritoneOperation(line: SourceLine, rest: string): InvertTritoneOperation {

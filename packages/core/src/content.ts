@@ -135,16 +135,28 @@ export class Procedure {
                     };
                 }
                 if (operation instanceof AddTritoneOperation) {
-                    return {
-                        type: 'ADD_TRITONE',
-                        keepPosition: operation.keepPosition
-                    };
+                    return operation.targetScale
+                        ? {
+                            type: 'ADD_TRITONE',
+                            keepPosition: operation.keepPosition,
+                            targetScale: operation.targetScale
+                        }
+                        : {
+                            type: 'ADD_TRITONE',
+                            keepPosition: operation.keepPosition
+                        };
                 }
                 if (operation instanceof RemoveTritoneOperation) {
-                    return {
-                        type: 'REMOVE_TRITONE',
-                        keepPosition: operation.keepPosition
-                    };
+                    return operation.targetScale
+                        ? {
+                            type: 'REMOVE_TRITONE',
+                            keepPosition: operation.keepPosition,
+                            targetScale: operation.targetScale
+                        }
+                        : {
+                            type: 'REMOVE_TRITONE',
+                            keepPosition: operation.keepPosition
+                        };
                 }
                 if (operation instanceof InvertTritoneOperation) {
                     return { type: 'INVERT_TRITONE' };

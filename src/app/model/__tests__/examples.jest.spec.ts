@@ -10,8 +10,8 @@ describe('example song library', () => {
         VariableContext.context.clear();
     });
 
-    it('contiene catorce ejemplos con identificadores únicos', () => {
-        expect(EXAMPLE_SONGS).toHaveLength(14);
+    it('contiene quince ejemplos con identificadores únicos', () => {
+        expect(EXAMPLE_SONGS).toHaveLength(15);
         const ids = EXAMPLE_SONGS.map(example => example.id);
         expect(new Set(ids).size).toBe(ids.length);
     });
@@ -21,6 +21,14 @@ describe('example song library', () => {
             expect(() => createExampleSong(example)).not.toThrow();
             expect(createExampleSong(example).name).toBeTruthy();
         }
+    });
+
+    it('incluye Argumental con navegación SPAN', () => {
+        const argumental = EXAMPLE_SONGS.find(example => example.id === 'argumental');
+        expect(argumental).toBeDefined();
+
+        expect(createExampleSong(argumental!).name).toBe('Argumental');
+        expect(argumental!.mr).toContain('ADD TRITONE KEEP 1 SPAN 3 LEFT');
     });
 
     it('aplica las variables declaradas por el ejemplo', () => {

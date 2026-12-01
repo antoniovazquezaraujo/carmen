@@ -1,4 +1,8 @@
-import type { TritoneCountSearch, TritoneInversion } from './tritone-count';
+import type {
+    TritoneCountScaleName,
+    TritoneCountSearch,
+    TritoneInversion
+} from './tritone-count';
 import { VariableContext } from './variable.context';
 import { getPlayModeNames } from './play.mode';
 import { Scale, ScaleTypes } from './scale';
@@ -18,8 +22,14 @@ export interface OperationPlayer {
     tonality: number;
     selectScale(scale: ScaleTypes): void;
     modulate(target: ScaleTypes, fromOrdinal: number, toOrdinal: number): void;
-    addTritone(keepPosition: number): TritoneCountSearch;
-    removeTritone(keepPosition: number): TritoneCountSearch;
+    addTritone(
+        keepPosition: number,
+        targetScale?: TritoneCountScaleName | null
+    ): TritoneCountSearch;
+    removeTritone(
+        keepPosition: number,
+        targetScale?: TritoneCountScaleName | null
+    ): TritoneCountSearch;
     invertTritone(): TritoneInversion;
 }
 
@@ -119,15 +129,29 @@ function warnTritoneNoEffect(command: string, result: TritoneCountSearch): void 
         );
         return;
     }
+    if (result.reason === 'TARGET_TRITONE_COUNT_MISMATCH') {
+        // SPAN is a context-specific constraint: outside level 2 it is ignored
+        // silently. The manual documents the behaviour; no runtime warning.
+        return;
+    }
+    if (result.reason === 'INVALID_TARGET_SCALE') {
+        console.warn(`[${command}] no effect: unknown SPAN target scale.`);
+        return;
+    }
     console.warn(`[${command}] no effect (${result.reason}).`);
 }
 
 export class AddTritoneOperation extends BaseOperation {
     readonly keepPosition: number;
+    readonly targetScale: TritoneCountScaleName | null;
 
-    constructor(keepPosition: number) {
+    constructor(
+        keepPosition: number,
+        targetScale: TritoneCountScaleName | null = null
+    ) {
         super('', 0);
         this.keepPosition = keepPosition;
+        this.targetScale = targetScale;
     }
 
     execute(player?: OperationPlayer): void {
@@ -135,7 +159,7 @@ export class AddTritoneOperation extends BaseOperation {
             console.warn('[ADD TRITONE] no player available; operation skipped.');
             return;
         }
-        const result = player.addTritone(this.keepPosition);
+        const result = player.addTritone(this.keepPosition, this.targetScale);
         if (!result.best) {
             warnTritoneNoEffect('ADD TRITONE', result);
         }
@@ -144,10 +168,15 @@ export class AddTritoneOperation extends BaseOperation {
 
 export class RemoveTritoneOperation extends BaseOperation {
     readonly keepPosition: number;
+    readonly targetScale: TritoneCountScaleName | null;
 
-    constructor(keepPosition: number) {
+    constructor(
+        keepPosition: number,
+        targetScale: TritoneCountScaleName | null = null
+    ) {
         super('', 0);
         this.keepPosition = keepPosition;
+        this.targetScale = targetScale;
     }
 
     execute(player?: OperationPlayer): void {
@@ -155,7 +184,7 @@ export class RemoveTritoneOperation extends BaseOperation {
             console.warn('[REMOVE TRITONE] no player available; operation skipped.');
             return;
         }
-        const result = player.removeTritone(this.keepPosition);
+        const result = player.removeTritone(this.keepPosition, this.targetScale);
         if (!result.best) {
             warnTritoneNoEffect('REMOVE TRITONE', result);
         }
@@ -205,10 +234,10 @@ export function cloneOperation(operation: BaseOperation): BaseOperation {
         return new ModulateOperation(operation.targetScale, operation.fromOrdinal, operation.toOrdinal);
     }
     if (operation instanceof AddTritoneOperation) {
-        return new AddTritoneOperation(operation.keepPosition);
+        return new AddTritoneOperation(operation.keepPosition, operation.targetScale);
     }
     if (operation instanceof RemoveTritoneOperation) {
-        return new RemoveTritoneOperation(operation.keepPosition);
+        return new RemoveTritoneOperation(operation.keepPosition, operation.targetScale);
     }
     if (operation instanceof InvertTritoneOperation) {
         return new InvertTritoneOperation();

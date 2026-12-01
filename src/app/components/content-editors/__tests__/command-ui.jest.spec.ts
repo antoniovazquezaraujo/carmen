@@ -1,9 +1,11 @@
 import { CommandType } from 'src/app/model/command';
+import { VariableContext } from 'src/app/model/variable.context';
 import {
   COLLAPSE_MODE_LABELS,
   commandTypeDescription,
   createShiftCommands,
   defaultCommandValue,
+  isVariableOfType,
   SHIFT_COMMAND_TYPES
 } from '../command-ui';
 
@@ -32,5 +34,16 @@ describe('command-ui · descripciones y grupo Shift', () => {
 
     expect(commands.map(command => command.type)).toEqual(SHIFT_COMMAND_TYPES);
     expect(commands.map(command => command.value)).toEqual([0, 0, 0]);
+  });
+
+  it('detecta variables string libres', () => {
+    VariableContext.context.set('text', 'hello');
+
+    try {
+      expect(isVariableOfType('text', 'string', ['CHORD'], ['WHITE'])).toBe(true);
+      expect(isVariableOfType('text', 'number', ['CHORD'], ['WHITE'])).toBe(false);
+    } finally {
+      VariableContext.context.delete('text');
+    }
   });
 });

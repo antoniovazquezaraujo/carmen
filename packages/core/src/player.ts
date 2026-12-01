@@ -423,12 +423,16 @@ export class Player {
     }
 
     /** Add one tritone, keeping the preserved pair at `keepPosition` in the target. */
-    addTritone(keepPosition: number): TritoneCountSearch {
+    addTritone(
+        keepPosition: number,
+        targetScale?: TritoneCountScaleName | null
+    ): TritoneCountSearch {
         const result = findTritoneCountModulation(
             this.tritoneScaleName(),
             this.tonality,
             1,
-            keepPosition
+            keepPosition,
+            targetScale
         );
         if (result.best) {
             this.selectScale(ScaleTypes[result.best.scale as keyof typeof ScaleTypes]);
@@ -438,12 +442,16 @@ export class Player {
     }
 
     /** Remove one tritone, keeping the source pair at `keepPosition`. */
-    removeTritone(keepPosition: number): TritoneCountSearch {
+    removeTritone(
+        keepPosition: number,
+        targetScale?: TritoneCountScaleName | null
+    ): TritoneCountSearch {
         const result = findTritoneCountModulation(
             this.tritoneScaleName(),
             this.tonality,
             -1,
-            keepPosition
+            keepPosition,
+            targetScale
         );
         if (result.best) {
             this.selectScale(ScaleTypes[result.best.scale as keyof typeof ScaleTypes]);

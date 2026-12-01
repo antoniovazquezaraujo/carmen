@@ -152,7 +152,7 @@ export function buildStringVariables(
 
 export function isVariableOfType(
     variableName: string,
-    type: 'number' | 'playmode' | 'scale' | 'collapse',
+    type: 'number' | 'playmode' | 'scale' | 'collapse' | 'string',
     playModeNames: readonly string[],
     scaleNames: readonly string[]
 ): boolean {
@@ -171,6 +171,14 @@ export function isVariableOfType(
     }
     if (type === 'number') {
         return typeof value === 'number';
+    }
+    if (type === 'string') {
+        return (
+            typeof value === 'string' &&
+            !playModeNames.includes(value) &&
+            !scaleNames.includes(value) &&
+            !isCollapseMode(value)
+        );
     }
     return typeof value === 'string' && playModeNames.includes(value);
 }
