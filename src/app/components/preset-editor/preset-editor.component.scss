@@ -140,6 +140,13 @@
   }
 }
 
+.octave-pattern-input,
+.intensity-pattern-input,
+.intensity-ramp-input {
+  width: 140px;
+  text-align: left;
+}
+
 .playmode-select {
   min-width: 64px;
   text-align: center;
