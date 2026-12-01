@@ -1376,6 +1376,127 @@ part
     procedure P2
     melody M3
 `
+    },
+    {
+        id: 'spider-man',
+        title: 'Spider-man',
+        description: 'A two-cycle, two-part study with SPAN 2, inversions, a MODULATE anchor and stateful presets.',
+        tags: ['Two cycles', 'Two parts', 'SPAN 2', 'Modulate'],
+        bpm: 120,
+        mr: `song Spider-man
+version 3
+repeats 2
+
+melodies
+  melody "Melody 1"
+    notes default 1n
+      1
+      0
+
+presets
+  preset "Preset 1"
+    OCT 0
+    SCALE WHITE
+    PLAYMODE ODD_ASC_EVEN_ASC
+    WIDTH 3
+    DECORATION 4n:2 4n:1
+    PATTERN 4n:0 4n:3 4n:1
+    INV 1
+    COLLAPSE HIGH_LOW
+
+  preset "Preset 2"
+    OCT 0
+    COLLAPSE NONE
+    PLAYMODE ODD_DESC_EVEN_DESC
+    INV 3
+
+procedures
+  procedure "Procedure 1"
+    INVERT TRITONE
+
+  procedure "Procedure 2"
+    ADD TRITONE KEEP 1 SPAN 2
+
+  procedure "Procedure 3"
+    ADD TRITONE KEEP 2
+
+  procedure "Procedure 4"
+    ADD TRITONE KEEP 1
+
+  procedure "Procedure 5"
+    MODULATE WHITE FROM 2 TO 1
+
+part
+  block
+    preset "Preset 1"
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    procedure "Procedure 1"
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    procedure "Procedure 2"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 3"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 4"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 5"
+    melody "Melody 1"
+
+part
+  block
+    preset "Preset 1"
+    overrides
+      OCT 3
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    overrides
+      OCT 3
+    procedure "Procedure 1"
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    overrides
+      PLAYMODE CHORD
+      OCT 2
+    procedure "Procedure 2"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    overrides
+      KEY 1
+    procedure "Procedure 3"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    overrides
+      WIDTH 3
+    procedure "Procedure 4"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 5"
+    melody "Melody 1"
+`
     }
 ];
 
