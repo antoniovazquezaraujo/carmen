@@ -199,16 +199,19 @@ export class NoteGenerationService {
           return [new NoteData({ type: 'rest', duration })];
       }
 
-      const originalSeconds = duration ? durationToSeconds(duration) : durationToSeconds('16n');
+      const bpm = player.bpm;
+      const originalSeconds = duration
+          ? durationToSeconds(duration, bpm)
+          : durationToSeconds('16n', bpm);
       let patternSeconds = 0;
       pattern.forEach(patternNote => {
-          patternSeconds += this.patternItemSeconds(patternNote);
+          patternSeconds += this.patternItemSeconds(patternNote, bpm);
       });
       const scaleFactor = patternSeconds > 0 ? originalSeconds / patternSeconds : 1;
 
-      return this.flattenPatternItems(pattern, baseGrade).map(item => {
+      return this.flattenPatternItems(pattern, baseGrade, bpm).map(item => {
           const scaled = JSON.parse(JSON.stringify(item)) as NoteData;
-          const itemSeconds = durationToSeconds(item.duration ?? '16n');
+          const itemSeconds = durationToSeconds(item.duration ?? '16n', bpm);
           scaled.duration = `${itemSeconds * scaleFactor}s`;
           if (scaled.velocity === undefined && sourceVelocity !== undefined) {
               scaled.velocity = sourceVelocity;
@@ -218,9 +221,9 @@ export class NoteGenerationService {
   }
 
   /** Segundos de un item de nivel superior del patrón (un grupo dura lo declarado). */
-  private patternItemSeconds(item: NoteData): number {
+  private patternItemSeconds(item: NoteData, bpm: number): number {
       const itemDuration = item.type === 'group' ? item.duration : (item.duration ?? '16n');
-      return durationToSeconds(itemDuration ?? '16n');
+      return durationToSeconds(itemDuration ?? '16n', bpm);
   }
 
   /**
@@ -229,11 +232,11 @@ export class NoteGenerationService {
    * tienen se reparten a partes iguales el tiempo restante del grupo. Si el
    * contenido no cabe se lanza error (grupos inválidos no permitidos).
    */
-  private flattenPatternItems(items: NoteData[], baseGrade: number): NoteData[] {
+  private flattenPatternItems(items: NoteData[], baseGrade: number, bpm: number): NoteData[] {
       const result: NoteData[] = [];
       for (const item of items) {
           if (item.type === 'group') {
-              result.push(...this.flattenPatternGroup(item, baseGrade, item.velocity));
+              result.push(...this.flattenPatternGroup(item, baseGrade, bpm, item.velocity));
           } else {
               const clone = JSON.parse(JSON.stringify(item)) as NoteData;
               if (clone.type === 'note' && clone.note !== undefined) {
@@ -245,14 +248,14 @@ export class NoteGenerationService {
       return result;
   }
 
-  private flattenPatternGroup(group: NoteData, baseGrade: number, inheritedVelocity?: number): NoteData[] {
+  private flattenPatternGroup(group: NoteData, baseGrade: number, bpm: number, inheritedVelocity?: number): NoteData[] {
       const groupVelocity = group.velocity ?? inheritedVelocity;
-      const groupSeconds = durationToSeconds(group.duration ?? '16n');
+      const groupSeconds = durationToSeconds(group.duration ?? '16n', bpm);
       const children = group.children ?? [];
       const explicitChildren = children.filter(child => this.hasExplicitDuration(child));
       const implicitChildren = children.filter(child => !this.hasExplicitDuration(child));
       const explicitSeconds = explicitChildren.reduce(
-          (total, child) => total + this.itemDurationSeconds(child),
+          (total, child) => total + this.itemDurationSeconds(child, bpm),
           0
       );
 
@@ -272,9 +275,9 @@ export class NoteGenerationService {
       const result: NoteData[] = [];
       for (const child of children) {
           if (child.type === 'group') {
-              result.push(...this.flattenPatternGroup(child, baseGrade, groupVelocity));
+              result.push(...this.flattenPatternGroup(child, baseGrade, bpm, groupVelocity));
           } else if (this.hasExplicitDuration(child)) {
-              result.push(this.clonePatternLeaf(child, baseGrade, this.itemDurationSeconds(child), groupVelocity));
+              result.push(this.clonePatternLeaf(child, baseGrade, this.itemDurationSeconds(child, bpm), groupVelocity));
           } else {
               result.push(this.clonePatternLeaf(child, baseGrade, shareSeconds, groupVelocity));
           }
@@ -302,8 +305,8 @@ export class NoteGenerationService {
       return item.duration !== undefined && item.duration !== null;
   }
 
-  private itemDurationSeconds(item: NoteData): number {
-      return durationToSeconds(item.duration ?? '16n');
+  private itemDurationSeconds(item: NoteData, bpm: number): number {
+      return durationToSeconds(item.duration ?? '16n', bpm);
   }
 
   /**

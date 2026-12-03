@@ -43,7 +43,7 @@ export interface RawPart {
     duration: number;
 }
 
-/** Motor nulo: `Player` solo lo usa para `setBpm`, que el compilador no llama. */
+/** Motor nulo para el `Player` del compilador; `setBpm` no necesita audio. */
 const NULL_AUDIO_ENGINE = {
     setTransportBpm: () => undefined
 };
@@ -56,6 +56,7 @@ const NULL_AUDIO_ENGINE = {
 export function compilePart(part: Part, song: Song, index: number): RawPart {
     const noteGenerator = new NoteGenerationService(new NoteGenerationUnifiedService());
     const player = new Player(index, part.instrumentType, `compiler-${index}`, NULL_AUDIO_ENGINE);
+    player.setBpm(song.bpm);
     const units = buildExecutionUnits(part);
     const noteDatas: NoteData[] = [];
 

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Player, PlayerModulationState } from "./player";
-import { Song } from "./song";
+import { Song, DEFAULT_BPM } from "./song";
 import { NoteData } from "./note";
 import { Part } from "./part";
 import { Block } from "./block";
@@ -114,6 +114,9 @@ export class SongPlayer {
     
     private currentLoopId: LoopId | null = null;
     private currentStopListenerId: ListenerId | null = null;
+    /** Notas ya generadas de la reproducción actual (para reescalar patrones). */
+    private currentPartSoundInfo: PartSoundInfo[] | null = null;
+    private currentBpm = DEFAULT_BPM;
     /**
      * Identifica la reproducción actual. El evento `stop` del Transport puede
      * llegar después de un Stop + Play (restart): el listener viejo lleva un
@@ -186,6 +189,7 @@ export class SongPlayer {
         this._disposeCurrentLoop();
         this._restoreVariablesSnapshot();
         this._clearPlayingSources();
+        this.currentPartSoundInfo = null;
         this.schedulerTick = 0;
         
         // Update global state
@@ -341,7 +345,53 @@ export class SongPlayer {
      * aplicar `Song.bpm` (misma fuente de verdad).
      */
     setTransportBpm(bpm: number): void {
+        const previous = this.currentBpm;
         this.audioEngine.setTransportBpm(bpm);
+        if (
+            this.globalState.isPlaying &&
+            this.currentPartSoundInfo &&
+            previous !== bpm
+        ) {
+            this.rescalePatternDurations(previous / bpm);
+        }
+        this.currentBpm = bpm;
+    }
+
+    /**
+     * Los patrones se expanden a duraciones absolutas en segundos al generar
+     * las notas. Al cambiar el BPM en vivo hay que reescalarlas; las duraciones
+     * musicales (`4n`, `4t`…) ya las convierte Tone con el BPM actual.
+     */
+    private rescalePatternDurations(ratio: number): void {
+        if (
+            !this.currentPartSoundInfo ||
+            !Number.isFinite(ratio) ||
+            ratio <= 0 ||
+            ratio === 1
+        ) {
+            return;
+        }
+        for (const part of this.currentPartSoundInfo) {
+            part.noteDatas.forEach(note => this.rescaleSecondsDurations(note, ratio));
+            if (part.pendingTurnsToPlay > 0) {
+                part.pendingTurnsToPlay = Math.max(
+                    0,
+                    Math.round(part.pendingTurnsToPlay * ratio)
+                );
+            }
+            part.fractionalTurns *= ratio;
+        }
+    }
+
+    private rescaleSecondsDurations(note: NoteData, ratio: number): void {
+        if (typeof note.duration === 'string') {
+            const match = /^([\d.]+)s$/.exec(note.duration);
+            if (match) {
+                note.duration = `${parseFloat(match[1]) * ratio}s`;
+            }
+        }
+        note.noteDatas?.forEach(child => this.rescaleSecondsDurations(child, ratio));
+        note.children?.forEach(child => this.rescaleSecondsDurations(child, ratio));
     }
 
     private _handleTransportStop(token: number): void {
@@ -356,6 +406,7 @@ export class SongPlayer {
          this.globalState.resetRepetition();
          this._metronome.next(0);
          this._clearPlayingSources();
+         this.currentPartSoundInfo = null;
          this._restoreVariablesSnapshot();
          this._disposeCurrentLoop();
          this._unregisterStopListener();
@@ -396,6 +447,7 @@ export class SongPlayer {
         try {
             const instrumentId = await this.audioEngine.createInstrument(part.instrumentType);
             const player = new Player(0, part.instrumentType, instrumentId, this.audioEngine);
+            player.setBpm(song.bpm);
             const executionUnits: ExecutionUnit[] = this._buildExecutionUnits(part, song);
             partState = {
                 part, player, instrumentId, executionUnits,
@@ -515,6 +567,8 @@ export class SongPlayer {
         // Set BPM and transport position. El bpm canónico vive en `Song`; el
         // parser lo deja listo (30-240) y aquí se aplica al Transport.
         this.audioEngine.setTransportBpm(song.bpm);
+        this.currentBpm = song.bpm;
+        this.currentPartSoundInfo = null;
         this.audioEngine.setTransportPosition(0);
 
         // Un listener por reproducción, atado a su token.
@@ -589,6 +643,7 @@ export class SongPlayer {
          const partStatePromises = song.parts.map(async (part, index): Promise<PartExecutionState> => {
             const instrumentId = await this.audioEngine.createInstrument(part.instrumentType);
             const player = new Player(index, part.instrumentType, instrumentId, this.audioEngine);
+            player.setBpm(song.bpm);
             const executionUnits: ExecutionUnit[] = this._buildExecutionUnits(part, song);
             const initialState = {
                 part, player, instrumentId, executionUnits,
@@ -679,12 +734,14 @@ export class SongPlayer {
 
     private async _schedulePlayback(partSoundInfo: PartSoundInfo[]): Promise<void> {
         if (partSoundInfo.length === 0) {
+            this.currentPartSoundInfo = null;
             this.globalState.setIsPlaying(false);
             this._clearPlayingSources();
             this._restoreVariablesSnapshot();
             this._unregisterStopListener();
             return;
         }
+        this.currentPartSoundInfo = partSoundInfo;
         // Reset beat count and repetition for new playback
         this.globalState.setBeatCount(0);
         this.globalState.resetRepetition();
