@@ -31,10 +31,8 @@ export class AppComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    console.log("[AppComponent] ngOnInit - Preloading audio...");
     try {
       await this.audioEngine.preloadInstrument(InstrumentType.PIANO);
-      console.log("[AppComponent] Audio preloaded successfully.");
       this.isAudioReady = true;
     } catch (error) {
       console.error("[AppComponent] Error preloading audio:", error);

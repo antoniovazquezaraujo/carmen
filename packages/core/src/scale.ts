@@ -18,7 +18,6 @@ export class Scale {
     ];
 
     static getScaleByName(name: string): Scale {
-        console.log(`[Scale] getScaleByName called with name: '${name}'`);
         let selectedScale: Scale;
         switch (name) {
             case 'WHITE': selectedScale = Scale.SCALES[0]; break;
@@ -34,7 +33,6 @@ export class Scale {
                 selectedScale = Scale.SCALES[0]; 
                 break;
         }
-        console.log(`[Scale] getScaleByName returning scale with notes:`, selectedScale.notes);
         return selectedScale;
     }
 
