@@ -18,6 +18,7 @@ All notable changes to **Carmen**. Format based on
 ### Fixed
 
 - **Labeled buttons no longer clipped**: the global 20×20px icon-button rule also squeezed buttons with a text label (Validate/Apply/Revert in the `.mr` dialog rendered as "Vali"/"Apl"/"Rev"). Labeled buttons now size to their text, with a 44px minimum height on touch screens.
+- **Parts and blocks fit on mobile**: at 768px and below, parts stack vertically at full width instead of a horizontally scrolling row (three parts were 800px of content in a 332px viewport), the resize splitters are hidden, and block headers wrap within the available width instead of forcing a 500px minimum that pushed block actions off-screen. Block header actions are 44px touch targets on coarse pointers. Desktop layout is unchanged.
 
 ### Changed
 
