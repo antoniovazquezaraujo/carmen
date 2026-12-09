@@ -44,20 +44,43 @@ export class MelodyEditorService {
     
     addNoteAfter(id: string, noteData: Partial<SingleNote>, duration: NoteDuration): string | null {
         console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNoteAfter called for id ${id}. Input noteData:`, noteData, `Duration: ${duration}`);
-        const currentElements = this.elementsSubject.value;
-        const index = currentElements.findIndex(e => e.id === id);
-        if (index === -1) return null;
-
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNoteAfter - Using provided duration: ${duration}`);
         const newNote = NoteFactory.createSingleNote(
             noteData?.value ?? 1,
             duration
         );
-        const newElements = [...currentElements];
-        newElements.splice(index + 1, 0, newNote);
-        this.elementsSubject.next(newElements);
+        // Busca también dentro de grupos genéricos: Insert tras una nota
+        // anidada en `(...)` inserta como hermana, dentro del grupo. Los
+        // hijos de acordes/arpegios quedan fuera: ahí insertar cambiaría
+        // la composición del acorde, no la secuencia.
+        const inserted = this.insertAfterInGroups(this.elementsSubject.value, id, newNote);
+        if (!inserted) return null;
+
+        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNoteAfter - Using provided duration: ${duration}`);
+        this.elementsSubject.next(inserted);
         this.selectNote(newNote.id);
         return newNote.id;
+    }
+
+    /** Inserta `newNote` tras `id` en el nivel que lo contenga (grupos incluidos). */
+    private insertAfterInGroups(elements: MusicElement[], id: string, newNote: SingleNote): MusicElement[] | null {
+        const index = elements.findIndex(e => e.id === id);
+        if (index !== -1) {
+            const newElements = [...elements];
+            newElements.splice(index + 1, 0, newNote);
+            return newElements;
+        }
+        for (let i = 0; i < elements.length; i++) {
+            const element = elements[i];
+            if (element.type === 'group' && element.children) {
+                const newChildren = this.insertAfterInGroups(element.children, id, newNote);
+                if (newChildren) {
+                    const newElements = [...elements];
+                    newElements[i] = { ...element, children: newChildren } as GenericGroup;
+                    return newElements;
+                }
+            }
+        }
+        return null;
     }
     
     addNoteToGroup(groupId: string, noteData: Partial<SingleNote>, duration: NoteDuration): string | null {
@@ -86,13 +109,35 @@ export class MelodyEditorService {
     }
     
     removeNote(id: string): void {
-        const currentElements = this.elementsSubject.value;
-        const newElements = currentElements.filter(e => e.id !== id);
-        this.elementsSubject.next(newElements);
+        // También dentro de grupos genéricos, en simetría con addNoteAfter:
+        // borrar una nota anidada en `(...)` la quita de su grupo.
+        const newElements = this.removeFromGroups(this.elementsSubject.value, id);
+        if (newElements) {
+            this.elementsSubject.next(newElements);
+        }
         // If the removed note was selected, deselect
         if (this.selectedElementId === id) {
             this.selectedElementIdSubject.next(null);
         }
+    }
+
+    /** Quita `id` del nivel que lo contenga (grupos incluidos); `null` si no está. */
+    private removeFromGroups(elements: MusicElement[], id: string): MusicElement[] | null {
+        if (elements.some(e => e.id === id)) {
+            return elements.filter(e => e.id !== id);
+        }
+        for (let i = 0; i < elements.length; i++) {
+            const element = elements[i];
+            if (element.type === 'group' && element.children) {
+                const newChildren = this.removeFromGroups(element.children, id);
+                if (newChildren) {
+                    const newElements = [...elements];
+                    newElements[i] = { ...element, children: newChildren } as GenericGroup;
+                    return newElements;
+                }
+            }
+        }
+        return null;
     }
     
     selectNote(id: string | null): void {

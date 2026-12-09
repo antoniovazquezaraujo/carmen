@@ -320,6 +320,82 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
      this.melodyEditorService.selectNote(id);
   }
 
+  /**
+   * Nota o silencio seleccionado, si lo hay. Es el objetivo de la barra de
+   * edición táctil: los marcadores de grupo y los acordes/arpegios no la
+   * muestran porque sus operaciones son otras.
+   */
+  get selectedSingleNote(): SingleNote | null {
+    if (!this.focusedElement || (this.focusedElement.type !== 'note' && this.focusedElement.type !== 'rest')) {
+      return null;
+    }
+    return this.focusedElement as SingleNote;
+  }
+
+  /** Valor visible de la nota seleccionada: grado, `s` o `$variable`. */
+  get selectedNoteValueText(): string {
+    const note = this.selectedSingleNote;
+    if (!note) {
+      return '';
+    }
+    if (note.variableName) {
+      return '$' + note.variableName;
+    }
+    return note.value === null ? 's' : String(note.value);
+  }
+
+  /** Duración explícita de la nota seleccionada, o `inherited` si hereda. */
+  get selectedNoteDurationText(): string {
+    return this.selectedSingleNote?.duration ?? 'inherited';
+  }
+
+  get selectedNoteIsRest(): boolean {
+    return this.selectedSingleNote?.value === null;
+  }
+
+  /** Un token `$variable` no tiene valor editable desde la GUI. */
+  get selectedNoteIsVariable(): boolean {
+    return this.selectedSingleNote?.variableName !== undefined;
+  }
+
+  // --- Barra de edición táctil ---
+  // Cada botón reutiliza la operación equivalente de rueda/teclado, sin
+  // semántica nueva: valor ±1 grado, un paso del anillo de duraciones,
+  // silencio nota<->`s`, Insert y Delete.
+
+  touchChangeValue(delta: number): void {
+    const note = this.selectedSingleNote;
+    if (note) {
+      this.changeNoteValue(note.id, delta);
+    }
+  }
+
+  touchChangeDuration(delta: number): void {
+    const note = this.selectedSingleNote;
+    if (note) {
+      this.changeDuration(note.id, delta);
+    }
+  }
+
+  touchToggleSilence(): void {
+    const note = this.selectedSingleNote;
+    if (note) {
+      this.toggleSilence(note.id);
+    }
+  }
+
+  touchInsertNote(): void {
+    this.insertNote();
+  }
+
+  touchDeleteNote(): void {
+    this.deleteNote();
+  }
+
+  closeTouchControls(): void {
+    this.selectElement(null);
+  }
+
   onNoteClick(element: MusicElement): void {
     this.selectElement(element.id);
   }
@@ -549,7 +625,13 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
   }
   
   onEditorClick(event: MouseEvent) {
-    const clickedInsideNote = (event.target as HTMLElement).closest('app-melody-note, app-melody-group, .group-marker');
+    // La barra táctil y el botón de añadir también cuentan como "dentro":
+    // si no, su clic burbujea hasta aquí y deselecciona la nota que la
+    // propia operación acaba de seleccionar (p. ej. tras Delete, cuando la
+    // barra se recrea durante el mismo clic).
+    const clickedInsideNote = (event.target as HTMLElement).closest(
+      'app-melody-note, app-melody-group, .group-marker, .note-touch-controls, .add-note'
+    );
     if (!clickedInsideNote) {
       this.melodyEditorService.selectNote(null);
     }
