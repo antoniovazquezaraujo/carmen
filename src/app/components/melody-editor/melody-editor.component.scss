@@ -232,3 +232,111 @@ app-melody-group.playing {
   color: inherit;
   user-select: none;
 }
+
+// Barra de edición táctil de la nota seleccionada. Oculta por defecto:
+// en escritorio mandan la rueda y el teclado, sin cambio de layout.
+.note-touch-controls {
+  display: none;
+}
+
+// Solo en móvil con puntero grueso (sin rueda ni teclas de edición).
+// Va en flujo bajo la melodía: no tapa notas ni paneles, y desaparece
+// al deseleccionar o con su botón de cierre.
+@media (max-width: 768px) and (pointer: coarse) {
+  // Dos filas fijas: steppers de duración/valor y acciones. Sin
+  // etiquetas visibles (duración a la izquierda, valor a la derecha,
+  // ambos con −/+), para que quepa a 360px sin envolver a una
+  // tercera fila.
+  .note-touch-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px;
+    border: 1px solid var(--mr-border, #e3dccf);
+    border-radius: var(--mr-radius-sm, 8px);
+    background-color: var(--mr-surface-soft, #f8f4ec);
+    color: var(--mr-ink, #211d19);
+    font-family: var(--mr-font-ui, inherit);
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .touch-control-group {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .touch-control-actions {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr 1fr 40px;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .touch-control-value {
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .touch-control-button {
+    min-width: 40px;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 1px solid var(--mr-border-strong, #cfc5b5);
+    border-radius: var(--mr-radius-sm, 8px);
+    background-color: var(--mr-surface-strong, #ffffff);
+    color: var(--mr-ink, #211d19);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active {
+      background-color: var(--mr-accent-soft, #e4f2ef);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--mr-focus, 0 0 0 3px rgba(15, 118, 110, 0.22));
+    }
+  }
+
+  .touch-control-action {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .touch-control-danger {
+    color: var(--mr-danger, #b42318);
+  }
+
+  // El botón de añadir nota también debe poder tocarse sin apuntar.
+  .note-item.add-note {
+    min-width: 44px;
+    height: 44px;
+    justify-content: center;
+
+    .note-value {
+      font-size: 18px;
+    }
+  }
+}

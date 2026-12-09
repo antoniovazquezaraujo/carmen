@@ -18,6 +18,57 @@
         </div>
       </div>
     </div>
+
+    <!-- Barra de edición táctil: solo se muestra en móvil con puntero
+         grueso (CSS), donde no hay rueda ni teclado. Cada botón reutiliza
+         la operación equivalente de rueda/teclado. -->
+    @if (selectedSingleNote) {
+      <div class="note-touch-controls" role="toolbar" aria-label="Note editing controls"
+           (click)="$event.stopPropagation()">
+        <!-- Sin etiquetas visibles: a la izquierda la duración, con su
+             lectura tipo `4n` (en blanco = heredada); a la derecha el
+             valor, con su lectura numérica. Ambos steppers con −/+. -->
+        <div class="touch-control-group" role="group" aria-label="Duration">
+          <button type="button" class="touch-control-button"
+                  (click)="touchChangeDuration(-1)"
+                  aria-label="Shorter duration">−</button>
+          <output class="touch-control-value"
+                  [attr.aria-label]="'Current note duration: ' + selectedNoteDurationText"
+                  [title]="selectedNoteDurationText">{{ selectedNoteDurationText === 'inherited' ? '' : selectedNoteDurationText }}</output>
+          <button type="button" class="touch-control-button"
+                  (click)="touchChangeDuration(1)"
+                  aria-label="Longer duration">+</button>
+        </div>
+        <div class="touch-control-group" role="group" aria-label="Value">
+          <button type="button" class="touch-control-button"
+                  (click)="touchChangeValue(-1)"
+                  [disabled]="selectedNoteIsVariable"
+                  aria-label="Decrease note value">−</button>
+          <output class="touch-control-value" aria-label="Current note value"
+                  [title]="selectedNoteValueText">{{ selectedNoteValueText }}</output>
+          <button type="button" class="touch-control-button"
+                  (click)="touchChangeValue(1)"
+                  [disabled]="selectedNoteIsVariable"
+                  aria-label="Increase note value">+</button>
+        </div>
+        <div class="touch-control-actions">
+          <button type="button" class="touch-control-button touch-control-action"
+                  (click)="touchToggleSilence()"
+                  [disabled]="selectedNoteIsVariable"
+                  [attr.aria-pressed]="selectedNoteIsRest"
+                  [attr.aria-label]="selectedNoteIsRest ? 'Turn rest into note' : 'Turn note into rest'">{{ selectedNoteIsRest ? 'Note' : 'Rest' }}</button>
+          <button type="button" class="touch-control-button touch-control-action"
+                  (click)="touchInsertNote()"
+                  aria-label="Insert note after selected">Insert</button>
+          <button type="button" class="touch-control-button touch-control-action touch-control-danger"
+                  (click)="touchDeleteNote()"
+                  aria-label="Delete selected note">Delete</button>
+          <button type="button" class="touch-control-button"
+                  (click)="closeTouchControls()"
+                  aria-label="Close note controls">×</button>
+        </div>
+      </div>
+    }
   </div>
 </div>
 

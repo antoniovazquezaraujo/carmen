@@ -372,6 +372,8 @@ Inside a `PATTERN`, groups **subdivide**: children with an explicit duration kee
 
 In the visual editor, a note without its own duration **does not show it** (it inherits from the group). Hovering the note activates the duration area (no symbol): the wheel over it changes the duration and, from then on, it stays explicit and visible. The cycle includes the **empty** state: wheel past `4m`/`8t` and the note goes back to having no duration (inherited). The wheel offers `4m` and `2m`; `1m` is not in the wheel because it equals `1n` in 4/4, and other measure counts can be written in the `.mr` text.
 
+On a touch screen there is no wheel or keyboard, so tapping a note selects it and shows an editing bar below the melody: duration −/+ on the left (the readout stays blank when the note has no duration of its own), value −/+ on the right, a rest toggle, insert and delete. These are exactly the wheel/keyboard operations, with 44px touch targets; notes themselves also grow taller so they can be tapped without aiming.
+
 ### 4.5. Note variables
 
 A single note can come from a numeric variable: `4t:$grado` (with `$grado = -5`, it sounds `-5`). If the variable exists but is not a number, the event is played as a **rest of its duration** and the rest of the melody sounds unchanged, without console noise; if the variable is not defined, the app logs the error to the console (and the event stays silent).
