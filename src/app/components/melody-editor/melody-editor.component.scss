@@ -243,13 +243,16 @@ app-melody-group.playing {
 // Va en flujo bajo la melodía: no tapa notas ni paneles, y desaparece
 // al deseleccionar o con su botón de cierre.
 @media (max-width: 768px) and (pointer: coarse) {
+  // Dos filas fijas: steppers de valor/duración y acciones. Sin
+  // etiquetas visibles (flechas verticales = valor, −/+ = duración),
+  // para que quepa a 360px sin envolver a una tercera fila.
   .note-touch-controls {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 8px 16px;
+    gap: 6px;
     margin-top: 8px;
-    padding: 8px;
+    padding: 6px;
     border: 1px solid var(--mr-border, #e3dccf);
     border-radius: var(--mr-radius-sm, 8px);
     background-color: var(--mr-surface-soft, #f8f4ec);
@@ -259,32 +262,38 @@ app-melody-group.playing {
     max-width: 100%;
   }
 
-  .touch-control-group,
-  .touch-control-actions {
-    display: flex;
+  .touch-control-group {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
   }
 
-  .touch-control-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--mr-ink-soft, #4f4941);
+  .touch-control-actions {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr 1fr 40px;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
   }
 
   .touch-control-value {
-    min-width: 44px;
+    min-width: 0;
+    overflow: hidden;
     text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 15px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
 
   .touch-control-button {
-    min-width: 44px;
+    min-width: 40px;
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 6px;
     border: 1px solid var(--mr-border-strong, #cfc5b5);
     border-radius: var(--mr-radius-sm, 8px);
     background-color: var(--mr-surface-strong, #ffffff);

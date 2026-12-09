@@ -235,9 +235,18 @@ describe('MelodyEditorComponent · barra de edición táctil', () => {
         expect(scss).toMatch(/\.note-touch-controls\s*\{\s*display:\s*none;/);
         const mobile = scss.split('@media (max-width: 768px) and (pointer: coarse)')[1] ?? '';
         expect(mobile).toContain('.note-touch-controls');
-        expect(mobile).toMatch(/\.note-touch-controls\s*\{[^}]*display:\s*flex;/);
-        expect(mobile).toContain('min-width: 44px');
+        // Dos filas en rejilla (steppers + acciones), sin tercera fila.
+        expect(mobile).toMatch(/\.note-touch-controls\s*\{[^}]*display:\s*grid;/);
+        expect(mobile).toMatch(/\.touch-control-actions\s*\{[^}]*grid-column:\s*1 \/ -1;/);
+        // 44px de alto; 40px de ancho en los steppers para caber a 360px.
+        expect(mobile).toContain('min-width: 40px');
         expect(mobile).toContain('min-height: 44px');
+        // Sin etiquetas visibles: flechas verticales para el valor y
+        // lectura abreviada de la duración heredada.
+        expect(html).not.toContain('touch-control-label');
+        expect(html).toContain('↓');
+        expect(html).toContain('↑');
+        expect(html).toContain("'inh.'");
         // El botón de añadir nota también crece en táctil.
         expect(mobile).toMatch(/\.note-item\.add-note\s*\{[^}]*height:\s*44px;/);
 

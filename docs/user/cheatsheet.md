@@ -147,7 +147,7 @@ Numeric settings accept `$variable`.
 | Delete | `Del` |
 | Move focus | ← → |
 | Value up/down | ↑ ↓ |
-| Edit on touch screens | Tap a note: the bar below the melody offers value −/+, duration −/+, rest, insert and delete |
+| Edit on touch screens | Tap a note: the bar below the melody offers value ↓/↑, duration −/+, rest, insert and delete |
 
 ## `.mr` view
 

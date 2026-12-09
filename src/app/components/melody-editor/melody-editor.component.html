@@ -25,24 +25,28 @@
     @if (selectedSingleNote) {
       <div class="note-touch-controls" role="toolbar" aria-label="Note editing controls"
            (click)="$event.stopPropagation()">
+        <!-- Sin etiquetas visibles: el valor se distingue por las flechas
+             verticales y su lectura numérica; la duración, por −/+ y su
+             lectura tipo `4n` (`inh.` = heredada). -->
         <div class="touch-control-group" role="group" aria-label="Value">
-          <span class="touch-control-label" aria-hidden="true">Value</span>
           <button type="button" class="touch-control-button"
                   (click)="touchChangeValue(-1)"
                   [disabled]="selectedNoteIsVariable"
-                  aria-label="Decrease note value">−</button>
-          <output class="touch-control-value" aria-label="Current note value">{{ selectedNoteValueText }}</output>
+                  aria-label="Decrease note value">↓</button>
+          <output class="touch-control-value" aria-label="Current note value"
+                  [title]="selectedNoteValueText">{{ selectedNoteValueText }}</output>
           <button type="button" class="touch-control-button"
                   (click)="touchChangeValue(1)"
                   [disabled]="selectedNoteIsVariable"
-                  aria-label="Increase note value">+</button>
+                  aria-label="Increase note value">↑</button>
         </div>
         <div class="touch-control-group" role="group" aria-label="Duration">
-          <span class="touch-control-label" aria-hidden="true">Duration</span>
           <button type="button" class="touch-control-button"
                   (click)="touchChangeDuration(-1)"
                   aria-label="Shorter duration">−</button>
-          <output class="touch-control-value" aria-label="Current note duration">{{ selectedNoteDurationText }}</output>
+          <output class="touch-control-value"
+                  [attr.aria-label]="'Current note duration: ' + selectedNoteDurationText"
+                  [title]="selectedNoteDurationText">{{ selectedNoteDurationText === 'inherited' ? 'inh.' : selectedNoteDurationText }}</output>
           <button type="button" class="touch-control-button"
                   (click)="touchChangeDuration(1)"
                   aria-label="Longer duration">+</button>
