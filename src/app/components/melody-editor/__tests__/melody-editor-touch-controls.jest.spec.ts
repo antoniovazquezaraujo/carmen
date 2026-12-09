@@ -241,12 +241,16 @@ describe('MelodyEditorComponent · barra de edición táctil', () => {
         // 44px de alto; 40px de ancho en los steppers para caber a 360px.
         expect(mobile).toContain('min-width: 40px');
         expect(mobile).toContain('min-height: 44px');
-        // Sin etiquetas visibles: flechas verticales para el valor y
-        // lectura abreviada de la duración heredada.
+        // Sin etiquetas visibles: duración a la izquierda y valor a la
+        // derecha, ambos steppers con −/+ y la duración heredada en
+        // blanco (solo el aria-label/title dice «inherited»).
         expect(html).not.toContain('touch-control-label');
-        expect(html).toContain('↓');
-        expect(html).toContain('↑');
-        expect(html).toContain("'inh.'");
+        expect(html).not.toContain('↓');
+        expect(html).not.toContain('↑');
+        expect(html).not.toContain('inh.');
+        expect(html.indexOf('aria-label="Duration"'))
+            .toBeLessThan(html.indexOf('aria-label="Value"'));
+        expect(html).toContain("selectedNoteDurationText === 'inherited' ? ''");
         // El botón de añadir nota también crece en táctil.
         expect(mobile).toMatch(/\.note-item\.add-note\s*\{[^}]*height:\s*44px;/);
 

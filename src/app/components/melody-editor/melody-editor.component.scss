@@ -243,9 +243,10 @@ app-melody-group.playing {
 // Va en flujo bajo la melodía: no tapa notas ni paneles, y desaparece
 // al deseleccionar o con su botón de cierre.
 @media (max-width: 768px) and (pointer: coarse) {
-  // Dos filas fijas: steppers de valor/duración y acciones. Sin
-  // etiquetas visibles (flechas verticales = valor, −/+ = duración),
-  // para que quepa a 360px sin envolver a una tercera fila.
+  // Dos filas fijas: steppers de duración/valor y acciones. Sin
+  // etiquetas visibles (duración a la izquierda, valor a la derecha,
+  // ambos con −/+), para que quepa a 360px sin envolver a una
+  // tercera fila.
   .note-touch-controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
