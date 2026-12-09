@@ -372,7 +372,7 @@ En un `PATTERN`, los grupos **subdividen**: los hijos con duración explícita l
 
 En el editor visual, una nota sin duración propia **no la muestra** (la hereda del grupo). Al pasar el ratón por la nota, la zona de duración queda activa (sin símbolo): con la rueda sobre ella la cambias y, a partir de ahí, queda como duración explícita y visible. El ciclo incluye el **vacío**: si sigues girando más allá de `4m`/`8t`, la nota vuelve a quedarse sin duración (heredada). La rueda ofrece `4m` y `2m`; `1m` no está porque equivale a `1n` en 4/4, y otros números de compases se escriben en el texto `.mr`.
 
-En una pantalla táctil no hay rueda ni teclado, así que al tocar una nota se selecciona y aparece una barra de edición bajo la melodía: duración −/+ a la izquierda (el indicador queda en blanco cuando la nota no tiene duración propia), valor −/+ a la derecha, alternar silencio, insertar y borrar. Son exactamente las operaciones de rueda y teclado, con objetivos táctiles de 44px; las notas también crecen en alto para poder tocarlas sin apuntar.
+En una pantalla táctil no hay rueda ni teclado, así que al tocar una nota se selecciona y aparece una barra de edición bajo la melodía: duración −/+ a la izquierda (el indicador queda en blanco cuando la nota no tiene duración propia), valor −/+ a la derecha, alternar silencio, insertar y borrar. Son exactamente las operaciones de rueda y teclado, con objetivos táctiles de 44px; las notas también crecen en alto para poder tocarlas sin apuntar. Los campos numéricos (repeticiones, BPM, valores de presets y procedures, variables) también crecen a 44px de alto con una fuente mayor en pantallas táctiles, y al tocarlos se abre el teclado numérico.
 
 ### 4.5. Variables de nota
 

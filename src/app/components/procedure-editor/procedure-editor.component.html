@@ -32,7 +32,7 @@
                 <option [value]="scale">{{scale}}</option>
               }
             </select>
-            <input type="number"
+            <input type="number" inputmode="numeric"
               class="number-input"
               [(ngModel)]="operation.fromOrdinal"
               (ngModelChange)="onModulateChange()"
@@ -42,7 +42,7 @@
               tooltipPosition="top"
               aria-label="From tritone">
             <span class="modulate-arrow" aria-hidden="true">→</span>
-            <input type="number"
+            <input type="number" inputmode="numeric"
               class="number-input"
               [(ngModel)]="operation.toOrdinal"
               (ngModelChange)="onModulateChange()"
@@ -53,7 +53,7 @@
               aria-label="To tritone">
           }
           @if (operation.type === 'ADD_TRITONE' || operation.type === 'REMOVE_TRITONE') {
-            <input type="number"
+            <input type="number" inputmode="numeric"
               class="number-input"
               [(ngModel)]="operation.keepPosition"
               (ngModelChange)="onTritoneChange()"

@@ -1270,3 +1270,104 @@ html body .song-editor .playback-controls .toolbar-help-button:focus-visible {
   background: #0b5f59 !important;
   color: #ffffff !important;
 }
+
+/* --------------------------------------------------------------------------
+   Campos numéricos táctiles
+   --------------------------------------------------------------------------
+   En móvil con puntero grueso los inputs numéricos se tocan sin apuntar:
+   44px de alto y fuente de 16px (por debajo, Safari/iOS puede hacer zoom
+   automático al enfocar). Sin steppers nuevos: al tocarlos se abre el
+   teclado numérico. Los enteros sin signo llevan inputmode="numeric" en el
+   template; los con signo (-999..999, step de VARY) no, porque en iOS ese
+   teclado no ofrece tecla de menos y type="number" ya pide el teclado
+   adecuado en Android. Escritorio no cambia: todo va dentro de la media
+   query táctil que usa el resto del trabajo móvil.
+
+   Va al final de theme.css (último CSS global en angular.json) y con
+   selectores reforzados: las métricas de fila de styles.css
+   (html body .commands-row input.command-value.number-input, 20px/12px) y
+   las reglas de variables/cabecera de este fichero ganaban en
+   especificidad a una regla genérica input[type="number"]. */
+@media (max-width: 768px) and (pointer: coarse) {
+  html body input[type="number"] {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: none !important;
+    width: 60px !important;
+    min-width: 48px !important;
+    max-width: 60px !important;
+    padding: 0 6px !important;
+    font-size: 16px !important;
+    line-height: normal !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Cabecera de canción: repeticiones (1-99) y BPM (30-240). */
+  html body .song-editor .playback-controls input[type="number"]#repetitions {
+    width: 56px !important;
+    max-width: 56px !important;
+    height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  html body .song-editor .playback-controls input[type="number"]#bpm {
+    width: 64px !important;
+    max-width: 64px !important;
+    height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  /* Variables numéricas (-999..999), en el formulario y en la lista. */
+  html body app-variable-declaration input[type="number"].number-input {
+    flex: 0 0 auto !important;
+    width: 64px !important;
+    max-width: 64px !important;
+    height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  /* Filas densas de presets/procedures: el ancho sigue al contenido
+     (field-sizing) con suelo tocable de 48px y techo para «-999»; el chip
+     envuelve a otra línea antes que encoger el input. */
+  html body .commands-row .command input[type="number"].number-input,
+  html body .operations-row .operation-item input[type="number"].number-input {
+    width: auto !important;
+    min-width: 48px !important;
+    max-width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: none !important;
+    margin: 0 1px !important;
+    font-size: 16px !important;
+    line-height: normal !important;
+  }
+
+  /* Listas de números (patrones de intensidad/octava): son texto porque
+     necesitan espacios y signo, así que sin inputmode, pero con la misma
+     altura y fuente táctiles. */
+  html body .commands-row .command input.intensity-pattern-input,
+  html body .commands-row .command input.intensity-ramp-input,
+  html body .commands-row .command input.octave-pattern-input {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: none !important;
+    font-size: 16px !important;
+    line-height: normal !important;
+  }
+
+  /* Repeticiones de bloque: ya eran 48x44 desde el layout móvil de parts;
+     conservan su ancho y solo suben la fuente a 16px. */
+  html body .block-header input#repeatingTimes.repetitions-input {
+    width: 48px !important;
+    max-width: 48px !important;
+    height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  /* Sin flechas nativas al enfocar: en táctil no hay hover y las flechas
+     robarían ancho al valor; el teclado numérico es la vía de edición. */
+  html body input[type="number"]:focus,
+  html body input[type="number"]:hover {
+    appearance: textfield !important;
+  }
+}

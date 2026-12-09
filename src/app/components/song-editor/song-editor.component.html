@@ -27,7 +27,7 @@
           `ngModelChange` sincroniza el modelo MIENTRAS se escribe
           (no solo al salir del campo), para que guardar/aplicar
           usen siempre el valor visible. -->
-          <input type="number" id="repetitions" class="number-input"
+          <input type="number" inputmode="numeric" id="repetitions" class="number-input"
             [ngModel]="song.repeats" (ngModelChange)="onRepeatsChange($event)" min="1" max="99" step="1"
             pTooltip="Repeticiones de la canción" tooltipPosition="top" aria-label="Repeat">
         </div>
@@ -36,7 +36,7 @@
           <span class="toolbar-label">BPM</span>
           <!-- BPM canónico en Song.bpm (30-240, rango del formato .mr);
           `ngModelChange` mantiene el modelo en sync al teclear. -->
-          <input type="number" id="bpm" class="number-input"
+          <input type="number" inputmode="numeric" id="bpm" class="number-input"
             [ngModel]="song.bpm" (ngModelChange)="onBpmChange($event)" min="30" max="240" step="1"
             pTooltip="Tempo (BPM)" tooltipPosition="top" aria-label="BPM">
         </div>
