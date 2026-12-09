@@ -56,7 +56,6 @@
           <input
             type="number"
             class="number-input"
-            style="width:45px !important; max-width:45px !important;"
             [(ngModel)]="newVariable.value"
             name="value"
             autocomplete="off"
@@ -116,8 +115,7 @@
             <input
               type="number"
               class="number-input"
-              style="width:45px !important; max-width:45px !important;"
-              [(ngModel)]="variable.value"
+                [(ngModel)]="variable.value"
               (ngModelChange)="updateVariable(i)"
               autocomplete="off"
               [min]="-999"

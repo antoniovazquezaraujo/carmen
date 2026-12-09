@@ -131,7 +131,7 @@
                   }
                 </select>
               } @else {
-                <input type="number"
+                <input type="number" inputmode="numeric"
                   class="command-value number-input"
                   [ngModel]="command.value"
                   (ngModelChange)="handleValueInput($event, command)"
