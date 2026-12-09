@@ -75,3 +75,34 @@
 .parts-splitter:focus-visible {
     outline: none;
 }
+
+/* ==========================================================================
+   Móvil y tablet estrecha (<=768px, el breakpoint dominante del proyecto):
+   la fila horizontal no cabe —con 3 parts son 800px de contenido en 332px
+   visibles a 390px, y a 768px la tercera part quedaba cortada— y el
+   splitter de 10px no se puede agarrar con el dedo. Las parts se apilan
+   en vertical a ancho completo y se lee/editan con scroll vertical, que
+   es el gesto natural en pantalla táctil. Los anchos explícitos en px que
+   fija el arrastre en escritorio se anulan aquí para que una part nunca
+   desborde al girar o estrechar la ventana.
+   ========================================================================== */
+@media (max-width: 768px) {
+    .parts {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        overflow-x: visible;
+        padding-bottom: 0;
+    }
+
+    .parts > app-part {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .parts-splitter {
+        display: none;
+    }
+}
