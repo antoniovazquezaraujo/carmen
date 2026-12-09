@@ -373,10 +373,26 @@ h1 { /* Add some style for the header */
   box-shadow: inset 0 0 0 2px #2e7d32;
 }
 
-/* Estilo para botones con texto */
-.p-button[label] {
+/* Buttons with a text label.
+   The general .p-button rules force 20x20px for icon-only buttons; applied
+   to a labeled button they clip the text ("Vali", "Apl"). The template's
+   label attribute does not survive in the DOM PrimeNG renders, so match on
+   the rendered label instead. The :root prefix is load-bearing: a later
+   ":root .p-button" rule in this file re-imposes 20x20px and, at equal
+   specificity, would win by source order. */
+:root .p-button:has(> .p-button-label) {
   width: auto !important;
-  padding: 0.25rem 0.5rem !important;
+  height: auto !important;
+  min-height: 32px !important;
+  padding: 0.25rem 0.75rem !important;
+}
+
+/* On touch screens, labeled buttons should be tappable without aiming. */
+@media (pointer: coarse) {
+  :root .p-button:has(> .p-button-label) {
+    min-height: 44px !important;
+    padding: 0.5rem 1rem !important;
+  }
 }
 
 .p-button .p-button-label {

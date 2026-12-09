@@ -15,6 +15,10 @@ All notable changes to **Carmen**. Format based on
 - **Examples**: added **Shop Pen**, a four-pass modulation study that combines a decorated pattern with three anchored `MODULATE` procedures.
 - **Examples**: added **Allariz**, a five-cycle, two-part study with collapsed WHITE chords, decorated patterns and a BLUE key change.
 
+### Fixed
+
+- **Labeled buttons no longer clipped**: the global 20×20px icon-button rule also squeezed buttons with a text label (Validate/Apply/Revert in the `.mr` dialog rendered as "Vali"/"Apl"/"Rev"). Labeled buttons now size to their text, with a 44px minimum height on touch screens.
+
 ### Changed
 
 - **`.mr` format v3**: files now use `version 3`. The parser rejects `version 2` and earlier.
