@@ -37,10 +37,23 @@ describe('App shell · theme selector', () => {
 });
 
 describe('App shell · brand', () => {
-    it('usa el wordmark de Carmen en la cabecera', () => {
+    it('usa el wordmark de Carmen como marca decorativa', () => {
         expect(template).toContain('src="assets/brand/carmen.svg"');
-        expect(template).toContain('alt="Carmen"');
+        expect(template).toContain('alt=""');
+        expect(template).toContain('aria-hidden="true"');
         expect(logo).toContain('fill="#ffffff"');
+    });
+
+    it('muestra el lockup de marca, descriptor y versión', () => {
+        expect(template).toContain('class="brand-name">Carmen</span>');
+        expect(template).toContain('class="brand-tagline">The harmonic sequencer</span>');
+        expect(template).toContain('class="brand-version">Version {{ appVersion }}</span>');
+    });
+
+    it('toma la versión de package.json y no la hardcodea', () => {
+        expect(component).toContain("import { version as packageVersion } from '../../package.json';");
+        expect(component).toContain('public readonly appVersion = packageVersion;');
+        expect(template).not.toMatch(/Version \d+\.\d+\.\d+/);
     });
 
     it('mantiene la paleta fija del wordmark en ambos temas', () => {
