@@ -72,21 +72,17 @@ export class NoteGenerationService {
     sourcePresetId?: number,
     sourceProcedureId?: number
   ): NoteData[] {
-    console.log(`[NoteGenSvc] === generateNotesForMelody START === Melody ID: ${melody.id}`);
-    console.log(`[NoteGenSvc] Player state: ${JSON.stringify(player)}`);
     
     let rootNoteDatas: NoteData[] = [];
     const notesToParse = melody.notes || '';
     // Q6(a): la duración por defecto de la melodía (`notes default <dur>` en
     // `.mr`) sustituye al fallback 16n para las notas raíz sin duración.
     const fallbackDuration = melody.defaultDuration ?? '16n';
-    console.log(`[NoteGenSvc] Notes string to parse: "${notesToParse}"`);
 
     // 1. Parse the string into NoteData[]
     if (notesToParse.trim().length > 0) {
       try {
         rootNoteDatas = parseBlockNotes(notesToParse);
-        console.log(`[NoteGenSvc] Parsed NoteData (before propagation):`, JSON.stringify(rootNoteDatas));
       } catch (e) {
         if (isStringVariableNoteError(e)) {
           // #19: una `$variable` string (p. ej. `$motif = "4t:0"`) todavía no
@@ -128,16 +124,12 @@ export class NoteGenerationService {
 
     // --- Skip duration propagation if we just created the default rest --- 
     if (rootNoteDatas.length === 1 && rootNoteDatas[0].type === 'rest' && notesToParse.trim().length === 0) {
-        console.log(`[NoteGenSvc] Skipping duration propagation for default rest.`);
     } else {
         // 2. Propagate group durations (only needed if parsing occurred)
-        console.log(`[NoteGenSvc] Propagating durations...`);
         rootNoteDatas.forEach(rootNote => this.propagateGroupDurations(rootNote));
-        console.log(`[NoteGenSvc] NoteData after propagation:`, JSON.stringify(rootNoteDatas));
     }
 
     // 3. Process individual notes/groups based on PlayMode
-    console.log(`[NoteGenSvc] Processing individual notes/groups...`);
     const finalPlayableNotes: NoteData[] = [];
     for (const noteData of rootNoteDatas) {
         finalPlayableNotes.push(...this.processSingleNoteData(noteData, player, fallbackDuration));
@@ -149,8 +141,6 @@ export class NoteGenerationService {
     const expandedNotes = this.applyOctavePattern(finalPlayableNotes, player.octavePattern);
     this.applyVelocityProfile(expandedNotes, player);
     // <<< Add log before final return >>>
-    console.log(`[NoteGenSvc] === generateNotesForMelody RETURNING === Count: ${expandedNotes.length}, Content: ${JSON.stringify(expandedNotes)}`);
-    console.log(`[NoteGenSvc] === generateNotesForMelody END ===`);
     return expandedNotes;
   }
 

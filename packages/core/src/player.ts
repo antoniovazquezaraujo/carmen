@@ -343,7 +343,6 @@ export class Player {
             return noteResult.success && noteResult.data ? noteResult.data : new NoteData({ type: 'note', note: midiNote });
         });
         
-        console.log(`[Player] getSelectedNotes for grade ${this.selectedNote}: Density=${this.density}, Gap=${this.gap}, Inversion=${this.inversion}, Octave=${this.octave}, Tonality=${this.tonality} -> MIDI Notes:`, midiNotes.map(n=>n.note));
         return midiNotes; 
     }
 
@@ -468,7 +467,6 @@ export class Player {
     }
 
     executePreset(preset: Preset): void {
-        console.log(`[Player] Executing preset '${preset.label}' on player for instrument ${this.instrumentId}`);
         preset.settings.forEach(setting => {
             setting.execute(this);
         });
