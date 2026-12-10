@@ -50,7 +50,8 @@ npm test && npm run build
 ```bash
 git checkout develop && git pull origin develop
 git checkout -b release/vX.Y.Z
-# mueve [Unreleased] a [X.Y.Z] con fecha y actualiza las versiones de los paquetes si aplica
+# mueve [Unreleased] a [X.Y.Z] con fecha, actualiza la versión raíz (cabecera)
+# y las versiones de los paquetes si aplica
 npm test && npm run build
 ```
 Abre un PR a `develop` y mergea con CI en verde.

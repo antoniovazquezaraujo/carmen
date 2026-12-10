@@ -17,6 +17,7 @@ All notable changes to **Carmen**. Format based on
 - **Examples**: added **Argumental**, an eight-cycle, three-part study of `SPAN 3 LEFT`, inversion and decorated patterns.
 - **Examples**: added **Spider-man**, a two-cycle, two-part study with `SPAN 2`, inversions, a `MODULATE` anchor and stateful presets.
 - **npm packages**: `carmen-core@2.0.0` and `carmen-cli@2.0.0` are published with this release; the CLI understands `.mr` v3.
+- **Brand lockup**: the header now pairs the keyboard mark with “Carmen”, the descriptor “The harmonic sequencer” and the release version, read from `package.json`.
 
 ### Fixed
 
