@@ -45,6 +45,7 @@ syn match   mrSection "^\s*\zs\(song\|version\|vars\|part\|block\|notes\|command
 
 " Atributos de cabecera / notas.
 syn keyword mrModifier repeats bpm default instrument
+      \ KEEP SPAN LEFT RIGHT FROM TO
 
 " ---------------------------------------------------------------------------
 " DSL: comandos, operadores y variables
@@ -54,14 +55,16 @@ syn keyword mrEnum CHORD ASCENDING DESCENDING ASC_DESC DESC_ASC
       \ EVEN_ASC_ODD_ASC EVEN_ASC_ODD_DESC EVEN_DESC_ODD_DESC EVEN_DESC_ODD_ASC
       \ ODD_ASC_EVEN_ASC ODD_ASC_EVEN_DESC ODD_DESC_EVEN_DESC ODD_DESC_EVEN_ASC
       \ RANDOM PATTERN
+      \ BOTH_HIGH BOTH_LOW LOW_HIGH HIGH_LOW NONE
+      \ DDD DDU DUD DUU UDD UDU UUD UUU
 
-syn keyword mrScale WHITE BLUE RED BLACK PENTA TONES FULL
+syn keyword mrScale WHITE BLUE RED BLACK GREEN PINK TONES FULL
 syn keyword mrInstrument PIANO
 
 " Comandos después de mrEnum/mrScale para que PATTERN mande como comando.
 syn keyword mrCommand OCT SCALE GAP PLAYMODE WIDTH INV INVERSION KEY
       \ SHIFTSTART SHIFTSIZE SHIFTVALUE INTENSITY INTENSITY_PATTERN INTENSITY_RAMP
-      \ PATTERN VARY ASSIGN
+      \ PATTERN VARY ASSIGN COLLAPSE MODULATE INVERT ADD REMOVE TRITONE
 
 syn match   mrVariable "\$[A-Za-z_][A-Za-z0-9_]*"
 
