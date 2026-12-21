@@ -79,6 +79,51 @@ function analyze(views = enumerate()) {
     };
 }
 
+function frame(notes, labels = 'xxxxxxxxxxxx') {
+    const grid = [[5, 6, 7], [4, null, 8], [3, null, 9], [2, null, 10], [1, 0, 11]];
+    return grid.map(row => '|' + row.map(n =>
+        n === null ? ' ' : notes.includes(n) ? labels[n] : '.'
+    ).join('|') + '|');
+}
+
+function panels(cards) {
+    const lines = ['```text'];
+    for (let i = 0; i < cards.length; i += 4) {
+        const group = cards.slice(i, i + 4);
+        if (i) lines.push('');
+        group[0].forEach((_, row) =>
+            lines.push(group.map(card => card[row].padEnd(10)).join('').trimEnd()));
+    }
+    return [...lines, '```', ''];
+}
+
+function atlas({ structures, sets }) {
+    const lines = ['## Reading the frames', '',
+        'Start at the bottom middle and move clockwise, one semitone per cell.',
+        'A dot marks an empty pitch. The three interior spaces are outside the octave.', '',
+        '### Shapes by pitch count', '',
+        'Each x marks a pitch. The digits above each frame give the cyclic steps, including the return to 12.', ''];
+    for (const [size, shapes] of Object.entries(Object.groupBy(structures, s => s.notes.length))) {
+        lines.push('#### ' + size + ' pitches', '',
+            ...panels(shapes.map(s => [s.steps.join(''), ...frame(s.notes)])));
+    }
+    lines.push('### Views in the parent frame', '',
+        'D is the reference at the bottom, even when absent. Lowercase means flat.',
+        'Match the digits below each view to the shapes above. The starting pitch may differ.', '');
+    const views = sets.flatMap(s => s.origins).filter(v => v.key === 0);
+    for (const family of families) {
+        const codes = [...Object.keys(modes), ...PER_SEMITONE_COLLAPSE_MODES];
+        const ordered = views.filter(v => v.family === family)
+            .sort((a, b) => codes.indexOf(a.code) - codes.indexOf(b.code));
+        const cards = ordered.map(v => {
+            const shape = structures.find(s => s.notes.join(',') === orbit(v.notes, 1));
+            return [v.code, ...frame(v.notes, 'DeEFgGaAbBCd'), shape.steps.join('')];
+        });
+        lines.push('#### ' + family, '', ...panels(cards));
+    }
+    return lines;
+}
+
 function writeReport(dir, report) {
     fs.mkdirSync(dir, { recursive: true });
     const write = (name, data) => fs.writeFileSync(path.join(dir, name), data + '\n');
@@ -96,6 +141,7 @@ function writeReport(dir, report) {
     ]);
     write('views.json', JSON.stringify(report, null, 2));
     write('views.md', ['# Compact views', '', summary, '',
+        ...atlas(report),
         '## Structures up to transposition', '',
         'Each row shows one example starting at 0. Read the steps in semitones, including the return to 12.',
         'Tritones are unordered pitch pairs (0 means none). Families can produce this shape at any matching KEY.',
@@ -116,4 +162,4 @@ function writeReport(dir, report) {
 }
 
 if (require.main === module) writeReport(process.argv[2] ?? 'dist/research', analyze());
-module.exports = { analyze, enumerate };
+module.exports = { analyze, enumerate, frame, atlas };

@@ -46,3 +46,15 @@ test('structures cover all sets and close each octave', () => {
         families: ['GREEN', 'PINK', 'BLACK'], sets: 3
     });
 });
+
+test('WHITE DU preserves the parent frame and the atlas covers all views', () => {
+    const { frame, atlas } = require('./research-views.cjs');
+    const notes = views.find(v => v.id === 'WHITE 0 DU').notes;
+    assert.deepEqual(frame(notes, 'DeEFgGaAbBCd'), [
+        '|G|.|A|', '|.| |.|', '|.| |.|', '|E| |C|', '|.|D|.|'
+    ]);
+    const rendered = atlas(report).join('\n');
+    const frames = rendered.match(/\|.\|.\|.\|/g);
+    assert.equal(frames.length, (15 + 33) * 5);
+    assert.ok(rendered.includes('|.|a|.|'));
+});

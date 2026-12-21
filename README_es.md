@@ -95,3 +95,23 @@ Se edita en la GUI, en la vista avanzada de texto (botón `.mr``) o con cualquie
 ## Licencia
 
 [Apache-2.0](LICENSE).
+
+## Marcos ASCII de 12 cuadros
+
+En WHITE DU desaparecen F y B. Los dos últimos marcos muestran la misma vista con notas y con marcas de ocupación.
+
+```text
+WHITE     WHITE DU  WHITE DU
+|G|.|A|   |G|.|A|   |x|.|x|
+|.| |.|   |.| |.|   |.| |.|
+|F| |B|   |.| |.|   |.| |.|
+|E| |C|   |E| |C|   |x| |x|
+|.|D|.|   |.|D|.|   |.|x|.|
+```
+
+Empieza en la casilla inferior central y avanza en sentido horario hacia la izquierda. Cada paso es un semitono.
+El punto indica una casilla vacía. Los tres espacios interiores quedan fuera del recorrido.
+Usa letras para las notas (minúsculas para bemoles), números para los grados o `x` para la geometría.
+
+Usa ASCII para comparaciones y ejemplos breves. Conserva los marcos TikZ del libro para presentar cada escala,
+para las figuras principales y cuando las líneas rojas indiquen los tritonos.
