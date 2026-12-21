@@ -127,8 +127,9 @@ Edit it in the GUI, in the advanced text view (`.mr` button) or with any editor;
 
 Run `npm run research:views` with Node 22 after installing dependencies. Pass
 `-- /path/to/output` to replace the default directory `dist/research`.
-The command overwrites three files in that directory.
+The command overwrites four files in that directory.
 
+- `structures.tex` contains the transposition classes also shown at the top of `views.md`. Steps include the octave return. Tritone pairs ignore orientation. Sets counts distinct transpositions.
 - `views.md` lists all origins of each pitch set and counts distinct sets shared
   by each pair of families. The diagonal counts distinct sets in one family.
 - `views.tex` contains the same matrix as a LaTeX tabular fragment.

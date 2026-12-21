@@ -60,9 +60,20 @@ function analyze(views = enumerate()) {
     const matrix = families.map(a => families.map(b =>
         sets.filter(s => s.families.includes(a) && s.families.includes(b)).length));
     const classes = partition(sets, s => s.transposition, s => s.notes);
+    const structures = Object.keys(classes).map(id => {
+        const notes = id.split(',').map(Number);
+        const members = sets.filter(s => s.transposition === id);
+        return {
+            notes,
+            steps: notes.map((n, i) => (notes[i + 1] ?? 12) - n),
+            tritones: tritonesOf(notes),
+            families: families.filter(f => members.some(s => s.families.includes(f))),
+            sets: members.length
+        };
+    }).sort((a, b) => a.notes.length - b.notes.length);
     const max = Math.max(...sets.map(s => s.origins.length));
     return {
-        count: views.length, families, matrix, classes,
+        count: views.length, families, matrix, classes, structures,
         mostOrigins: sets.filter(s => s.origins.length === max).map(s => s.notes),
         sets
     };
@@ -77,8 +88,20 @@ function writeReport(dir, report) {
     table.splice(1, 0, '|' + '---|'.repeat(rows[0].length));
     const summary = [count + ' origins', sets.length + ' pitch sets',
         Object.keys(classes).length + ' transposition classes'].join(', ');
+    const headings = ['Pitches', 'Steps', 'Tritones', 'Families', 'Sets'];
+    const patterns = report.structures.map(s => [
+        s.notes.join(' '), s.steps.join(' '),
+        s.tritones.map(pair => pair.join('-')).join(', ') || '0',
+        s.families.join(', '), s.sets
+    ]);
     write('views.json', JSON.stringify(report, null, 2));
     write('views.md', ['# Compact views', '', summary, '',
+        '## Structures up to transposition', '',
+        'Each row shows one example starting at 0. Read the steps in semitones, including the return to 12.',
+        'Tritones are unordered pitch pairs (0 means none). Families can produce this shape at any matching KEY.',
+        'Sets counts distinct transpositions. For example, 0 3 6 9 repeats after three shifts, so it has three sets.', '',
+        ...[headings, headings.map(() => '---'), ...patterns].map(row => '| ' + row.join(' | ') + ' |'), '',
+        '## Shared pitch sets', '',
         'Shared pitch sets. The diagonal counts distinct sets per family.', '', ...table, '',
         '## Origins by pitch set', '', 'Each entry gives family, KEY and collapse code.', '',
         '| Pitches | Count | Origins |', '|---|---:|---|',
@@ -86,6 +109,9 @@ function writeReport(dir, report) {
             s.origins.map(v => v.id).join(' · ') + ' |')].join('\n'));
     write('views.tex', ['\\begingroup', '\\small', '\\setlength{\\tabcolsep}{3pt}', '\\begin{tabular}{l*{7}{r}}',
         ...rows.map(row => row.join(' & ') + ' \\\\'), '\\end{tabular}', '\\endgroup'].join('\n'));
+    write('structures.tex', ['\\begingroup', '\\footnotesize', '\\setlength{\\tabcolsep}{2pt}',
+        '\\begin{tabular}{llllr}', headings.join(' & ') + ' \\\\', '\\hline',
+        ...patterns.map(row => row.join(' & ') + ' \\\\'), '\\end{tabular}', '\\endgroup'].join('\n'));
     console.log(summary, path.resolve(dir));
 }
 

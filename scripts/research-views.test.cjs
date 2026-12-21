@@ -34,3 +34,15 @@ test('same diminished pitches split into four oriented groups', () => {
     assert.ok(set.byOrientation['3>9 6>0'].includes('PINK 3 UUD'));
     assert.ok(set.byDegrees['3,6,9,0'].includes('PINK 3 UUD'));
 });
+
+test('structures cover all sets and close each octave', () => {
+    assert.equal(report.structures.length, 15);
+    assert.equal(report.structures.reduce((n, s) => n + s.sets, 0), 155);
+    for (const s of report.structures) {
+        assert.equal(s.steps.reduce((a, b) => a + b), 12);
+    }
+    assert.deepEqual(report.structures.find(s => s.notes.join() === '0,3,6,9'), {
+        notes: [0, 3, 6, 9], steps: [3, 3, 3, 3], tritones: [[0, 6], [3, 9]],
+        families: ['GREEN', 'PINK', 'BLACK'], sets: 3
+    });
+});
