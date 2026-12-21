@@ -122,3 +122,25 @@ Edit it in the GUI, in the advanced text view (`.mr` button) or with any editor;
 ## License
 
 [Apache-2.0](LICENSE).
+
+## Compact view research
+
+Run `npm run research:views` with Node 22 after installing dependencies. Pass
+`-- /path/to/output` to replace the default directory `dist/research`.
+The command overwrites three files in that directory.
+
+- `views.md` lists all origins of each pitch set and counts distinct sets shared
+  by each pair of families. The diagonal counts distinct sets in one family.
+- `views.tex` contains the same matrix as a LaTeX tabular fragment.
+- `views.json` includes the full catalogue. Look up a set by its sorted
+  comma-separated pitches in `sets[].notes`. Its origins retain degree order,
+  hidden pitches, semitones and oriented parent and surviving tritones.
+  Partitions compare degrees, oriented pairs and nominal centers independently.
+  The center uses the KEY reference, a gap for BLACK and a note otherwise.
+  It does not infer a unique perceptual center for symmetric scales.
+
+The seven families exclude FULL. TONES contributes one identity per KEY.
+Collapse precedes transposition. Each origin counts separately even when
+symmetry preserves the pitches. The class identifier is the lexicographically
+first pitch signature across the twelve transpositions. The reflection field
+identifies the class after pitch inversion. Run `npm run test:views` to verify.
