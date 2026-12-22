@@ -54,6 +54,7 @@ Run a single test: `npm test -- -t "test name"`.
 - Angular 21: single-responsibility components; `ChangeDetectionStrategy.OnPush` where it applies; testable logic lives outside components.
 - Tests: Jest + ts-jest (`*.jest.spec.ts`), AAA pattern, descriptive names; no unexpected `console` noise.
 - Do not commit `dist/`, `node_modules/` or generated artifacts.
+- The exception is reviewed Markdown and JSON research snapshots under `research/<topic>/`. Include reproduction steps and tests in the study README.
 
 ## Language
 

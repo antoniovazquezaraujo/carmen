@@ -83,3 +83,11 @@ Siempre usar el formato `NOMBRE: respuesta` al presentar resultados al usuario.
 - **SIEMPRE** ejecutar `npm test` y `npm run build` antes de dar algo por terminado.
 - **MANTENER** `docs/user` y `docs/developer` actualizadas; `CHANGELOG.md` para cambios relevantes.
 - **PRIORIZAR** código limpio y mantenible; explicar el porqué de cada decisión.
+
+## Investigación musical
+
+Trabaja en el directorio principal de Carmen con una rama feature/<tema> desde develop.
+Evita /tmp para investigaciones. Registra cada estudio en research/README.md y guarda
+en research/<tema>/ su pregunta, método, conclusiones, cuestiones abiertas, comandos
+de reproducción e informes Markdown y JSON. Mantén los generadores y pruebas en scripts/.
+Regenera y compara los informes antes de publicar cambios.

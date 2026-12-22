@@ -3,7 +3,7 @@
  * son documentos válidos y canónicos.
  *
  * Documentos cubiertos:
- * - `docs/user/manual.md` (English manual: 14 complete examples).
+ * - `docs/user/manual.md` (English manual: 18 complete examples).
  * - `docs/user/manual_es.md` (manual en español: los mismos ejemplos).
  * - `docs/developer/testing/validacion-manual-v1.md` queda fuera: es un checklist
  *   histórico de la v1, no parte del contrato del formato v3.

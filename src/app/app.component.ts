@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { version as packageVersion } from '../../package.json';
 import { Observable } from 'rxjs';
 import { AudioEngineService, InstrumentType } from './services/audio-engine.service';
 import { Theme, ThemeService } from './services/theme.service';
@@ -15,6 +16,7 @@ import { SongEditorComponent } from './components/song-editor/song-editor.compon
 })
 export class AppComponent implements OnInit {
   title = 'carmen';
+  public readonly appVersion = packageVersion;
   public currentSong = new Song();
   public isAudioReady = false;
   public theme$: Observable<Theme>;
