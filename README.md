@@ -172,3 +172,11 @@ Use letters for notes (lowercase for flats), numbers for degrees or `x` for geom
 
 Use ASCII for comparisons and short examples. Keep the book's TikZ frames for the first appearance of each scale,
 for major figures and whenever red lines connect tritone pairs.
+
+## Expansion guarantees
+
+Run `npm run research:expansions` to generate `dist/research/expansions.md` and
+`expansions.json`. Pass `-- /path/to/output` for another directory. The report
+checks exact view matches for all 396 starting states and compares oriented
+parent tritones before and after each transition. Use `npm run test:expansions`
+to verify the results. This analysis does not add commands to the language.
