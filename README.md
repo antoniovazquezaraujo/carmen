@@ -123,6 +123,14 @@ Edit it in the GUI, in the advanced text view (`.mr` button) or with any editor;
 
 [Apache-2.0](LICENSE).
 
+## Expansion guarantees
+
+Run `npm run research:expansions` to generate `dist/research/expansions.md` and
+`expansions.json`. Pass `-- /path/to/output` for another directory. The report
+checks exact view matches for all 396 starting states and compares oriented
+parent tritones before and after each transition. Use `npm run test:expansions`
+to verify the results. This analysis does not add commands to the language.
+
 ## Compact view research
 
 Run `npm run research:views` with Node 22 after installing dependencies. Pass

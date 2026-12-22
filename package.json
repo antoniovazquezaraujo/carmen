@@ -15,6 +15,8 @@
     "build:compiler": "npm run build --workspace carmen-cli",
     "build:cli": "npm run build:core && npm run build:compiler",
     "research:views": "npm run build:core --silent && node scripts/research-views.cjs",
+    "research:expansions": "npm run build:core --silent && node scripts/research-expansions.cjs",
+    "test:expansions": "npm run build:core --silent && node scripts/research-expansions.test.cjs",
     "test:views": "npm run build:core --silent && node scripts/research-views.test.cjs",
     "lab:tritones": "npm run build:core --silent && node scripts/tritone-lab.cjs",
     "lab:audio": "node scripts/tritone-lab-server.cjs"
