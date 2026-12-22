@@ -857,7 +857,7 @@
   function countReasonMessage(result) {
     if (result.reason === 'NO_TARGET_COUNT') {
       if (result.source === 'WHITE' && result.delta < 0) {
-        return 'WHITE tiene un solo tritono. Para 0 tritonos usa COLLAPSE (PENTA).';
+        return 'WHITE tiene un solo tritono. Para 0 tritonos usa COLLAPSE LOW_HIGH o HIGH_LOW.';
       }
       return `No hay ninguna escala padre con ${result.targetTritoneCount} tritonos.`;
     }

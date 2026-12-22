@@ -384,7 +384,7 @@ part Piano
         expect(song.parts[0].notes).toHaveLength(2);
     });
 
-    it('compila el corpus del formato 2 y transporta notas fuera de rango MIDI', async () => {
+    it('compila el corpus del formato 3 y transporta notas fuera de rango MIDI', async () => {
         const corpus = fs.readFileSync(
             path.resolve(process.cwd(), 'src/app/model/mr/__tests__/corpus/orbita.mr'),
             'utf8'

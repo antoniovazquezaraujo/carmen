@@ -1,5 +1,5 @@
 /**
- * Serializador canónico `.mr` (formato 2): `SongDocument` → texto estable.
+ * Serializador canónico `.mr` (formato 3): `SongDocument` → texto estable.
  *
  * - Bibliotecas en orden: `melodies`, `presets`, `procedures`.
  * - Dentro de un bloque: `preset` → `procedure` → `melody` → hijos.

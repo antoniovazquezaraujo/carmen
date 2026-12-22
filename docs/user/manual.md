@@ -65,7 +65,7 @@ From the outside in, the skeleton is:
 
 ```text
 song <name>            # header: song name
-version 3              # format version (always 2)
+version 3              # format version (always 3)
 repeats <n>            # optional: song repetitions (minimum 1)
 bpm <n>                # optional: tempo (30-240)
 

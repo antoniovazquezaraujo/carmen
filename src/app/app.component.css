@@ -44,15 +44,40 @@
     height: 80px;
 }
 
-.brand-tagline {
-    padding-left: 11px;
+.brand-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-left: 12px;
     border-left: 1px solid var(--mr-border);
+}
+
+.brand-name {
+    color: var(--mr-ink);
+    font-family: var(--mr-font-display);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.brand-tagline {
     color: var(--mr-muted);
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     line-height: 1.1;
     text-transform: uppercase;
+}
+
+.brand-version {
+    color: var(--mr-muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    white-space: nowrap;
 }
 
 .topbar-actions {
@@ -225,6 +250,20 @@
         display: none;
     }
 
+    .brand-lockup {
+        padding-left: 0;
+        border-left: 0;
+        gap: 2px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .brand-version {
+        font-size: 8px;
+    }
+
     .topbar-actions {
         gap: 6px;
     }
@@ -238,5 +277,31 @@
 
     .topbar-link .pi-arrow-up-right {
         display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .app-topbar {
+        padding: 0 9px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand-logo {
+        height: 56px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+    }
+
+    .brand-version {
+        font-size: 8px;
+    }
+
+    .topbar-actions {
+        gap: 4px;
     }
 }
