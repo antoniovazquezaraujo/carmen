@@ -23,6 +23,12 @@ describe('example song library', () => {
         }
     });
 
+    it.each(['argumental', 'shop-pen'])('loads %s at 80 BPM', id => {
+        const example = EXAMPLE_SONGS.find(song => song.id === id)!;
+        expect(example.bpm).toBe(80);
+        expect(createExampleSong(example).bpm).toBe(80);
+    });
+
     it('incluye Argumental con navegación SPAN', () => {
         const argumental = EXAMPLE_SONGS.find(example => example.id === 'argumental');
         expect(argumental).toBeDefined();
