@@ -25,6 +25,7 @@ All notable changes to **Carmen**. Format based on
 
 ### Changed
 
+- **Local fonts**: Carmen ships Manrope and Fraunces with the web app. Building and running the app no longer requires access to Google Fonts.
 - **`.mr` format v3**: files now use `version 3`. The parser rejects `version 2` and earlier.
 - **PENTA removed**: `SCALE PENTA` is no longer valid. Use `SCALE WHITE` + `COLLAPSE LOW_HIGH` (or `SCALE BLUE` + `COLLAPSE HIGH_LOW`) to get the same notes with an explicit parent.
 - **Dependencies**: updated Angular to 21.2.27, the Angular CLI/build toolchain to 21.2.32, and `tslib`, `flatted` and `primeicons` to their latest compatible releases. `tone` stays pinned to 14.8.26 because 14.8.27+ changes its browser/ESM packaging and Angular resolves an empty module.
