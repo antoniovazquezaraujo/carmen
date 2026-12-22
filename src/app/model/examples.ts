@@ -1069,9 +1069,10 @@ part
         title: 'Shop Pen',
         description: 'A four-pass modulation study with a decorated pattern and three anchored changes.',
         tags: ['Modulate', 'Pattern', 'Decoration'],
-        bpm: 120,
+        bpm: 80,
         mr: `song "Shop Pen"
 version 3
+bpm 80
 repeats 4
 
 melodies
@@ -1246,9 +1247,10 @@ part
         title: 'Argumental',
         description: 'An eight-cycle, three-part study of SPAN 3 LEFT navigation, inversion and decorated patterns.',
         tags: ['Eight cycles', 'Three parts', 'SPAN 3 LEFT'],
-        bpm: 120,
+        bpm: 80,
         mr: `song Argumental
 version 3
+bpm 80
 repeats 8
 
 melodies

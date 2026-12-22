@@ -8,6 +8,7 @@ All notable changes to **Carmen**. Format based on
 
 ### Added
 
+- Add a compact view catalogue with Markdown, JSON and LaTeX exports via `npm run research:views`.
 - **Scale views**: presets accept `COLLAPSE BOTH_HIGH|BOTH_LOW|LOW_HIGH|HIGH_LOW|NONE`. A view projects the active scale (defined on relative notes, before `KEY`), keeps the parent scale's tonic/key/center and reindexes the visible degrees. WHITE, BLUE, RED and BLACK expose four views each (two tritone groups); GREEN and PINK are new three-semitone scales with eight three-letter views each; TONES and FULL are no-ops by design. The preset editor lists the modes with a scale preview: parent degrees are hollow circles and the notes kept by the view are filled.
 - **MODULATE**: procedures accept `MODULATE <target> FROM <from> TO <to>`. It anchors the current scale's tritone to the target scale's tritone, derives the exact `KEY` (the user writes the anchor, not the key) and changes both scale and key for the rest of the song. The change survives block overrides and is applied by playback and the MIDI compiler.
 - **Tritone-count commands**: procedures accept `ADD TRITONE KEEP <n>`, `REMOVE TRITONE KEEP <n>` and `INVERT TRITONE`. Tritones are oriented by their first appearance in the scale (`F–B` ≠ `B–F`); the search preserves the requested position and then maximises preserved oriented tritones and shared notes. `INVERT TRITONE` is `KEY + 6`. The change survives block overrides and is applied by playback and the MIDI compiler. `REMOVE TRITONE` from WHITE is a no-op (use `COLLAPSE` to reach a five-note view without tritones). `KEEP` counts in the larger scale of the pair: destination when adding, source when removing.
@@ -21,6 +22,7 @@ All notable changes to **Carmen**. Format based on
 
 ### Fixed
 
+- **Example tempos**: Argumental and Shop Pen now load at 80 BPM in both the library and the sequencer.
 - **Pattern timing follows the song BPM**: pattern-generated notes now use the song tempo instead of a fixed 120 BPM, and live BPM changes rescale pattern-generated seconds and pending turns.
 - **Typed variables in procedures**: `ASSIGN` accepts numeric, scale, playmode and free-string variables, and `VARY` offers numeric, scale and playmode variables, normalising values to the variable type.
 - **Pattern inputs keep their spaces**: the text inputs for `OCTAVE_PATTERN`, `INTENSITY_PATTERN` and `INTENSITY_RAMP` now have enough width for multi-value patterns.
@@ -31,6 +33,7 @@ All notable changes to **Carmen**. Format based on
 
 ### Changed
 
+- **Local fonts**: Carmen ships Manrope and Fraunces with the web app. Building and running the app no longer requires access to Google Fonts.
 - **`.mr` format v3**: files now use `version 3`. The parser rejects `version 2` and earlier.
 - **PENTA removed**: `SCALE PENTA` is no longer valid. Use `SCALE WHITE` + `COLLAPSE LOW_HIGH` (or `SCALE BLUE` + `COLLAPSE HIGH_LOW`) to get the same notes with an explicit parent.
 - **Dependencies**: updated Angular to 21.2.27, the Angular CLI/build toolchain to 21.2.32, and `tslib`, `flatted` and `primeicons` to their latest compatible releases. `tone` stays pinned to 14.8.26 because 14.8.27+ changes its browser/ESM packaging and Angular resolves an empty module.
