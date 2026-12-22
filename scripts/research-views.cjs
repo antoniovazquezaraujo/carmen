@@ -1,3 +1,4 @@
+const { ambiguity, markdown } = require('./view-ambiguity.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const { Scale } = require('../packages/core/dist/scale');
@@ -139,8 +140,12 @@ function writeReport(dir, report) {
         s.tritones.map(pair => pair.join('-')).join(', ') || '0',
         s.families.join(', '), s.sets
     ]);
+    const cases = ambiguity(sets);
+    write('ambiguity.json', JSON.stringify(cases, null, 2));
+    write('ambiguity.md', markdown(cases));
     write('views.json', JSON.stringify(report, null, 2));
     write('views.md', ['# Compact views', '', summary, '',
+        '[Explore pitch additions and remaining parents](ambiguity.md)', '',
         ...atlas(report),
         '## Structures up to transposition', '',
         'Each row shows one example starting at 0. Read the steps in semitones, including the return to 12.',

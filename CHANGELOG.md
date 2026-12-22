@@ -4,6 +4,12 @@ All notable changes to **Carmen**. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Publish reproducible compact view studies in the [research catalogue](research/README.md).
+
 ## [2.0.0] - 2026-12-10
 
 ### Added

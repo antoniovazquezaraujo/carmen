@@ -1,0 +1,7051 @@
+[
+  {
+    "visible": [
+      0,
+      3,
+      5,
+      7,
+      10
+    ],
+    "views": [
+      "WHITE UU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          2,
+          9
+        ],
+        "origins": [
+          "WHITE 0 UU"
+        ],
+        "shortest": [
+          2,
+          9
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          1,
+          8
+        ],
+        "origins": [
+          "WHITE 10 DD"
+        ],
+        "shortest": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          8,
+          2
+        ],
+        "origins": [
+          "WHITE 5 DU"
+        ],
+        "shortest": [
+          2,
+          8
+        ]
+      },
+      {
+        "id": "P4",
+        "hidden": [
+          9,
+          1
+        ],
+        "origins": [
+          "BLUE 5 UD"
+        ],
+        "shortest": [
+          1,
+          9
+        ]
+      }
+    ],
+    "longest": [
+      9
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P2",
+          "P4"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P2",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1",
+          "P4"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          1,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          9
+        ],
+        "parents": [
+          "P4"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      5,
+      7,
+      9
+    ],
+    "views": [
+      "WHITE DD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          4,
+          11
+        ],
+        "origins": [
+          "WHITE 2 UU"
+        ],
+        "shortest": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          3,
+          10
+        ],
+        "origins": [
+          "WHITE 0 DD"
+        ],
+        "shortest": [
+          3,
+          10
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          10,
+          4
+        ],
+        "origins": [
+          "WHITE 7 DU"
+        ],
+        "shortest": [
+          4,
+          10
+        ]
+      },
+      {
+        "id": "P4",
+        "hidden": [
+          11,
+          3
+        ],
+        "origins": [
+          "BLUE 7 UD"
+        ],
+        "shortest": [
+          3,
+          11
+        ]
+      }
+    ],
+    "longest": [
+      11
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P2",
+          "P4"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P2",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P1",
+          "P4"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          3,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          11
+        ],
+        "parents": [
+          "P4"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      5,
+      7,
+      10
+    ],
+    "views": [
+      "WHITE DU",
+      "BLUE UD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          9,
+          4
+        ],
+        "origins": [
+          "WHITE 7 UU"
+        ],
+        "shortest": [
+          4,
+          9
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          8,
+          3
+        ],
+        "origins": [
+          "WHITE 5 DD"
+        ],
+        "shortest": [
+          3,
+          8
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          3,
+          9
+        ],
+        "origins": [
+          "WHITE 0 DU"
+        ],
+        "shortest": [
+          3,
+          9
+        ]
+      },
+      {
+        "id": "P4",
+        "hidden": [
+          4,
+          8
+        ],
+        "origins": [
+          "BLUE 0 UD"
+        ],
+        "shortest": [
+          4,
+          8
+        ]
+      }
+    ],
+    "longest": [
+      9
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P2",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1",
+          "P4"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P2",
+          "P4"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          9
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          8
+        ],
+        "parents": [
+          "P4"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      3,
+      5,
+      7,
+      9
+    ],
+    "views": [
+      "WHITE UD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          2,
+          10
+        ],
+        "origins": [
+          "WHITE 0 UD"
+        ],
+        "shortest": [
+          2,
+          10
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          11,
+          2
+        ],
+        "origins": [
+          "BLUE 7 UU"
+        ],
+        "shortest": [
+          11
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          10,
+          1
+        ],
+        "origins": [
+          "BLUE 5 DD"
+        ],
+        "shortest": [
+          1
+        ]
+      }
+    ],
+    "longest": [
+      10
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      5,
+      8,
+      10
+    ],
+    "views": [
+      "BLUE UU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          7,
+          3
+        ],
+        "origins": [
+          "WHITE 5 UD"
+        ],
+        "shortest": [
+          3,
+          7
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          4,
+          7
+        ],
+        "origins": [
+          "BLUE 0 UU"
+        ],
+        "shortest": [
+          4
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          3,
+          6
+        ],
+        "origins": [
+          "BLUE 10 DD"
+        ],
+        "shortest": [
+          6
+        ]
+      }
+    ],
+    "longest": [
+      7
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          7
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      4,
+      7,
+      10
+    ],
+    "views": [
+      "BLUE DD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          9,
+          5
+        ],
+        "origins": [
+          "WHITE 7 UD"
+        ],
+        "shortest": [
+          5,
+          9
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          6,
+          9
+        ],
+        "origins": [
+          "BLUE 2 UU"
+        ],
+        "shortest": [
+          6
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          5,
+          8
+        ],
+        "origins": [
+          "BLUE 0 DD"
+        ],
+        "shortest": [
+          8
+        ]
+      }
+    ],
+    "longest": [
+      9
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5,
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      4,
+      8,
+      10
+    ],
+    "views": [
+      "BLUE DU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          5,
+          7
+        ],
+        "origins": [
+          "BLUE 0 DU"
+        ],
+        "shortest": []
+      }
+    ],
+    "longest": null,
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      1,
+      5,
+      8
+    ],
+    "views": [
+      "RED UU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          4,
+          7,
+          11
+        ],
+        "origins": [
+          "RED 0 UU"
+        ],
+        "shortest": [
+          4
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          2,
+          6,
+          9
+        ],
+        "origins": [
+          "RED 1 DD"
+        ],
+        "shortest": [
+          2
+        ]
+      }
+    ],
+    "longest": [],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          7,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      4,
+      7,
+      11
+    ],
+    "views": [
+      "RED DD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          3,
+          6,
+          10
+        ],
+        "origins": [
+          "RED 11 UU"
+        ],
+        "shortest": [
+          3
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          1,
+          5,
+          8
+        ],
+        "origins": [
+          "RED 0 DD"
+        ],
+        "shortest": [
+          1
+        ]
+      }
+    ],
+    "longest": [],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          5
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          5,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      5,
+      7
+    ],
+    "views": [
+      "RED DU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          1,
+          4,
+          8,
+          11
+        ],
+        "origins": [
+          "RED 0 DU"
+        ],
+        "shortest": []
+      }
+    ],
+    "longest": null,
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          8,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          8,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          8,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4,
+          8,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      1,
+      4,
+      8,
+      11
+    ],
+    "views": [
+      "RED UD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          0,
+          5,
+          7
+        ],
+        "origins": [
+          "RED 0 UD"
+        ],
+        "shortest": [
+          0
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          3,
+          7,
+          10
+        ],
+        "origins": [
+          "GREEN 1 UUU"
+        ],
+        "shortest": [
+          3
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          2,
+          5,
+          9
+        ],
+        "origins": [
+          "PINK 11 DDD"
+        ],
+        "shortest": [
+          2
+        ]
+      }
+    ],
+    "longest": [
+      7
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          0
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          5
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          5
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          9
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5,
+          9
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          5,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          5,
+          9
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      5,
+      9
+    ],
+    "views": [
+      "PINK DDD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          1,
+          6,
+          8
+        ],
+        "origins": [
+          "RED 1 UD"
+        ],
+        "shortest": [
+          1
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          4,
+          8,
+          11
+        ],
+        "origins": [
+          "GREEN 2 UUU"
+        ],
+        "shortest": [
+          4
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          3,
+          6,
+          10
+        ],
+        "origins": [
+          "PINK 0 DDD"
+        ],
+        "shortest": [
+          3
+        ]
+      }
+    ],
+    "longest": [
+      8
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          8,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          6,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          8,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      3,
+      7,
+      10
+    ],
+    "views": [
+      "GREEN UUU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          11,
+          4,
+          6
+        ],
+        "origins": [
+          "RED 11 UD"
+        ],
+        "shortest": [
+          11
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          2,
+          6,
+          9
+        ],
+        "origins": [
+          "GREEN 0 UUU"
+        ],
+        "shortest": [
+          2
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          1,
+          4,
+          8
+        ],
+        "origins": [
+          "PINK 10 DDD"
+        ],
+        "shortest": [
+          1
+        ]
+      }
+    ],
+    "longest": [
+      6
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4,
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          6,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      6,
+      9
+    ],
+    "views": [
+      "GREEN DDD",
+      "PINK DUD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          3,
+          7,
+          10
+        ],
+        "origins": [
+          "GREEN 0 DDD"
+        ],
+        "shortest": [
+          7,
+          10
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          3,
+          5,
+          10
+        ],
+        "origins": [
+          "PINK 0 DUD"
+        ],
+        "shortest": [
+          5
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          11,
+          3,
+          7
+        ],
+        "origins": [
+          "PINK 9 UDD"
+        ],
+        "shortest": [
+          11
+        ]
+      }
+    ],
+    "longest": [
+      3,
+      10
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          5
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          3,
+          10
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          3,
+          11
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7,
+          11
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          5,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7,
+          11
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      3,
+      5,
+      9
+    ],
+    "views": [
+      "PINK UDD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          6,
+          10,
+          1
+        ],
+        "origins": [
+          "GREEN 3 DDD"
+        ],
+        "shortest": [
+          1,
+          10
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          6,
+          8,
+          1
+        ],
+        "origins": [
+          "PINK 3 DUD"
+        ],
+        "shortest": [
+          8
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          2,
+          6,
+          10
+        ],
+        "origins": [
+          "PINK 0 UDD"
+        ],
+        "shortest": [
+          2
+        ]
+      }
+    ],
+    "longest": [
+      6,
+      10
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          1,
+          6
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          10
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1,
+          6,
+          8
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          6,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      6,
+      10
+    ],
+    "views": [
+      "GREEN DDU",
+      "PINK DUU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          3,
+          7,
+          9
+        ],
+        "origins": [
+          "GREEN 0 DDU"
+        ],
+        "shortest": [
+          7
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          3,
+          5,
+          9
+        ],
+        "origins": [
+          "PINK 0 DUU"
+        ],
+        "shortest": [
+          5
+        ]
+      }
+    ],
+    "longest": [
+      3,
+      9
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3,
+          5
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          9
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          5,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          5,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      7,
+      9
+    ],
+    "views": [
+      "GREEN DUD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          3,
+          6,
+          10
+        ],
+        "origins": [
+          "GREEN 0 DUD"
+        ],
+        "shortest": [
+          10
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          11,
+          3,
+          6
+        ],
+        "origins": [
+          "PINK 9 UDU"
+        ],
+        "shortest": [
+          11
+        ]
+      }
+    ],
+    "longest": [
+      3,
+      6
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          3,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      3,
+      5,
+      10
+    ],
+    "views": [
+      "PINK UDU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          6,
+          9,
+          1
+        ],
+        "origins": [
+          "GREEN 3 DUD"
+        ],
+        "shortest": [
+          1
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          2,
+          6,
+          9
+        ],
+        "origins": [
+          "PINK 0 UDU"
+        ],
+        "shortest": [
+          2
+        ]
+      }
+    ],
+    "longest": [
+      6,
+      9
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          1,
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P1",
+          "P2"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1,
+          6,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      7,
+      10
+    ],
+    "views": [
+      "GREEN DUU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          3,
+          6,
+          9
+        ],
+        "origins": [
+          "GREEN 0 DUU"
+        ],
+        "shortest": []
+      }
+    ],
+    "longest": null,
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      3,
+      6,
+      9
+    ],
+    "views": [
+      "GREEN UDD",
+      "PINK UUD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          2,
+          7,
+          10
+        ],
+        "origins": [
+          "GREEN 0 UDD"
+        ],
+        "shortest": [
+          2,
+          7,
+          10
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          5,
+          10,
+          1
+        ],
+        "origins": [
+          "GREEN 3 UDD"
+        ],
+        "shortest": [
+          1,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          8,
+          1,
+          4
+        ],
+        "origins": [
+          "GREEN 6 UDD"
+        ],
+        "shortest": [
+          1,
+          4,
+          8
+        ]
+      },
+      {
+        "id": "P4",
+        "hidden": [
+          11,
+          4,
+          7
+        ],
+        "origins": [
+          "GREEN 9 UDD"
+        ],
+        "shortest": [
+          4,
+          7,
+          11
+        ]
+      },
+      {
+        "id": "P5",
+        "hidden": [
+          2,
+          5,
+          10
+        ],
+        "origins": [
+          "PINK 0 UUD"
+        ],
+        "shortest": [
+          2,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "P6",
+        "hidden": [
+          5,
+          8,
+          1
+        ],
+        "origins": [
+          "PINK 3 UUD"
+        ],
+        "shortest": [
+          1,
+          5,
+          8
+        ]
+      },
+      {
+        "id": "P7",
+        "hidden": [
+          8,
+          11,
+          4
+        ],
+        "origins": [
+          "PINK 6 UUD"
+        ],
+        "shortest": [
+          4,
+          8,
+          11
+        ]
+      },
+      {
+        "id": "P8",
+        "hidden": [
+          11,
+          2,
+          7
+        ],
+        "origins": [
+          "PINK 9 UUD"
+        ],
+        "shortest": [
+          2,
+          7,
+          11
+        ]
+      },
+      {
+        "id": "P9",
+        "hidden": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "origins": [
+          "BLACK 1 UU",
+          "BLACK 4 UU",
+          "BLACK 7 UU",
+          "BLACK 10 UU"
+        ],
+        "shortest": [
+          2,
+          8
+        ]
+      },
+      {
+        "id": "P10",
+        "hidden": [
+          4,
+          7,
+          10,
+          1
+        ],
+        "origins": [
+          "BLACK 2 DD",
+          "BLACK 5 DD",
+          "BLACK 8 DD",
+          "BLACK 11 DD"
+        ],
+        "shortest": [
+          1,
+          7
+        ]
+      }
+    ],
+    "longest": [
+      8,
+      11
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9",
+          "P10"
+        ],
+        "origins": 16
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P2",
+          "P3",
+          "P6",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P1",
+          "P5",
+          "P8",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P3",
+          "P4",
+          "P7",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P2",
+          "P5",
+          "P6",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1",
+          "P4",
+          "P8",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P3",
+          "P6",
+          "P7",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P1",
+          "P2",
+          "P5",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P4",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          1,
+          4
+        ],
+        "parents": [
+          "P3",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          1,
+          5
+        ],
+        "parents": [
+          "P2",
+          "P6"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1,
+          7
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          8
+        ],
+        "parents": [
+          "P3",
+          "P6"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1,
+          10
+        ],
+        "parents": [
+          "P2",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          2,
+          5
+        ],
+        "parents": [
+          "P5",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          2,
+          7
+        ],
+        "parents": [
+          "P1",
+          "P8"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2,
+          8
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          10
+        ],
+        "parents": [
+          "P1",
+          "P5"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2,
+          11
+        ],
+        "parents": [
+          "P8",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          4,
+          7
+        ],
+        "parents": [
+          "P4",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          4,
+          8
+        ],
+        "parents": [
+          "P3",
+          "P7"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4,
+          10
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          4,
+          11
+        ],
+        "parents": [
+          "P4",
+          "P7"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          5,
+          8
+        ],
+        "parents": [
+          "P6",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          5,
+          10
+        ],
+        "parents": [
+          "P2",
+          "P5"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          5,
+          11
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          7,
+          10
+        ],
+        "parents": [
+          "P1",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          7,
+          11
+        ],
+        "parents": [
+          "P4",
+          "P8"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          8,
+          11
+        ],
+        "parents": [
+          "P7",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          1,
+          4,
+          7
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          4,
+          8
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4,
+          10
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          5,
+          8
+        ],
+        "parents": [
+          "P6"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          5,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          7,
+          10
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          5,
+          8
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          5,
+          10
+        ],
+        "parents": [
+          "P5"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          5,
+          11
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          7,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          7,
+          11
+        ],
+        "parents": [
+          "P8"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          8,
+          11
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          4,
+          7,
+          10
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          4,
+          7,
+          11
+        ],
+        "parents": [
+          "P4"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          8,
+          11
+        ],
+        "parents": [
+          "P7"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5,
+          8,
+          11
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      }
+    ]
+  },
+  {
+    "visible": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "views": [
+      "BLACK DD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          3,
+          8,
+          11
+        ],
+        "origins": [
+          "GREEN 1 UDD"
+        ],
+        "shortest": [
+          3,
+          8,
+          11
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          6,
+          11,
+          2
+        ],
+        "origins": [
+          "GREEN 4 UDD"
+        ],
+        "shortest": [
+          2,
+          6,
+          11
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          9,
+          2,
+          5
+        ],
+        "origins": [
+          "GREEN 7 UDD"
+        ],
+        "shortest": [
+          2,
+          5,
+          9
+        ]
+      },
+      {
+        "id": "P4",
+        "hidden": [
+          0,
+          5,
+          8
+        ],
+        "origins": [
+          "GREEN 10 UDD"
+        ],
+        "shortest": [
+          0,
+          5,
+          8
+        ]
+      },
+      {
+        "id": "P5",
+        "hidden": [
+          3,
+          6,
+          11
+        ],
+        "origins": [
+          "PINK 1 UUD"
+        ],
+        "shortest": [
+          3,
+          6,
+          11
+        ]
+      },
+      {
+        "id": "P6",
+        "hidden": [
+          6,
+          9,
+          2
+        ],
+        "origins": [
+          "PINK 4 UUD"
+        ],
+        "shortest": [
+          2,
+          6,
+          9
+        ]
+      },
+      {
+        "id": "P7",
+        "hidden": [
+          9,
+          0,
+          5
+        ],
+        "origins": [
+          "PINK 7 UUD"
+        ],
+        "shortest": [
+          0,
+          5,
+          9
+        ]
+      },
+      {
+        "id": "P8",
+        "hidden": [
+          0,
+          3,
+          8
+        ],
+        "origins": [
+          "PINK 10 UUD"
+        ],
+        "shortest": [
+          0,
+          3,
+          8
+        ]
+      },
+      {
+        "id": "P9",
+        "hidden": [
+          3,
+          6,
+          9,
+          0
+        ],
+        "origins": [
+          "BLACK 2 UU",
+          "BLACK 5 UU",
+          "BLACK 8 UU",
+          "BLACK 11 UU"
+        ],
+        "shortest": [
+          0,
+          6
+        ]
+      },
+      {
+        "id": "P10",
+        "hidden": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "origins": [
+          "BLACK 0 DD",
+          "BLACK 3 DD",
+          "BLACK 6 DD",
+          "BLACK 9 DD"
+        ],
+        "shortest": [
+          2,
+          8
+        ]
+      }
+    ],
+    "longest": [
+      8,
+      11
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9",
+          "P10"
+        ],
+        "origins": 16
+      },
+      {
+        "added": [
+          0
+        ],
+        "parents": [
+          "P4",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P2",
+          "P3",
+          "P6",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1",
+          "P5",
+          "P8",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P3",
+          "P4",
+          "P7",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P2",
+          "P5",
+          "P6",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P1",
+          "P4",
+          "P8",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P3",
+          "P6",
+          "P7",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P1",
+          "P2",
+          "P5",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          0,
+          3
+        ],
+        "parents": [
+          "P8",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          0,
+          5
+        ],
+        "parents": [
+          "P4",
+          "P7"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          0,
+          6
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          8
+        ],
+        "parents": [
+          "P4",
+          "P8"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          0,
+          9
+        ],
+        "parents": [
+          "P7",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          2,
+          5
+        ],
+        "parents": [
+          "P3",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          2,
+          6
+        ],
+        "parents": [
+          "P2",
+          "P6"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2,
+          8
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          9
+        ],
+        "parents": [
+          "P3",
+          "P6"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2,
+          11
+        ],
+        "parents": [
+          "P2",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P5",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          3,
+          8
+        ],
+        "parents": [
+          "P1",
+          "P8"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          3,
+          9
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3,
+          11
+        ],
+        "parents": [
+          "P1",
+          "P5"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          5,
+          8
+        ],
+        "parents": [
+          "P4",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          5,
+          9
+        ],
+        "parents": [
+          "P3",
+          "P7"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          5,
+          11
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P6",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          6,
+          11
+        ],
+        "parents": [
+          "P2",
+          "P5"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          8,
+          11
+        ],
+        "parents": [
+          "P1",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          0,
+          3,
+          6
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          3,
+          8
+        ],
+        "parents": [
+          "P8"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          3,
+          9
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          5,
+          8
+        ],
+        "parents": [
+          "P4"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          5,
+          9
+        ],
+        "parents": [
+          "P7"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          6,
+          9
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          5,
+          8
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          5,
+          9
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          5,
+          11
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          6,
+          9
+        ],
+        "parents": [
+          "P6"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6,
+          11
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          8,
+          11
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3,
+          6,
+          9
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3,
+          6,
+          11
+        ],
+        "parents": [
+          "P5"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          8,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5,
+          8,
+          11
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          3,
+          6,
+          9
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      }
+    ]
+  },
+  {
+    "visible": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "views": [
+      "BLACK UU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          4,
+          9,
+          0
+        ],
+        "origins": [
+          "GREEN 2 UDD"
+        ],
+        "shortest": [
+          0,
+          4,
+          9
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          7,
+          0,
+          3
+        ],
+        "origins": [
+          "GREEN 5 UDD"
+        ],
+        "shortest": [
+          0,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          10,
+          3,
+          6
+        ],
+        "origins": [
+          "GREEN 8 UDD"
+        ],
+        "shortest": [
+          3,
+          6,
+          10
+        ]
+      },
+      {
+        "id": "P4",
+        "hidden": [
+          1,
+          6,
+          9
+        ],
+        "origins": [
+          "GREEN 11 UDD"
+        ],
+        "shortest": [
+          1,
+          6,
+          9
+        ]
+      },
+      {
+        "id": "P5",
+        "hidden": [
+          4,
+          7,
+          0
+        ],
+        "origins": [
+          "PINK 2 UUD"
+        ],
+        "shortest": [
+          0,
+          4,
+          7
+        ]
+      },
+      {
+        "id": "P6",
+        "hidden": [
+          7,
+          10,
+          3
+        ],
+        "origins": [
+          "PINK 5 UUD"
+        ],
+        "shortest": [
+          3,
+          7,
+          10
+        ]
+      },
+      {
+        "id": "P7",
+        "hidden": [
+          10,
+          1,
+          6
+        ],
+        "origins": [
+          "PINK 8 UUD"
+        ],
+        "shortest": [
+          1,
+          6,
+          10
+        ]
+      },
+      {
+        "id": "P8",
+        "hidden": [
+          1,
+          4,
+          9
+        ],
+        "origins": [
+          "PINK 11 UUD"
+        ],
+        "shortest": [
+          1,
+          4,
+          9
+        ]
+      },
+      {
+        "id": "P9",
+        "hidden": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "origins": [
+          "BLACK 0 UU",
+          "BLACK 3 UU",
+          "BLACK 6 UU",
+          "BLACK 9 UU"
+        ],
+        "shortest": [
+          1,
+          7
+        ]
+      },
+      {
+        "id": "P10",
+        "hidden": [
+          3,
+          6,
+          9,
+          0
+        ],
+        "origins": [
+          "BLACK 1 DD",
+          "BLACK 4 DD",
+          "BLACK 7 DD",
+          "BLACK 10 DD"
+        ],
+        "shortest": [
+          0,
+          6
+        ]
+      }
+    ],
+    "longest": [
+      7,
+      10
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9",
+          "P10"
+        ],
+        "origins": 16
+      },
+      {
+        "added": [
+          0
+        ],
+        "parents": [
+          "P1",
+          "P2",
+          "P5",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P4",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P2",
+          "P3",
+          "P6",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1",
+          "P5",
+          "P8",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P3",
+          "P4",
+          "P7",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P2",
+          "P5",
+          "P6",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1",
+          "P4",
+          "P8",
+          "P10"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P3",
+          "P6",
+          "P7",
+          "P9"
+        ],
+        "origins": 7
+      },
+      {
+        "added": [
+          0,
+          3
+        ],
+        "parents": [
+          "P2",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          0,
+          4
+        ],
+        "parents": [
+          "P1",
+          "P5"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          0,
+          6
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          7
+        ],
+        "parents": [
+          "P2",
+          "P5"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          0,
+          9
+        ],
+        "parents": [
+          "P1",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          1,
+          4
+        ],
+        "parents": [
+          "P8",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          1,
+          6
+        ],
+        "parents": [
+          "P4",
+          "P7"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1,
+          7
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          9
+        ],
+        "parents": [
+          "P4",
+          "P8"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          1,
+          10
+        ],
+        "parents": [
+          "P7",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P3",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          3,
+          7
+        ],
+        "parents": [
+          "P2",
+          "P6"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          3,
+          9
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3,
+          10
+        ],
+        "parents": [
+          "P3",
+          "P6"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4,
+          7
+        ],
+        "parents": [
+          "P5",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          4,
+          9
+        ],
+        "parents": [
+          "P1",
+          "P8"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4,
+          10
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P4",
+          "P10"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          6,
+          10
+        ],
+        "parents": [
+          "P3",
+          "P7"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          7,
+          10
+        ],
+        "parents": [
+          "P6",
+          "P9"
+        ],
+        "origins": 5
+      },
+      {
+        "added": [
+          0,
+          3,
+          6
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          3,
+          7
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          3,
+          9
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          4,
+          7
+        ],
+        "parents": [
+          "P5"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          4,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          0,
+          6,
+          9
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          4,
+          7
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          4,
+          9
+        ],
+        "parents": [
+          "P8"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          4,
+          10
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          6,
+          9
+        ],
+        "parents": [
+          "P4"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          6,
+          10
+        ],
+        "parents": [
+          "P7"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          7,
+          10
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3,
+          6,
+          9
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3,
+          6,
+          10
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          7,
+          10
+        ],
+        "parents": [
+          "P6"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          7,
+          10
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0,
+          3,
+          6,
+          9
+        ],
+        "parents": [
+          "P10"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "parents": [
+          "P9"
+        ],
+        "origins": 4
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      3,
+      6,
+      10
+    ],
+    "views": [
+      "GREEN UDU",
+      "PINK UUU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          2,
+          7,
+          9
+        ],
+        "origins": [
+          "GREEN 0 UDU"
+        ],
+        "shortest": [
+          7
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          5,
+          9,
+          1
+        ],
+        "origins": [
+          "GREEN 3 UUD"
+        ],
+        "shortest": [
+          1
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          2,
+          5,
+          9
+        ],
+        "origins": [
+          "PINK 0 UUU"
+        ],
+        "shortest": [
+          2,
+          5
+        ]
+      }
+    ],
+    "longest": [
+      5,
+      9
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P2",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          1,
+          5
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          5
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          9
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          5,
+          9
+        ],
+        "parents": [
+          "P2",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          7,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1,
+          5,
+          9
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          5,
+          9
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          7,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      3,
+      7,
+      9
+    ],
+    "views": [
+      "GREEN UUD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          11,
+          4,
+          6
+        ],
+        "origins": [
+          "GREEN 9 UDU"
+        ],
+        "shortest": [
+          4
+        ]
+      },
+      {
+        "id": "P2",
+        "hidden": [
+          2,
+          6,
+          10
+        ],
+        "origins": [
+          "GREEN 0 UUD"
+        ],
+        "shortest": [
+          10
+        ]
+      },
+      {
+        "id": "P3",
+        "hidden": [
+          11,
+          2,
+          6
+        ],
+        "origins": [
+          "PINK 9 UUU"
+        ],
+        "shortest": [
+          2,
+          11
+        ]
+      }
+    ],
+    "longest": [
+      6,
+      11
+    ],
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P2",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "origins": 3
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2,
+          6
+        ],
+        "parents": [
+          "P2",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          11
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          11
+        ],
+        "parents": [
+          "P1",
+          "P3"
+        ],
+        "origins": 2
+      },
+      {
+        "added": [
+          2,
+          6,
+          10
+        ],
+        "parents": [
+          "P2"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          2,
+          6,
+          11
+        ],
+        "parents": [
+          "P3"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4,
+          6,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      5,
+      10
+    ],
+    "views": [
+      "PINK DDU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          3,
+          6,
+          9
+        ],
+        "origins": [
+          "PINK 0 DDU"
+        ],
+        "shortest": []
+      }
+    ],
+    "longest": null,
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3,
+          6
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          6,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      },
+      {
+        "added": [
+          3,
+          6,
+          9
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 1
+      }
+    ]
+  },
+  {
+    "visible": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "views": [
+      "TONES NONE"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [],
+        "origins": [
+          "TONES 0 NONE",
+          "TONES 2 NONE",
+          "TONES 4 NONE",
+          "TONES 6 NONE",
+          "TONES 8 NONE",
+          "TONES 10 NONE"
+        ],
+        "shortest": []
+      }
+    ],
+    "longest": null,
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1"
+        ],
+        "origins": 6
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [],
+        "origins": 0
+      }
+    ]
+  },
+  {
+    "visible": [
+      1,
+      5,
+      7,
+      11
+    ],
+    "views": [
+      "BLACK DU"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          2,
+          4,
+          8,
+          10
+        ],
+        "origins": [
+          "BLACK 0 DU",
+          "BLACK 6 DU",
+          "BLACK 3 UD",
+          "BLACK 9 UD"
+        ],
+        "shortest": []
+      }
+    ],
+    "longest": null,
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          2
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          4
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          4
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          4,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          4,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          8,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          4,
+          8
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          4,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          8,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          4,
+          8,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          2,
+          4,
+          8,
+          10
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      }
+    ]
+  },
+  {
+    "visible": [
+      2,
+      4,
+      8,
+      10
+    ],
+    "views": [
+      "BLACK UD"
+    ],
+    "parents": [
+      {
+        "id": "P1",
+        "hidden": [
+          5,
+          7,
+          11,
+          1
+        ],
+        "origins": [
+          "BLACK 3 DU",
+          "BLACK 9 DU",
+          "BLACK 0 UD",
+          "BLACK 6 UD"
+        ],
+        "shortest": []
+      }
+    ],
+    "longest": null,
+    "states": [
+      {
+        "added": [],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          0
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          1
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          3
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          5
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          6
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          9
+        ],
+        "parents": [],
+        "origins": 0
+      },
+      {
+        "added": [
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          5
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          5,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          5,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          7,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          5,
+          7
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          5,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          7,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          5,
+          7,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      },
+      {
+        "added": [
+          1,
+          5,
+          7,
+          11
+        ],
+        "parents": [
+          "P1"
+        ],
+        "origins": 4
+      }
+    ]
+  }
+]
