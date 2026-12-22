@@ -65,7 +65,7 @@ El esqueleto, de fuera hacia dentro, es:
 
 ```text
 song <nombre>          # cabecera: nombre de la canción
-version 3              # versión del formato (siempre 2)
+version 3              # versión del formato (siempre 3)
 repeats <n>            # opcional: repeticiones de canción (mínimo 1)
 bpm <n>                # opcional: tempo (30–240)
 
