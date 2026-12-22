@@ -31,7 +31,7 @@ export const EXAMPLE_SONGS: readonly ExampleSong[] = [
         tags: ['Canon', '11 cycles', 'Odd/even'],
         bpm: 120,
         mr: `song Karmel
-version 2
+version 3
 repeats 11
 
 melodies
@@ -57,7 +57,8 @@ presets
   preset AjustesA
     PLAYMODE ODD_ASC_EVEN_DESC
     WIDTH 3
-    SCALE PENTA
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
     GAP 9
     OCT 0
 
@@ -65,6 +66,7 @@ presets
     PLAYMODE ODD_ASC_EVEN_DESC
     WIDTH 3
     SCALE WHITE
+    COLLAPSE NONE
     GAP 6
     OCT 3
 
@@ -72,12 +74,14 @@ presets
     PLAYMODE EVEN_ASC_ODD_DESC
     WIDTH 4
     SCALE BLUE
+    COLLAPSE NONE
     GAP 3
     OCT 2
 
   preset AjustesAKey
     KEY 6
     SCALE BLUE
+    COLLAPSE NONE
 
   preset AjustesBOctDown
     OCT -1
@@ -130,7 +134,7 @@ part Bajo
         tags: ['Chords', 'Decoration', 'Two parts'],
         bpm: 120,
         mr: `song Dodecaedro
-version 2
+version 3
 
 melodies
   melody A
@@ -264,7 +268,7 @@ part Bajo
         tags: ['Canon', '12 cycles', 'Decoration'],
         bpm: 120,
         mr: `song itemaneR
-version 2
+version 3
 repeats 12
 
 vars
@@ -284,7 +288,8 @@ presets
     WIDTH 4
     OCT -1
     GAP 3
-    SCALE PENTA
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
 
   preset AjustesVKey
     DECORATION $v
@@ -292,7 +297,8 @@ presets
     WIDTH 4
     OCT -1
     GAP 3
-    SCALE PENTA
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
     KEY 2
 
   preset AjustesX
@@ -302,6 +308,7 @@ presets
     OCT 3
     GAP 4
     SCALE BLACK
+    COLLAPSE NONE
     KEY 6
 
   preset AjustesXModo
@@ -311,6 +318,7 @@ presets
     OCT 2
     GAP 4
     SCALE BLACK
+    COLLAPSE NONE
     KEY 6
 
   preset AjustesXChord
@@ -319,7 +327,8 @@ presets
     WIDTH 5
     OCT 1
     GAP 4
-    SCALE PENTA
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
     KEY 4
 
 part Piano
@@ -351,7 +360,7 @@ part Piano
         tags: ['Chords', 'Decoration', 'Variables'],
         bpm: 108,
         mr: `song "Glass Orbit"
-version 2
+version 3
 repeats 2
 bpm 108
 
@@ -418,7 +427,7 @@ part Glass
         tags: ['Blues', '9 cycles', 'Odd/even'],
         bpm: 120,
         mr: `song "OCR Blues"
-version 2
+version 3
 repeats 9
 
 melodies
@@ -582,7 +591,7 @@ part Contrabajo
         tags: ['Pattern', 'Single notes', 'Odd/even'],
         bpm: 120,
         mr: `song Clockwork
-version 2
+version 3
 repeats 2
 
 melodies
@@ -612,7 +621,8 @@ melodies
 
 presets
   preset A
-    SCALE PENTA
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
     OCT 3
     PLAYMODE SINGLE
     PATTERN 8n:0 8n:2 8n:5 8n:3
@@ -620,6 +630,7 @@ presets
 
   preset B
     SCALE BLUE
+    COLLAPSE NONE
     OCT 0
     PLAYMODE ODD_ASC_EVEN_DESC
     WIDTH 3
@@ -628,6 +639,7 @@ presets
 
   preset C
     SCALE BLUE
+    COLLAPSE NONE
     OCT 3
     PLAYMODE ODD_ASC_EVEN_DESC
     WIDTH 3
@@ -659,7 +671,7 @@ part Piano
         tags: ['Chord', 'Decoration', 'Inversion'],
         bpm: 72,
         mr: `song Nocturne
-version 2
+version 3
 repeats 2
 bpm 72
 
@@ -714,13 +726,14 @@ part Piano
         tags: ['Variables', 'Scale shift', 'Key'],
         bpm: 92,
         mr: `song Aurora
-version 2
+version 3
 repeats 1
 bpm 92
 
 vars
   $mode = ASCENDING
   $scale = BLUE
+  $view = NONE
   $oct = 2
 
 melodies
@@ -735,6 +748,7 @@ presets
   preset RiseAjustes
     OCT $oct
     SCALE $scale
+    COLLAPSE $view
     PLAYMODE $mode
     WIDTH 3
     GAP 2
@@ -742,6 +756,7 @@ presets
   preset RiseGlassAjustes
     OCT 3
     SCALE $scale
+    COLLAPSE $view
     PLAYMODE $mode
     WIDTH 3
     GAP 2
@@ -751,7 +766,8 @@ procedures
   procedure RiseProcedimiento
     VARY $oct 1
     ASSIGN $mode RANDOM
-    ASSIGN $scale PENTA
+    ASSIGN $scale WHITE
+    ASSIGN $view LOW_HIGH
 
 part Aurora
   block Rise repeats 2
@@ -773,7 +789,7 @@ part Glass
         tags: ['Pattern', 'Decoration', 'Arpeggio'],
         bpm: 100,
         mr: `song Rainfall
-version 2
+version 3
 repeats 2
 bpm 100
 
@@ -808,7 +824,7 @@ part Piano
         tags: ['Fugue', 'Three parts', 'Overrides'],
         bpm: 110,
         mr: `song "Meridian Fugue"
-version 2
+version 3
 bpm 110
 
 melodies
@@ -931,7 +947,7 @@ part
         tags: ['Nested blocks', 'Odd/even', 'Seven cycles'],
         bpm: 120,
         mr: `song "Chinese shoes"
-version 2
+version 3
 repeats 7
 
 melodies
@@ -968,6 +984,7 @@ presets
     INV 1
     KEY 0
     SCALE WHITE
+    COLLAPSE NONE
     GAP 1
 
   preset B
@@ -983,7 +1000,8 @@ presets
     PLAYMODE EVEN_DESC_ODD_DESC
     WIDTH 5
     KEY 0
-    SCALE PENTA
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
     GAP 3
 
   preset D
@@ -991,7 +1009,8 @@ presets
     PLAYMODE EVEN_DESC_ODD_DESC
     WIDTH 5
     KEY 3
-    SCALE PENTA
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
     GAP 2
 
 part
@@ -1043,6 +1062,442 @@ part
       block
         preset B
         melody C
+`
+    },
+    {
+        id: 'shop-pen',
+        title: 'Shop Pen',
+        description: 'A four-pass modulation study with a decorated pattern and three anchored changes.',
+        tags: ['Modulate', 'Pattern', 'Decoration'],
+        bpm: 80,
+        mr: `song "Shop Pen"
+version 3
+bpm 80
+repeats 4
+
+melodies
+  melody "Melody 1"
+    notes default 2m
+      0
+
+presets
+  preset "Preset 1"
+    OCT 1
+    PLAYMODE ODD_DESC_EVEN_DESC
+    WIDTH 3
+    PATTERN 4n:0 4n:1 4n:2 4n:3 4n:4 4n:5 4n:6
+    SCALE WHITE
+    COLLAPSE BOTH_LOW
+    GAP 4
+    DECORATION 4n:1 4n:0
+
+procedures
+  procedure A
+    MODULATE RED FROM 1 TO 1
+
+  procedure B
+    MODULATE BLUE FROM 2 TO 1
+
+  procedure C
+    MODULATE WHITE FROM 1 TO 1
+
+part
+  block
+    preset "Preset 1"
+    procedure A
+    melody "Melody 1"
+
+  block
+    procedure B
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    procedure C
+    melody "Melody 1"
+`
+    },
+    {
+        id: 'allariz',
+        title: 'Allariz',
+        description: 'A five-cycle, two-part study with collapsed WHITE chords, decorated patterns and four tritone procedures.',
+        tags: ['Five cycles', 'Collapse', 'Modulate', 'Tritone', 'Two parts'],
+        bpm: 120,
+        mr: `song Allariz
+version 3
+repeats 5
+
+melodies
+  melody "Melody 1"
+    notes default 1n
+      -1
+      0
+
+  melody "Melody 2"
+    notes default 1n
+      0
+      1
+      2
+      3
+
+presets
+  preset "Preset 1"
+    SCALE WHITE
+    WIDTH 5
+    PLAYMODE CHORD
+    PATTERN 4n:0 4n:-1
+    DECORATION 4n:0 4n:4
+    COLLAPSE BOTH_HIGH
+    GAP 3
+    OCT 1
+    INV 1
+    INTENSITY_PATTERN 30 60 100 10 120 50 90 30
+
+procedures
+  procedure "Procedure 1"
+    MODULATE BLUE FROM 1 TO 1
+
+  procedure "Procedure 2"
+    MODULATE BLACK FROM 1 TO 1
+
+  procedure "Procedure 3"
+    REMOVE TRITONE KEEP 2
+
+  procedure "Procedure 4"
+    INVERT TRITONE
+
+part
+  block repeats 2
+    preset "Preset 1"
+    melody "Melody 1"
+
+  block repeats 2
+    preset "Preset 1"
+    procedure "Procedure 1"
+    melody "Melody 2"
+
+  block repeats 2
+    preset "Preset 1"
+    procedure "Procedure 2"
+    melody "Melody 2"
+
+  block repeats 2
+    preset "Preset 1"
+    procedure "Procedure 3"
+    melody "Melody 2"
+
+  block repeats 2
+    preset "Preset 1"
+    procedure "Procedure 4"
+    melody "Melody 2"
+
+part
+  block repeats 2
+    preset "Preset 1"
+    overrides
+      PLAYMODE EVEN_ASC_ODD_DESC
+      WIDTH 2
+      OCT 0
+      INV 0
+    melody "Melody 1"
+
+  block repeats 2
+    preset "Preset 1"
+    overrides
+      PLAYMODE ODD_DESC_EVEN_ASC
+      WIDTH 2
+      OCT 0
+      INV 2
+    procedure "Procedure 1"
+    melody "Melody 2"
+
+  block repeats 2
+    preset "Preset 1"
+    overrides
+      PLAYMODE ODD_DESC_EVEN_ASC
+      WIDTH 2
+      OCT 0
+      INV 2
+    procedure "Procedure 2"
+    melody "Melody 2"
+
+  block repeats 2
+    preset "Preset 1"
+    overrides
+      PLAYMODE ODD_DESC_EVEN_ASC
+      WIDTH 2
+      OCT 0
+      INV 2
+    procedure "Procedure 3"
+    melody "Melody 2"
+
+  block repeats 2
+    preset "Preset 1"
+    overrides
+      PLAYMODE ODD_DESC_EVEN_ASC
+      WIDTH 2
+      OCT 0
+      INV 2
+    procedure "Procedure 4"
+    melody "Melody 2"
+`
+    },
+    {
+        id: 'argumental',
+        title: 'Argumental',
+        description: 'An eight-cycle, three-part study of SPAN 3 LEFT navigation, inversion and decorated patterns.',
+        tags: ['Eight cycles', 'Three parts', 'SPAN 3 LEFT'],
+        bpm: 80,
+        mr: `song Argumental
+version 3
+bpm 80
+repeats 8
+
+melodies
+  melody M1
+    notes default 2m
+      1
+
+  melody M2
+    notes default 2m
+      3
+
+  melody M3
+    notes default 2m
+      5
+
+presets
+  preset X
+    DECORATION 4n:0 4n:2 4n:-1
+    PLAYMODE EVEN_ASC_ODD_ASC
+    PATTERN 4n:0 4n:2
+    WIDTH 3
+    INV 2
+    OCT 1
+    SCALE WHITE
+    COLLAPSE LOW_HIGH
+
+  preset Y
+    OCT 1
+    PLAYMODE ASC_DESC
+    COLLAPSE NONE
+    DECORATION 4n:0 4n:2 4n:1
+    PATTERN 4n:2 4n:2
+    SCALE WHITE
+    WIDTH 3
+    INTENSITY 30
+
+  preset Z
+    OCT 3
+    PLAYMODE CHORD
+    COLLAPSE NONE
+    DECORATION 4n:0 4n:2 4n:1
+    PATTERN 4n:2 4n:2
+    SCALE WHITE
+    WIDTH 3
+
+procedures
+  procedure P1
+    ADD TRITONE KEEP 1 SPAN 3 LEFT
+
+  procedure P2
+    INVERT TRITONE
+
+  procedure P3
+    INVERT TRITONE
+
+part
+  block A
+    preset X
+    melody M1
+
+  block B
+    preset X
+    melody M2
+
+  block C
+    preset X
+    procedure P1
+    melody M3
+
+  block D
+    preset X
+    procedure P3
+    melody M3
+
+  block E
+    preset X
+    procedure P2
+    melody M3
+
+part
+  block A
+    preset Y
+    melody M1
+
+  block B
+    preset Y
+    melody M2
+
+  block C
+    preset Y
+    procedure P1
+    melody M3
+
+  block D
+    preset Y
+    procedure P3
+    melody M3
+
+  block E
+    preset Y
+    procedure P2
+    melody M3
+
+part
+  block A
+    preset Y
+    melody M1
+
+  block B
+    preset Y
+    melody M2
+
+  block C
+    preset Y
+    procedure P1
+    melody M3
+
+  block D
+    preset Y
+    procedure P3
+    melody M3
+
+  block E
+    preset Y
+    procedure P2
+    melody M3
+`
+    },
+    {
+        id: 'spider-man',
+        title: 'Spider-man',
+        description: 'A two-cycle, two-part study with SPAN 2, inversions, a MODULATE anchor and stateful presets.',
+        tags: ['Two cycles', 'Two parts', 'SPAN 2', 'Modulate'],
+        bpm: 120,
+        mr: `song Spider-man
+version 3
+repeats 2
+
+melodies
+  melody "Melody 1"
+    notes default 1n
+      1
+      0
+
+presets
+  preset "Preset 1"
+    OCT 0
+    SCALE WHITE
+    PLAYMODE ODD_ASC_EVEN_ASC
+    WIDTH 3
+    DECORATION 4n:2 4n:1
+    PATTERN 4n:0 4n:3 4n:1
+    INV 1
+    COLLAPSE HIGH_LOW
+
+  preset "Preset 2"
+    OCT 0
+    COLLAPSE NONE
+    PLAYMODE ODD_DESC_EVEN_DESC
+    INV 3
+
+procedures
+  procedure "Procedure 1"
+    INVERT TRITONE
+
+  procedure "Procedure 2"
+    ADD TRITONE KEEP 1 SPAN 2
+
+  procedure "Procedure 3"
+    ADD TRITONE KEEP 2
+
+  procedure "Procedure 4"
+    ADD TRITONE KEEP 1
+
+  procedure "Procedure 5"
+    MODULATE WHITE FROM 2 TO 1
+
+part
+  block
+    preset "Preset 1"
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    procedure "Procedure 1"
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    procedure "Procedure 2"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 3"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 4"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 5"
+    melody "Melody 1"
+
+part
+  block
+    preset "Preset 1"
+    overrides
+      OCT 3
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    overrides
+      OCT 3
+    procedure "Procedure 1"
+    melody "Melody 1"
+
+  block
+    preset "Preset 1"
+    overrides
+      PLAYMODE CHORD
+      OCT 2
+    procedure "Procedure 2"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    overrides
+      KEY 1
+    procedure "Procedure 3"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    overrides
+      WIDTH 3
+    procedure "Procedure 4"
+    melody "Melody 1"
+
+  block
+    preset "Preset 2"
+    procedure "Procedure 5"
+    melody "Melody 1"
 `
     }
 ];

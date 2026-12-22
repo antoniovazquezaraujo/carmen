@@ -1,6 +1,15 @@
 import { NoteData } from "./note";
 import { PlayMode } from "./play.mode";
 import { Scale, ScaleTypes, Tonality } from "./scale";
+import { canApplyCollapse, collapseView, CollapseMode } from "./scale-view";
+import {
+    findTritoneCountModulation,
+    invertTritone as computeTritoneInversion,
+    TritoneCountScaleName,
+    TritoneCountSearch,
+    TritoneInversion
+} from "./tritone-count";
+import { modulate as computeModulation, ModulationResult } from "./tritone-modulation";
 import { Block } from "./block";
 import { Preset } from "./content";
 import { InstrumentType } from "./instrument-type";
@@ -19,6 +28,7 @@ const MAX_BPM = 240;
 /** Instantánea de los ajustes que puede cambiar un preset/override. */
 export interface PlayerPresetState {
     scale: ScaleTypes;
+    collapse: CollapseMode;
     tonality: number;
     timbre: number;
     density: number;
@@ -37,6 +47,13 @@ export interface PlayerPresetState {
     octavePattern: number[] | null;
 }
 
+/** Estado que debe sobrevivir al restaurar los overrides: lo cambia MODULATE. */
+export interface PlayerModulationState {
+    scale: ScaleTypes;
+    tonality: number;
+    collapse: CollapseMode;
+}
+
 type InstrumentId = string;
 
 /** Superficie mínima del motor que usa el estado musical. */
@@ -47,6 +64,7 @@ interface PlayerAudioEngine {
 export class Player {
     channel: number;
     scale: ScaleTypes = ScaleTypes.WHITE;
+    collapse: CollapseMode = 'NONE';
     tonality: number = Tonality.D;
     timbre: number = 0;
     noteDatas: NoteData[] = [];
@@ -128,6 +146,7 @@ export class Player {
     snapshotPresetState(): PlayerPresetState {
         return {
             scale: this.scale,
+            collapse: this.collapse,
             tonality: this.tonality,
             timbre: this.timbre,
             density: this.density,
@@ -149,6 +168,7 @@ export class Player {
 
     restorePresetState(state: PlayerPresetState): void {
         this.scale = state.scale;
+        this.collapse = state.collapse;
         this.tonality = state.tonality;
         this.timbre = state.timbre;
         this.density = state.density;
@@ -165,6 +185,21 @@ export class Player {
         this.currentPattern = state.currentPattern ? [...state.currentPattern] : null;
         this.currentDecoration = state.currentDecoration ? [...state.currentDecoration] : null;
         this.octavePattern = state.octavePattern ? [...state.octavePattern] : null;
+    }
+
+    /** Instantánea de lo que MODULATE debe conservar tras restaurar overrides. */
+    snapshotModulationState(): PlayerModulationState {
+        return {
+            scale: this.scale,
+            tonality: this.tonality,
+            collapse: this.collapse
+        };
+    }
+
+    restoreModulationState(state: PlayerModulationState): void {
+        this.scale = state.scale;
+        this.tonality = state.tonality;
+        this.collapse = state.collapse;
     }
     instrumentType: InstrumentType;
     instrumentId: InstrumentId;
@@ -245,17 +280,32 @@ export class Player {
     }
 
     /**
+     * Escala efectiva del player: el padre de `SCALE` con la vista `COLLAPSE`
+     * aplicada (ADR-006). La vista se define en el espacio relativo, antes de
+     * `KEY`; la tonalidad se suma después, como siempre.
+     */
+    getCurrentScale(): Scale {
+        const parent = Scale.getScaleByType(this.scale);
+        if (this.collapse === 'NONE') {
+            return parent;
+        }
+        if (!canApplyCollapse(parent.notes, this.collapse)) {
+            console.warn(
+                `[Player] COLLAPSE ${this.collapse} is not compatible with ${ScaleTypes[this.scale]}; using COLLAPSE NONE.`
+            );
+            return parent;
+        }
+        const view = collapseView(parent.notes, this.collapse);
+        return new Scale([...view.notes]);
+    }
+
+    /**
      * Grados finales del acorde (density/gap → INV → SHIFT) en la escala y
      * octava del player, sin convertir todavía a MIDI. `DECORATION` los usa
      * para sumar sus offsets en grados de escala.
      */
     getSelectedOctavedGrades(): OctavedGrade[] {
-        const scaleName = ScaleTypes[this.scale];
-        const scale = Scale.getScaleByName(scaleName);
-        if (!scale) {
-            console.error(`[Player] Invalid scale type. Enum value: ${this.scale}, Derived name: '${scaleName}'`);
-            return [];
-        }
+        const scale = this.getCurrentScale();
 
         const notesToGenerate = this.density + 1;
         let grades: number[] = [];
@@ -293,7 +343,6 @@ export class Player {
             return noteResult.success && noteResult.data ? noteResult.data : new NoteData({ type: 'note', note: midiNote });
         });
         
-        console.log(`[Player] getSelectedNotes for grade ${this.selectedNote}: Density=${this.density}, Gap=${this.gap}, Inversion=${this.inversion}, Octave=${this.octave}, Tonality=${this.tonality} -> MIDI Notes:`, midiNotes.map(n=>n.note));
         return midiNotes; 
     }
 
@@ -344,14 +393,80 @@ export class Player {
 
     selectScale(scale: ScaleTypes) {
         this.scale = scale;
+        if (this.collapse !== 'NONE' && !canApplyCollapse(Scale.getScaleByType(scale).notes, this.collapse)) {
+            const previous = this.collapse;
+            this.collapse = 'NONE';
+            console.warn(
+                `[Player] COLLAPSE ${previous} is not compatible with ${ScaleTypes[scale]}; using COLLAPSE NONE.`
+            );
+        }
     }
 
     getScale(): ScaleTypes {
         return this.scale;
     }
 
+    /**
+     * Align the current scale's tritone `fromOrdinal` with the target scale's
+     * `toOrdinal` and derive the new key (ADR-005).
+     */
+    modulate(target: ScaleTypes, fromOrdinal: number, toOrdinal: number): ModulationResult {
+        const result = computeModulation(this.scale, target, fromOrdinal, toOrdinal, this.tonality);
+        this.selectScale(target);
+        this.tonality = result.key;
+        return result;
+    }
+
+    private tritoneScaleName(): TritoneCountScaleName {
+        return ScaleTypes[this.scale] as TritoneCountScaleName;
+    }
+
+    /** Add one tritone, keeping the preserved pair at `keepPosition` in the target. */
+    addTritone(
+        keepPosition: number,
+        targetScale?: TritoneCountScaleName | null
+    ): TritoneCountSearch {
+        const result = findTritoneCountModulation(
+            this.tritoneScaleName(),
+            this.tonality,
+            1,
+            keepPosition,
+            targetScale
+        );
+        if (result.best) {
+            this.selectScale(ScaleTypes[result.best.scale as keyof typeof ScaleTypes]);
+            this.tonality = result.best.key;
+        }
+        return result;
+    }
+
+    /** Remove one tritone, keeping the source pair at `keepPosition`. */
+    removeTritone(
+        keepPosition: number,
+        targetScale?: TritoneCountScaleName | null
+    ): TritoneCountSearch {
+        const result = findTritoneCountModulation(
+            this.tritoneScaleName(),
+            this.tonality,
+            -1,
+            keepPosition,
+            targetScale
+        );
+        if (result.best) {
+            this.selectScale(ScaleTypes[result.best.scale as keyof typeof ScaleTypes]);
+            this.tonality = result.best.key;
+        }
+        return result;
+    }
+
+    /** `INVERT TRITONE`: same scale and view, key + 6. */
+    invertTritone(): TritoneInversion {
+        const result = computeTritoneInversion(this.tritoneScaleName(), this.tonality);
+        this.tonality = result.key;
+        return result;
+    }
+
     executePreset(preset: Preset): void {
-        console.log(`[Player] Executing preset '${preset.label}' on player for instrument ${this.instrumentId}`);
         preset.settings.forEach(setting => {
             setting.execute(this);
         });

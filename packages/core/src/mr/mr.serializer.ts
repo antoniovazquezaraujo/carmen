@@ -1,5 +1,5 @@
 /**
- * Serializador canónico `.mr` (formato 2): `SongDocument` → texto estable.
+ * Serializador canónico `.mr` (formato 3): `SongDocument` → texto estable.
  *
  * - Bibliotecas en orden: `melodies`, `presets`, `procedures`.
  * - Dentro de un bloque: `preset` → `procedure` → `melody` → hijos.
@@ -14,10 +14,20 @@ import { Melody, Preset, Procedure } from '../content';
 import { Command, CommandType } from '../command';
 import { isVelocity, parseVelocityPattern, parseVelocityRamp, printVelocityPattern, printVelocityRamp } from '../velocity';
 import { parseOctavePattern, printOctavePattern } from '../octave-pattern';
-import { AssignOperation, BaseOperation, VaryOperation } from '../operation';
+import {
+  AddTritoneOperation,
+  AssignOperation,
+  BaseOperation,
+  InvertTritoneOperation,
+  ModulateOperation,
+  RemoveTritoneOperation,
+  VaryOperation
+} from '../operation';
 import { Part } from '../part';
 import { getPlayModeNames, PlayMode } from '../play.mode';
-import { Scale } from '../scale';
+import { Scale, ScaleTypes } from '../scale';
+import { COLLAPSE_MODE_NAMES, isCollapseMode } from '../scale-view';
+import { tritoneSpanForScale } from '../tritone-span';
 import { DEFAULT_BPM, DEFAULT_REPEATS, MAX_BPM, MIN_BPM, MIN_REPEATS, Song } from '../song';
 import { MrParseError, MrSerializeError } from './mr.errors';
 import { DURATION_PATTERN, escapeMrString, formatName, IDENTIFIER_PATTERN } from './mr.text';
@@ -285,6 +295,15 @@ function formatCommand(command: Command, context: string): string {
       }
       return `SCALE ${name}`;
     }
+    case CommandType.COLLAPSE: {
+      const mode = String(command.value).toUpperCase();
+      if (!isCollapseMode(mode)) {
+        throw new MrSerializeError(
+          `COLLAPSE inválido '${String(command.value)}' en ${context}; valores válidos: ${COLLAPSE_MODE_NAMES.join(', ')}`
+        );
+      }
+      return `COLLAPSE ${mode}`;
+    }
     case CommandType.PLAYMODE: {
       const value = command.value;
       const name = typeof value === 'number' ? PlayMode[value] : String(value).toUpperCase();
@@ -360,6 +379,50 @@ function formatCommand(command: Command, context: string): string {
 }
 
 function formatOperation(operation: BaseOperation, context: string): string {
+  if (operation instanceof ModulateOperation) {
+    const target = ScaleTypes[operation.targetScale];
+    if (!target || !Scale.getScaleNames().includes(target)) {
+      throw new MrSerializeError(`MODULATE con escala destino inválida en ${context}: ${String(operation.targetScale)}`);
+    }
+    if (!Number.isInteger(operation.fromOrdinal) || operation.fromOrdinal < 1) {
+      throw new MrSerializeError(`MODULATE FROM requiere un ordinal entero >= 1 en ${context}`);
+    }
+    if (!Number.isInteger(operation.toOrdinal) || operation.toOrdinal < 1) {
+      throw new MrSerializeError(`MODULATE TO requiere un ordinal entero >= 1 en ${context}`);
+    }
+    return `MODULATE ${target} FROM ${operation.fromOrdinal} TO ${operation.toOrdinal}`;
+  }
+  if (operation instanceof AddTritoneOperation) {
+    if (!Number.isInteger(operation.keepPosition) || operation.keepPosition < 1) {
+      throw new MrSerializeError(`ADD TRITONE KEEP requiere una posición entera >= 1 en ${context}`);
+    }
+    const span = operation.targetScale
+      ? tritoneSpanForScale(operation.targetScale)
+      : null;
+    if (operation.targetScale && !span) {
+      throw new MrSerializeError(
+        `ADD TRITONE SPAN solo admite BLUE, GREEN, PINK o RED en ${context}: ${String(operation.targetScale)}`
+      );
+    }
+    return `ADD TRITONE KEEP ${operation.keepPosition}${span ? ` SPAN ${span.label}` : ''}`;
+  }
+  if (operation instanceof RemoveTritoneOperation) {
+    if (!Number.isInteger(operation.keepPosition) || operation.keepPosition < 1) {
+      throw new MrSerializeError(`REMOVE TRITONE KEEP requiere una posición entera >= 1 en ${context}`);
+    }
+    const span = operation.targetScale
+      ? tritoneSpanForScale(operation.targetScale)
+      : null;
+    if (operation.targetScale && !span) {
+      throw new MrSerializeError(
+        `REMOVE TRITONE SPAN solo admite BLUE, GREEN, PINK o RED en ${context}: ${String(operation.targetScale)}`
+      );
+    }
+    return `REMOVE TRITONE KEEP ${operation.keepPosition}${span ? ` SPAN ${span.label}` : ''}`;
+  }
+  if (operation instanceof InvertTritoneOperation) {
+    return 'INVERT TRITONE';
+  }
   if (!IDENTIFIER_PATTERN.test(operation.variableName)) {
     throw new MrSerializeError(`operación con nombre de variable inválido '${operation.variableName}' en ${context}`);
   }
@@ -385,6 +448,9 @@ function formatValue(value: string | number, context: string): string {
   }
   const upper = value.toUpperCase();
   if (Scale.getScaleNames().includes(upper)) {
+    return upper;
+  }
+  if (isCollapseMode(upper)) {
     return upper;
   }
   if (getPlayModeNames().includes(upper)) {

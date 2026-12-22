@@ -2,7 +2,7 @@ import { NoteData } from "./note";
 import { OctavedGrade } from "./octaved-grade";
 
 export enum ScaleTypes {
-    'WHITE', 'BLUE', 'RED', 'BLACK', 'PENTA', 'TONES', 'FULL'
+    'WHITE', 'BLUE', 'RED', 'BLACK', 'TONES', 'FULL', 'GREEN', 'PINK'
 }
 
 export class Scale {
@@ -11,33 +11,37 @@ export class Scale {
         new Scale([0, 2, 4, 5, 7, 8, 10]),
         new Scale([0, 1, 4, 5, 7, 8, 11]),
         new Scale([1, 2, 4, 5, 7, 8, 10, 11]),
-        new Scale([0, 2, 5, 7, 10]),
         new Scale([0, 2, 4, 6, 8, 10]),
-        new Scale([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+        new Scale([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+        new Scale([0, 2, 3, 6, 7, 9, 10]),
+        new Scale([0, 2, 3, 5, 6, 9, 10])
     ];
 
     static getScaleByName(name: string): Scale {
-        console.log(`[Scale] getScaleByName called with name: '${name}'`);
         let selectedScale: Scale;
         switch (name) {
             case 'WHITE': selectedScale = Scale.SCALES[0]; break;
             case 'BLUE': selectedScale = Scale.SCALES[1]; break;
             case 'RED': selectedScale = Scale.SCALES[2]; break;
             case 'BLACK': selectedScale = Scale.SCALES[3]; break;
-            case 'PENTA': selectedScale = Scale.SCALES[4]; break;
-            case 'TONES': selectedScale = Scale.SCALES[5]; break;
-            case 'FULL': selectedScale = Scale.SCALES[6]; break;
+            case 'TONES': selectedScale = Scale.SCALES[4]; break;
+            case 'FULL': selectedScale = Scale.SCALES[5]; break;
+            case 'GREEN': selectedScale = Scale.SCALES[6]; break;
+            case 'PINK': selectedScale = Scale.SCALES[7]; break;
             default:
                 console.warn(`[Scale] getScaleByName: Name '${name}' not found, returning default (WHITE).`);
                 selectedScale = Scale.SCALES[0]; 
                 break;
         }
-        console.log(`[Scale] getScaleByName returning scale with notes:`, selectedScale.notes);
         return selectedScale;
     }
 
+    static getScaleByType(type: ScaleTypes): Scale {
+        return Scale.SCALES[type];
+    }
+
     static getScaleNames(): string[] {
-        return ['WHITE', 'BLUE', 'RED', 'BLACK', 'PENTA', 'TONES', 'FULL'];
+        return ['WHITE', 'BLUE', 'RED', 'GREEN', 'PINK', 'TONES', 'BLACK', 'FULL'];
     }
 
     static getNoteName(noteOrder: number): string {

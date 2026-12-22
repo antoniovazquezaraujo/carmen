@@ -3,11 +3,13 @@ import {
     Block,
     Command,
     durationToSeconds,
+    isModulationOperation,
     NoteData,
     NoteGenerationService,
     NoteGenerationUnifiedService,
     Part,
     Player,
+    PlayerModulationState,
     Song,
     VariableContext
 } from 'carmen-core';
@@ -41,7 +43,7 @@ export interface RawPart {
     duration: number;
 }
 
-/** Motor nulo: `Player` solo lo usa para `setBpm`, que el compilador no llama. */
+/** Motor nulo para el `Player` del compilador; `setBpm` no necesita audio. */
 const NULL_AUDIO_ENGINE = {
     setTransportBpm: () => undefined
 };
@@ -54,6 +56,7 @@ const NULL_AUDIO_ENGINE = {
 export function compilePart(part: Part, song: Song, index: number): RawPart {
     const noteGenerator = new NoteGenerationService(new NoteGenerationUnifiedService());
     const player = new Player(index, part.instrumentType, `compiler-${index}`, NULL_AUDIO_ENGINE);
+    player.setBpm(song.bpm);
     const units = buildExecutionUnits(part);
     const noteDatas: NoteData[] = [];
 
@@ -63,9 +66,19 @@ export function compilePart(part: Part, song: Song, index: number): RawPart {
         try {
             unit.settings.forEach(setting => setting.execute(player));
             const overrideScope = unit.overrides.length > 0 ? player.snapshotPresetState() : null;
+            let modulationState: PlayerModulationState | null = null;
             try {
                 unit.overrides.forEach(setting => setting.execute(player));
-                unit.operations.forEach(operation => operation.execute());
+                let modulated = false;
+                unit.operations.forEach(operation => {
+                    if (isModulationOperation(operation)) {
+                        modulated = true;
+                    }
+                    operation.execute(player);
+                });
+                if (modulated) {
+                    modulationState = player.snapshotModulationState();
+                }
                 const melody = unit.block.melody;
                 if (unit.includeNotes && melody && melody.notes.trim()) {
                     noteDatas.push(...noteGenerator.generateNotesForMelody(melody, player));
@@ -73,6 +86,9 @@ export function compilePart(part: Part, song: Song, index: number): RawPart {
             } finally {
                 if (overrideScope) {
                     player.restorePresetState(overrideScope);
+                }
+                if (overrideScope && modulationState) {
+                    player.restoreModulationState(modulationState);
                 }
             }
         } finally {

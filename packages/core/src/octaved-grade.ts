@@ -98,10 +98,6 @@ export class OctavedGrade {
         const numericGrade = Number(this.grade);
         const safeGrade = isNaN(numericGrade) ? 0 : numericGrade % this.scale.getNumNotes();
         
-        console.log('Original grade:', this.grade);
-        console.log('Numeric grade:', numericGrade);
-        console.log('Safe grade:', safeGrade);
-        console.log('Scale notes:', this.scale.notes);
         
         // Obtener la nota base de la escala
         const baseNote = this.scale.notes[safeGrade];
@@ -111,9 +107,6 @@ export class OctavedGrade {
         const midiBase = 48; // C3
         const finalNote = baseNote + octaveOffset + midiBase;
         
-        console.log('Base note from scale:', baseNote);
-        console.log('Octave offset:', octaveOffset);
-        console.log('Final MIDI note:', finalNote);
         
         return finalNote;
     }

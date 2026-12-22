@@ -1,9 +1,10 @@
-# Guía del lenguaje `.mr` (v2)
+# Guía del lenguaje `.mr` (v3)
 
-- **Estado:** formato 2, 2026-11-05 (`.mr` `version 2`).
+- **Estado:** formato 3, 2026-11-20 (`.mr` `version 3`).
 - **Dirigida a:** usuarios que escriben y editan canciones, no a implementadores.
 - **Qué cubre:** la sintaxis completa del fichero `.mr`, cómo suena, cómo se guarda/carga y los límites actuales.
 - **Referencias técnicas:** [ADR-001](../developer/adr/ADR-001-texto-canonico-y-sintaxis-mr.md) · [ADR-004](../developer/adr/ADR-004-bibliotecas-contenido.md) · [propuesta de bibliotecas de contenido](../developer/design/propuesta-bibliotecas-contenido.md) · [propuesta de sintaxis](../developer/design/propuesta-sintaxis-mr.md) · [sintaxis implementada](../developer/analysis/sintaxis-mr-implementada.md).
+- **Teoría:** [Música de Partículas](https://github.com/antoniovazquezaraujo/particle-music/releases/latest) — el marco teórico en el que se basa Carmen (PDF en español e inglés).
 
 > **Convención de esta guía.** Los bloques marcados como `mr` son **canciones completas y válidas**: se extraen y se pasan por el parser en cada `npm test` (`src/app/model/mr/__tests__/mr.docs-guia.jest.spec.ts`). Los fragmentos y los ejemplos incorrectos van en bloques `text`.
 
@@ -25,15 +26,17 @@ Consecuencias prácticas:
 - **Una sola forma canónica.** Para cada canción hay un único texto: el formateador normaliza espacios, comillas, líneas en blanco, azúcar de operaciones y orden de secciones. Si dos ficheros son iguales musicalmente, la app los guarda iguales.
 - **Editable con cualquier editor.** El resaltado de NeoVim está en [`editors/nvim/`](../../editors/nvim/README.md) (plugin opt-in).
 
+> **Base teórica.** El modelo armónico en el que se basa Carmen es **Música de Partículas**. La app es una implementación posible de ese marco; el [PDF](https://github.com/antoniovazquezaraujo/particle-music/releases/latest) desarrolla el argumento completo, los diagramas de escalas y el análisis de partículas.
+
 ---
 
 ## 2. Ejemplo mínimo
 
-Esta es una canción completa de formato 2: nombre, una melodía en la biblioteca, una parte y un bloque que referencia la melodía.
+Esta es una canción completa de formato 3: nombre, una melodía en la biblioteca, una parte y un bloque que referencia la melodía.
 
 ```mr
 song Semilla
-version 2
+version 3
 
 melodies
   melody Origen
@@ -62,7 +65,7 @@ El esqueleto, de fuera hacia dentro, es:
 
 ```text
 song <nombre>          # cabecera: nombre de la canción
-version 2              # versión del formato (siempre 2)
+version 3              # versión del formato (siempre 3)
 repeats <n>            # opcional: repeticiones de canción (mínimo 1)
 bpm <n>                # opcional: tempo (30–240)
 
@@ -109,7 +112,7 @@ Palabras reservadas (hay que comillarlas si se usan como nombre): `song`, `versi
 | Línea | Obligatoria | Significado |
 |---|---|---|
 | `song <nombre>` | No (al guardar, sí) | Nombre de la canción. Sin ella se usa `Untitled Song`. Nombre vacío: `song ""`. |
-| `version 2` | No (al guardar, sí) | Versión del formato. Cualquier otra versión es un error explícito. |
+| `version 3` | No (al guardar, sí) | Versión del formato. Cualquier otra versión es un error explícito. |
 | `repeats <n>` | No | Repeticiones de canción (`n >= 1`). Se omite si vale 1. En la GUI es el campo *Repeat* (1–99). |
 | `bpm <n>` | No | Tempo en negras por minuto (30–240). Se omite si vale 120. En la GUI es el campo *BPM*. |
 
@@ -117,7 +120,7 @@ Orden al leer: `song` → `version` → `repeats`/`bpm` (estos dos en cualquier 
 
 ```mr
 song "Órbita"
-version 2
+version 3
 repeats 3
 bpm 108
 
@@ -138,7 +141,7 @@ Sección opcional y única, después de la cabecera y antes de la primera biblio
 
 ```mr
 song Variables
-version 2
+version 3
 
 vars
   $oct = 2
@@ -162,6 +165,7 @@ procedures
   procedure Cambios
     VARY $oct 1
     ASSIGN $mode RANDOM
+    MODULATE BLUE FROM 1 TO 2
     ASSIGN $motif "8n:0 8n:2"
 
 part Piano
@@ -193,7 +197,7 @@ Ejemplo con las tres bibliotecas juntas:
 
 ```mr
 song Bibliotecas
-version 2
+version 3
 
 melodies
   melody Riff
@@ -248,7 +252,7 @@ Un bloque puede reutilizar un preset y cambiar solo algunos ajustes localmente:
 
 ```mr
 song Overrides
-version 2
+version 3
 
 melodies
   melody Tema
@@ -273,7 +277,7 @@ Los overrides solo afectan a las notas de `Tema`; sus bloques hijos conservan `B
 
 ```mr
 song Estructura
-version 2
+version 3
 
 melodies
   melody Padre
@@ -368,6 +372,8 @@ En un `PATTERN`, los grupos **subdividen**: los hijos con duración explícita l
 
 En el editor visual, una nota sin duración propia **no la muestra** (la hereda del grupo). Al pasar el ratón por la nota, la zona de duración queda activa (sin símbolo): con la rueda sobre ella la cambias y, a partir de ahí, queda como duración explícita y visible. El ciclo incluye el **vacío**: si sigues girando más allá de `4m`/`8t`, la nota vuelve a quedarse sin duración (heredada). La rueda ofrece `4m` y `2m`; `1m` no está porque equivale a `1n` en 4/4, y otros números de compases se escriben en el texto `.mr`.
 
+En una pantalla táctil no hay rueda ni teclado, así que al tocar una nota se selecciona y aparece una barra de edición bajo la melodía: duración −/+ a la izquierda (el indicador queda en blanco cuando la nota no tiene duración propia), valor −/+ a la derecha, alternar silencio, insertar y borrar. Son exactamente las operaciones de rueda y teclado, con objetivos táctiles de 44px; las notas también crecen en alto para poder tocarlas sin apuntar. Los campos numéricos (repeticiones, BPM, valores de presets y procedures, variables) también crecen a 44px de alto con una fuente mayor en pantallas táctiles, y al tocarlos se abre el teclado numérico.
+
 ### 4.5. Variables de nota
 
 Una nota individual puede venir de una variable numérica: `4t:$grado` (con `$grado = -5`, suena `-5`). Si la variable existe pero no es un número, el evento se toca como **silencio de su duración** y el resto de la melodía suena igual, sin ruido en consola; si la variable no está definida, la app registra el error en consola (y el evento queda en silencio).
@@ -378,7 +384,7 @@ Una nota individual puede venir de una variable numérica: `4t:$grado` (con `$gr
 
 ```mr
 song Estructura
-version 2
+version 3
 
 melodies
   melody Tema
@@ -402,7 +408,7 @@ Una melodía puede tomar todas sus notas de una variable string (una melodía es
 
 ```mr
 song Eco
-version 2
+version 3
 
 vars
   $motif = "4n:0 4n:2 4n:4 4n:2"
@@ -458,7 +464,8 @@ Un `preset` es una colección ordenada y reutilizable de ajustes de reproducció
 |---|---|---|---|
 | `OCT` | Octava base de las notas | entero o `$variable` | `OCT 2` |
 | `OCTAVE_PATTERN` | Repite la melodía propia del bloque en distintos desplazamientos de octava relativos a `OCT` | lista de enteros (pueden ser negativos) o `$variable` | `OCTAVE_PATTERN 1 0 -1 2` |
-| `SCALE` | Escala activa | `WHITE`, `BLUE`, `RED`, `BLACK`, `PENTA`, `TONES`, `FULL` o `$variable` | `SCALE BLACK` |
+| `SCALE` | Escala activa | `WHITE`, `BLUE`, `RED`, `GREEN`, `PINK`, `TONES`, `BLACK`, `FULL` o `$variable` | `SCALE GREEN` |
+| `COLLAPSE` | Vista de la escala activa, antes de `KEY` | `BOTH_HIGH`, `BOTH_LOW`, `LOW_HIGH`, `HIGH_LOW`, `DDD`, `DDU`, `DUD`, `DUU`, `UDD`, `UDU`, `UUD`, `UUU`, `NONE` o `$variable` | `COLLAPSE UDD` |
 | `GAP` | Salto (en grados de la escala) entre las notas del acorde | entero o `$variable` | `GAP 2` |
 | `PLAYMODE` | Cómo se tocan los grados: acorde, arpegios, aleatorio, nota suelta… | `CHORD`, `ASCENDING`, `DESCENDING`, `ASC_DESC`, `DESC_ASC`, `EVEN_ASC_ODD_ASC`, `EVEN_ASC_ODD_DESC`, `EVEN_DESC_ODD_DESC`, `EVEN_DESC_ODD_ASC`, `ODD_ASC_EVEN_ASC`, `ODD_ASC_EVEN_DESC`, `ODD_DESC_EVEN_DESC`, `ODD_DESC_EVEN_ASC`, `RANDOM`, `SINGLE` o `$variable` | `PLAYMODE ASCENDING` |
 | `WIDTH` | Notas añadidas al acorde a partir de la raíz (además de ella) | entero o `$variable` | `WIDTH 3` |
@@ -476,6 +483,7 @@ Un `preset` es una colección ordenada y reutilizable de ajustes de reproducció
 Notas:
 
 - `INVERSION` se acepta al leer como alias de `INV`, pero la forma canónica (la que se guarda) es siempre `INV`.
+- `COLLAPSE` proyecta la escala activa: cada semitono que toca un tritono conserva una sola nota. `NONE` recupera el padre completo. WHITE, BLUE, RED y BLACK exponen cuatro vistas de dos letras cada una (los dos grupos de tritonos se mueven juntos). GREEN y PINK tienen tres semitonos, así que exponen ocho vistas de tres letras: una letra por semitono, en orden ascendente. TONES y FULL son no-op por diseño. `SCALE WHITE` + `COLLAPSE LOW_HIGH` (o `SCALE BLUE` + `COLLAPSE HIGH_LOW`) sustituye a la eliminada `PENTA`.
 - `PLAYMODE SINGLE` toca cada nota suelta, sin acorde ni arpegio (útil con `PATTERN`).
 - En el editor, los playmodes se muestran con símbolos compactos: `○` marca las posiciones pares (0, 2, 4…), `●` las impares (1, 3, 5…) y las flechas indican la dirección de cada grupo. Pasa el ratón por el selector para ver la descripción completa; el `.mr` conserva los nombres canónicos.
 - `PATTERN` es **independiente del playmode**: si existe, expande cada nota antes de que el playmode genere su sonido (acorde, arpegio, aleatorio…). Si no hay `PATTERN`, nada cambia. Su melodía se escribe en una línea (duraciones, silencios y grupos admitidos).
@@ -489,7 +497,7 @@ Ejemplo con todos los ajustes:
 
 ```mr
 song "Panel de control"
-version 2
+version 3
 
 melodies
   melody Chequeo
@@ -530,8 +538,33 @@ Un `procedure` es una colección ordenada y reutilizable de operaciones. Su cuer
 
 | Operación | Efecto | Valores | Ejemplo |
 |---|---|---|---|
-| `VARY $variable paso` | Suma `paso` a la variable | entero (puede ser negativo) | `VARY $oct 1` |
+| `VARY $variable paso` | Suma `paso` a un número, o avanza `paso` posiciones en una escala/playmode | entero (puede ser negativo) | `VARY $oct 1` |
 | `ASSIGN $variable valor` | Asigna un valor | número, escala, playmode o string entre comillas | `ASSIGN $mode RANDOM` |
+| `MODULATE <destino> FROM <origen> TO <destino>` | Ancla el tritono actual al tritono destino y cambia escala + `KEY` | nombre de escala y dos ordinales 1-based | `MODULATE BLUE FROM 1 TO 2` |
+| `ADD TRITONE KEEP <posición> [SPAN <span>]` | Añade un tritono conservando la orientación actual | posición 1-based en la escala grande; span opcional de nivel 2 | `ADD TRITONE KEEP 1 SPAN 3 LEFT` |
+| `REMOVE TRITONE KEEP <posición> [SPAN <span>]` | Quita un tritono conservando el tritono elegido del origen | posición 1-based en la escala grande; span opcional de nivel 2 | `REMOVE TRITONE KEEP 3 SPAN 2` |
+| `INVERT TRITONE` | Conserva escala y vista, mueve `KEY` seis semitonos e invierte cada tritono | — | `INVERT TRITONE` |
+
+`VARY` acepta variables numéricas, de escala y de playmode: en los números suma el paso; en escalas/playmodes avanza por su lista (con vuelta). Los strings libres solo son válidos con `ASSIGN`.
+
+`MODULATE` cambia la escala y la `KEY` actuales para el resto de la canción (o hasta el siguiente cambio de escala). Se escribe el ancla, no la key: `FROM` es el ordinal del tritono actual y `TO` el del tritono destino, contados de grave a agudo. La key exacta se deriva de las clases de altura reales; ver ADR-005.
+
+`ADD TRITONE`, `REMOVE TRITONE` e `INVERT TRITONE` también cambian escala/key para el resto de la canción y sobreviven a los overrides de bloque como `MODULATE`. Los tritonos están **orientados por su primera aparición en la escala**: `F–B` y `B–F` no son el mismo objeto. La búsqueda maximiza los tritonos orientados conservados y después minimiza las notas que salen/entran. Ejemplos desde `WHITE` en `D`: `ADD TRITONE KEEP 1` → `RED` en `E`, `ADD TRITONE KEEP 2` → `GREEN` (cambian menos notas que con `RED`), `INVERT TRITONE` → `WHITE` en `G#`.
+
+`KEEP n` es 1-based y cuenta en la **escala grande del par**: el destino al añadir, el origen al quitar. Por eso `TONES` → `BLACK` usa `KEEP 1–4` (BLACK tiene cuatro tritonos), no `1–3`.
+
+`SPAN` es opcional y solo se usa al entrar en el **nivel 2** (dos tritonos): `ADD` desde `WHITE` o `REMOVE` desde `TONES`. Elige el destino por la distancia entre sus tritonos:
+
+| `SPAN` | Destino |
+|---|---|
+| `SPAN 2` | `BLUE` |
+| `SPAN 3 LEFT` | `GREEN` |
+| `SPAN 3 RIGHT` | `PINK` |
+| `SPAN 4` | `RED` |
+
+`SPAN 3` exige `LEFT` o `RIGHT`; `SPAN 2` y `SPAN 4` los rechazan. Sin `SPAN`, la búsqueda elige la mejor candidata. Ejemplos: `ADD TRITONE KEEP 1 SPAN 2` desde `WHITE` en `D` → `BLUE` en `Eb`; `ADD TRITONE KEEP 2 SPAN 3 LEFT` → `GREEN` en `D`; `REMOVE TRITONE KEEP 3 SPAN 2` desde `TONES` en `C` → `BLUE` en `C` (limpio); `REMOVE TRITONE KEEP 3 SPAN 3 LEFT` → `GREEN` en `E` (swap). `SPAN` fuera del nivel 2 no tiene efecto: la operación se omite y la escala/key actuales no cambian. Si no pones `SPAN`, la búsqueda elige el destino más apropiado.
+
+`REMOVE TRITONE` desde `WHITE` no tiene efecto: llegar a cero tritonos es una vista, así que usa `COLLAPSE` (por ejemplo `COLLAPSE LOW_HIGH` para llegar a una vista de cinco notas sin tritonos). No hay escala padre con cinco tritonos, así que `ADD TRITONE` desde `BLACK`/`FULL` y `REMOVE TRITONE` desde `FULL` tampoco tienen efecto. `TONES` ↔ `BLACK` cambia el número de tritonos en uno pero solo conserva dos; es un intercambio, no un add/remove limpio.
 
 Azúcar de entrada (cómoda para escribir a mano, **nunca** se guarda así):
 
@@ -551,7 +584,7 @@ Ejemplo (obsérvese que al guardar se normaliza a `VARY`/`ASSIGN`):
 
 ```mr
 song Procedimiento
-version 2
+version 3
 
 vars
   $oct = 2
@@ -571,6 +604,7 @@ procedures
   procedure Cambios
     VARY $oct 1
     ASSIGN $mode RANDOM
+    MODULATE BLUE FROM 1 TO 2
 
 part Piano
   block Tema
@@ -661,14 +695,14 @@ Formato de presentación: `fichero.mr:línea:columna  error: mensaje`. Ejemplos:
 | 3 espacios de indentación | indentación impar |
 | `4n:( 0 2` | falta `)` para cerrar el grupo abierto en línea:columna |
 | `PLAYMODE` sin valor | PLAYMODE requiere un valor o una variable `$válida` |
-| `SCALE FUCSIA` | escala desconocida; valores válidos: WHITE, BLUE, RED, BLACK, PENTA, TONES, FULL |
+| `SCALE FUCSIA` | escala desconocida; valores válidos: WHITE, BLUE, RED, GREEN, PINK, TONES, BLACK, FULL |
 | `VARY $oct` sin paso | VARY requiere `$variable` y un valor |
 | `$x *= 2` | la operación `*=` no existe en el modelo; usa `VARY $x <paso>` |
 | `$x` declarada dos veces | la variable `$x` ya está declarada |
 | `version 1` | versión de formato no soportada; este parser admite la versión 2 |
 | `bpm 20` | `bpm` debe estar entre 30 y 240 |
 | `notes $motif` con líneas debajo | `notes $motif` no admite líneas de eventos |
-| `blocks` después de una `part` | la sección `blocks` ya no existe en el formato 2 |
+| `blocks` después de una `part` | la sección `blocks` ya no existe en el formato 3 |
 | `use Riff` | `use` ya no existe: los bloques no se referencian |
 | `notes` dentro de un bloque | el contenido inline ya no existe; declara una melodía y referénciala |
 | `melody Nope` sin `melody Nope` en `melodies` | no existe la melodía `Nope`; definidas: … |
@@ -695,7 +729,7 @@ En la vista `.mr`, los errores aparecen bajo el texto con su `línea, columna`; 
 
 ---
 
-## 9. Limitaciones conocidas (formato 2)
+## 9. Limitaciones conocidas (formato 3)
 
 1. **Variables string como nota individual.** `8t:$motif` (con `$motif` string) suena como silencio de `8t`; no se expande el patrón. `notes $motif` en una melodía completa sí se sustituye al reproducir.
 2. **Repeat en caliente.** Cambiar las repeticiones con la reproducción en curso se aplica en el siguiente Play.
@@ -719,7 +753,7 @@ Los mismos ficheros viven en `src/app/model/mr/__tests__/corpus/` y se usan en l
 
 ```mr
 song Semilla
-version 2
+version 3
 
 melodies
   melody Origen
@@ -738,7 +772,7 @@ part Piano
 
 ```mr
 song "Canon de partículas"
-version 2
+version 3
 repeats 2
 
 melodies
@@ -800,7 +834,7 @@ part Piano
 
 ```mr
 song "Órbita"
-version 2
+version 3
 repeats 3
 
 vars
@@ -853,7 +887,7 @@ part Piano
 
 ```mr
 song Laboratorio
-version 2
+version 3
 
 vars
   $grado = -5
@@ -888,7 +922,7 @@ part Piano
 
 ```mr
 song Patrones
-version 2
+version 3
 
 vars
   $grado = -5
@@ -913,7 +947,7 @@ part Ritmos
 
 ```mr
 song Estructura
-version 2
+version 3
 
 vars
   $texto = "línea 1"
@@ -976,7 +1010,7 @@ part Anidado
 
 ```mr
 song Bibliotecas
-version 2
+version 3
 
 melodies
   melody Riff
@@ -1025,7 +1059,7 @@ part Cuerdas
 
 ```mr
 song ""
-version 2
+version 3
 
 part
   block

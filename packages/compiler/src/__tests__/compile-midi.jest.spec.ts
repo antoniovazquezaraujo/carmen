@@ -12,7 +12,7 @@ interface CompileFixture {
 }
 
 const compile = (notes: string, fixture: CompileFixture = {}): Promise<CompiledSong> => {
-    const lines = ['song Test', 'version 2'];
+    const lines = ['song Test', 'version 3'];
     if (fixture.header) {
         lines.push(fixture.header);
     }
@@ -66,9 +66,123 @@ describe('compilador MIDI · eventos musicales', () => {
         expect(preset.parts[0].notes.map(note => note.velocity)).toEqual([20, 10]);
     });
 
+    it('aplica COLLAPSE a la escala efectiva del compilador', async () => {
+        const song = await compile('4n:0\n4n:1\n4n:2', {
+            preset: ['SCALE WHITE', 'COLLAPSE LOW_HIGH', 'PLAYMODE SINGLE']
+        });
+
+        // WHITE + COLLAPSE LOW_HIGH = [0,2,5,7,10].
+        expect(song.parts[0].notes.map(note => note.midi)).toEqual([60, 62, 65]);
+    });
+
+    it('aplica MODULATE y conserva la nueva escala/key en el siguiente bloque', async () => {
+        const song = await compileSongText(`song Modulate
+version 3
+
+melodies
+  melody Tema
+    notes
+      4n:0
+
+procedures
+  procedure Cambio
+    MODULATE BLUE FROM 1 TO 2
+
+part Piano
+  block A
+    procedure Cambio
+    melody Tema
+  block B
+    melody Tema
+`);
+
+        // WHITE (3,9) -> BLUE (4,10): key 11; both blocks use the new state.
+        expect(song.parts[0].notes.map(note => note.midi)).toEqual([71, 71]);
+    });
+
+    it('conserva MODULATE al restaurar overrides del bloque', async () => {
+        const song = await compileSongText(`song Modulate
+version 3
+
+melodies
+  melody Tema
+    notes
+      4n:0
+
+procedures
+  procedure Cambio
+    MODULATE BLUE FROM 1 TO 2
+
+part Piano
+  block A
+    overrides
+      OCT 3
+    procedure Cambio
+    melody Tema
+  block B
+    melody Tema
+`);
+
+        // A uses OCT 3 + BLUE key 11; B restores OCT 2 but keeps BLUE key 11.
+        expect(song.parts[0].notes.map(note => note.midi)).toEqual([83, 71]);
+    });
+
+    it('aplica ADD TRITONE y conserva la nueva escala/key tras restaurar overrides', async () => {
+        const song = await compileSongText(`song AddTritone
+version 3
+
+melodies
+  melody Tema
+    notes
+      4n:0
+
+procedures
+  procedure Cambio
+    ADD TRITONE KEEP 1
+
+part Piano
+  block A
+    overrides
+      OCT 3
+    procedure Cambio
+    melody Tema
+  block B
+    melody Tema
+`);
+
+        // WHITE C + ADD KEEP 1 -> RED key 2. A adds OCT 3; B restores OCT 2
+        // but keeps the RED/key 2 modulation.
+        expect(song.parts[0].notes.map(note => note.midi)).toEqual([74, 62]);
+    });
+
+    it('aplica INVERT TRITONE y lo conserva en el siguiente bloque', async () => {
+        const song = await compileSongText(`song InvertTritone
+version 3
+
+melodies
+  melody Tema
+    notes
+      4n:0
+
+procedures
+  procedure Cambio
+    INVERT TRITONE
+
+part Piano
+  block A
+    procedure Cambio
+    melody Tema
+  block B
+    melody Tema
+`);
+
+        // WHITE key 0 -> WHITE key 6; both blocks use the new key.
+        expect(song.parts[0].notes.map(note => note.midi)).toEqual([66, 66]);
+    });
+
     it('aplica overrides solo al bloque propio y los restaura para hijos y hermanos', async () => {
         const song = await compileSongText(`song Overrides
-version 2
+version 3
 
 melodies
   melody A
@@ -105,7 +219,7 @@ part Piano
 
     it('OCTAVE_PATTERN repite la melodía propia y no afecta a los hijos', async () => {
         const song = await compileSongText(`song Octavas
-version 2
+version 3
 
 melodies
   melody A
@@ -148,7 +262,7 @@ part Piano
 
     it('aplica INTENSITY solo al bloque que usa el preset, no a hijos ni hermanos', async () => {
         const song = await compileSongText(`song Aislada
-version 2
+version 3
 
 melodies
   melody A
@@ -213,7 +327,7 @@ part Piano
 
     it('expande en orden preset → procedure → melody → hijos y repite la pasada completa', async () => {
         const text = `song Orden
-version 2
+version 3
 
 vars
   $oct = 1
@@ -252,7 +366,7 @@ part Piano
 
     it('resuelve notes $variable en las melodías antes de generar', async () => {
         const text = `song Variable
-version 2
+version 3
 
 vars
   $motif = "4n:0 4n:2"
@@ -270,7 +384,7 @@ part Piano
         expect(song.parts[0].notes).toHaveLength(2);
     });
 
-    it('compila el corpus del formato 2 y transporta notas fuera de rango MIDI', async () => {
+    it('compila el corpus del formato 3 y transporta notas fuera de rango MIDI', async () => {
         const corpus = fs.readFileSync(
             path.resolve(process.cwd(), 'src/app/model/mr/__tests__/corpus/orbita.mr'),
             'utf8'

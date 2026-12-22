@@ -11,6 +11,7 @@ const styles = read('../../../../styles.css');
 const partsCss = read('../parts.component.css');
 const partsHtml = read('../parts.component.html');
 const partScss = read('../../part/part.component.scss');
+const blockScss = read('../../block/block.component.scss');
 
 const stripComments = (source: string): string => source.replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -75,6 +76,22 @@ describe('Parts redimensionables · contratos de UI', () => {
 
     it('la fila usa scroll horizontal como respaldo', () => {
         expect(declaration(ruleBody(partsCss, '.parts'), 'overflow-x')).toBe('auto');
+    });
+
+    it('en móvil las parts se apilan en vertical y el splitter desaparece', () => {
+        const mobile = stripComments(partsCss).split('@media (max-width: 768px)')[1] ?? '';
+        expect(mobile).toContain('flex-direction: column');
+        expect(mobile).toContain('overflow-x: visible');
+        expect(mobile).toContain('min-width: 0');
+        expect(mobile).toContain('width: 100% !important');
+        expect(ruleBody(mobile, '.parts-splitter')).toContain('display: none');
+    });
+
+    it('la cabecera de bloque en móvil envuelve sin ancho mínimo forzado', () => {
+        expect(stripComments(blockScss)).not.toContain('min-width: 500px');
+        const mobile = stripComments(blockScss).split('@media screen and (max-width: 768px)')[1] ?? '';
+        expect(mobile).toContain('flex-wrap: wrap');
+        expect(mobile).toContain('min-width: 0');
     });
 
     it('el template expone el separador accesible y sus interacciones', () => {

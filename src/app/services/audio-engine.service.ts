@@ -35,18 +35,14 @@ export class AudioEngineService {
   private nextListenerId = 0;
 
   constructor() {
-    // console.log("[AudioEngineService] Initialized.");
   }
 
   // --- Control de Transporte --- 
 
   async startTransport(startTime?: Time): Promise<void> {
     try {
-        // console.log("[AudioEngineService] Attempting Tone.start()");
         await Tone.start();
-        // console.log("[AudioEngineService] Tone.start() successful. Waiting for Tone.loaded()...");
         await Tone.loaded(); 
-        // console.log("[AudioEngineService] Tone.loaded() resolved. Starting Transport.");
         Tone.Transport.start(startTime);
     } catch (e) {
         console.error("[AudioEngineService] Error during Tone.start(), Tone.loaded() or Transport.start():", e);
@@ -55,17 +51,14 @@ export class AudioEngineService {
   }
 
   stopTransport(stopTime?: Time): void {
-    // console.log("[AudioEngineService] Stopping Transport.");
     Tone.Transport.stop(stopTime);
   }
 
   cancelTransportEvents(): void {
-    // console.log("[AudioEngineService] Cancelling Transport events.");
     Tone.Transport.cancel();
   }
 
   setTransportBpm(bpm: number): void {
-    // console.log(`[AudioEngineService] Setting Transport BPM to ${bpm}.`);
     Tone.Transport.bpm.value = bpm;
   }
 
@@ -75,7 +68,6 @@ export class AudioEngineService {
   }
 
   setTransportPosition(position: Time): void {
-    // console.log(`[AudioEngineService] Setting Transport position to ${position}.`);
     Tone.Transport.position = position;
   }
 
@@ -92,9 +84,7 @@ export class AudioEngineService {
   // Guardamos la referencia original del listener para poder quitarla
   onTransportStop(callback: () => void): ListenerId {
       const listenerId = `stop-listener-${this.nextListenerId++}`;
-      // console.log(`[AudioEngineService] Adding Transport stop listener: ${listenerId}`);
       const wrappedCallback = () => {
-          // console.log(`[AudioEngineService] Transport stop listener ${listenerId} triggered.`);
           callback();
       };
       this.transportStopListeners.set(listenerId, wrappedCallback);
@@ -105,10 +95,9 @@ export class AudioEngineService {
   offTransportStop(listenerId: ListenerId): void {
       const callback = this.transportStopListeners.get(listenerId);
       if (callback) {
-          // console.log(`[AudioEngineService] Removing Transport stop listener: ${listenerId}`);
           Tone.Transport.off('stop', callback);
           this.transportStopListeners.delete(listenerId);
-      } else { /* console.warn(...) */ }
+      }
   }
 
   // --- Gestión de Instrumentos (Simplificada) --- 
@@ -125,7 +114,6 @@ export class AudioEngineService {
       }
 
       const instrumentId = `instrument-${this.nextInstrumentId++}`;
-      console.log(`[AudioEngineService] Creating new instrument ${instrumentId} of type ${type}`);
       try {
           let toneInstrument: Tone.Sampler | Tone.PolySynth | null = null;
 
@@ -143,11 +131,9 @@ export class AudioEngineService {
                   release: 1,
                   baseUrl: "https://tonejs.github.io/audio/salamander/",
                   // Add await Tone.loaded() check after creation if needed, or rely on Tone.start() pre-loading
-                  // onload: () => { console.log("Piano samples direct load callback"); } // Optional: Can use the returned promise
               }).toDestination();
               // Wait for the sampler to load its samples
               await Tone.loaded(); 
-              console.log(`[AudioEngineService] Piano Sampler ${instrumentId} finished loading.`);
           } else {
                console.error(`[AudioEngineService] Instrument type ${type} not supported.`);
                throw new Error(`Instrument type ${type} not supported.`);
@@ -171,11 +157,9 @@ export class AudioEngineService {
 
   // Add a dedicated preload method
   async preloadInstrument(type: InstrumentType): Promise<void> {
-       console.log(`[AudioEngineService] Preloading instrument type ${type}...`);
        try {
             // Call createInstrument but ignore the ID, just ensure it runs
             await this.createInstrument(type); 
-            console.log(`[AudioEngineService] Preloading finished for type ${type}.`);
        } catch (error) {
             console.error(`[AudioEngineService] Error preloading instrument type ${type}:`, error);
             // Decide if preloading failure should prevent app start or just be logged

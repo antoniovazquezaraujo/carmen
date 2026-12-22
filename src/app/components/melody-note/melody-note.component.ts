@@ -146,6 +146,27 @@ import { SingleNote, NoteDuration } from '../../model/melody';
             color: #7b1fa2;
             font-size: 0.9em;
         }
+
+        /* En móvil táctil la nota es el objetivo del dedo: 44px de alto
+           (antes 20px) y texto algo mayor. La duración de la nota
+           seleccionada se muestra siempre, porque no hay hover que la
+           revele. Escritorio no cambia. */
+        @media (max-width: 768px) and (pointer: coarse) {
+            .note-item {
+                min-width: 44px;
+                height: 44px;
+                padding: 0 6px;
+            }
+
+            .note-visual .note-value,
+            .note-duration {
+                font-size: 15px;
+            }
+
+            .note-item.selected .note-duration {
+                visibility: visible;
+            }
+        }
     `]
 })
 export class MelodyNoteComponent implements OnDestroy {

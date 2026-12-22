@@ -213,6 +213,20 @@ describe('NoteGenerationService.generateNotesForMelody', () => {
     expect(result.map(n => n.duration)).toEqual(['0.25s', '0.25s']);
   });
 
+  it('en PATTERN escala las duraciones con el BPM del player', () => {
+    const player = createPlayer();
+    player.playMode = PlayMode.SINGLE;
+    player.setBpm(60);
+    player.currentPattern = [
+      new NoteData({ type: 'note', note: 1, duration: '4n' }),
+      new NoteData({ type: 'note', note: 2, duration: '4n' })
+    ];
+
+    const result = createService().generateNotesForMelody(blockWith('4n:0'), player);
+
+    expect(result.map(n => n.duration)).toEqual(['0.5s', '0.5s']);
+  });
+
   it('en PATTERN escala la duración heredada de cada hijo del grupo', () => {
     const player = createPlayer();
     player.playMode = PlayMode.SINGLE;

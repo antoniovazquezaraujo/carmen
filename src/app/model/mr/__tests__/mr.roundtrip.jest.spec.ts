@@ -2,7 +2,14 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { Block } from '../../block';
 import { Melody, Preset, Procedure } from '../../content';
-import { AssignOperation, VaryOperation } from '../../operation';
+import {
+  AddTritoneOperation,
+  AssignOperation,
+  InvertTritoneOperation,
+  ModulateOperation,
+  RemoveTritoneOperation,
+  VaryOperation
+} from '../../operation';
 import { Part } from '../../part';
 import { Song } from '../../song';
 import { parseSong } from '../mr.parser';
@@ -53,6 +60,23 @@ function procedureSnapshot(procedure: Procedure): unknown {
       }
       if (operation instanceof AssignOperation) {
         return { type: 'ASSIGN', variableName: operation.variableName, value: operation.value };
+      }
+      if (operation instanceof ModulateOperation) {
+        return {
+          type: 'MODULATE',
+          targetScale: operation.targetScale,
+          fromOrdinal: operation.fromOrdinal,
+          toOrdinal: operation.toOrdinal
+        };
+      }
+      if (operation instanceof AddTritoneOperation) {
+        return { type: 'ADD_TRITONE', keepPosition: operation.keepPosition };
+      }
+      if (operation instanceof RemoveTritoneOperation) {
+        return { type: 'REMOVE_TRITONE', keepPosition: operation.keepPosition };
+      }
+      if (operation instanceof InvertTritoneOperation) {
+        return { type: 'INVERT_TRITONE' };
       }
       return { type: operation.constructor.name };
     })
@@ -115,7 +139,7 @@ describe('round-trip: normalización de entradas no canónicas', () => {
   it('normaliza espacios, comentarios y comillas sobrantes', () => {
     const nonCanonical = `# comentario de cabecera
 song "Semilla"    # nombre
-version 2
+version 3
 
 melodies
   melody "Origen"
@@ -135,7 +159,7 @@ part "Piano"
 
   it('normaliza INVERSION a INV y el azúcar de operaciones a VARY/ASSIGN', () => {
     const text = `song Normaliza
-version 2
+version 3
 
 melodies
   melody M
@@ -168,7 +192,7 @@ part P
 
   it('reordena las referencias dentro del bloque a preset → procedure → melody → hijos', () => {
     const text = `song Orden
-version 2
+version 3
 
 melodies
   melody M
@@ -194,7 +218,7 @@ part P
 `;
 
     expect(serializeSong(parseSong(text))).toBe(`song Orden
-version 2
+version 3
 
 melodies
   melody M

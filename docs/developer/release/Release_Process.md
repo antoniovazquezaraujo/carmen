@@ -27,6 +27,8 @@ La documentación pública (`docs/user/`) se publica sola con `.github/workflows
 
 ### Publicación de la aplicación web
 
+Angular empaqueta las fuentes de `src/fonts/` en `media/` y copia sus licencias OFL desde `src/assets/fonts/`. Proceden de `@fontsource-variable/manrope` y `@fontsource-variable/fraunces` 5.3.2. Para actualizarlas, conserva los subconjuntos de `wght.css` (Manrope) y `standard.css` (Fraunces, con tamaño óptico), sus rangos Unicode y las rutas relativas de `fonts.css`. Comprueba que el ZIP incluye los WOFF2 en `media/` y las licencias en `assets/fonts/`.
+
 `.github/workflows/deploy-web-app.yml` compila la app con `--base-href ./` y la publica en:
 
 👉 <https://antoniovazquezaraujo.github.io/carmen/app/>
@@ -46,18 +48,26 @@ El workflow `.github/workflows/release.yml` se dispara al empujar un tag que emp
 npm test && npm run build
 ```
 
-**Paso 2: Integra `develop` en `main` con un PR**
+**Paso 2: Prepara la release en una rama `release/vX.Y.Z`**
+```bash
+git checkout develop && git pull origin develop
+git checkout -b release/vX.Y.Z
+# mueve [Unreleased] a [X.Y.Z] con fecha, actualiza la versión raíz (cabecera)
+# y las versiones de los paquetes si aplica
+npm test && npm run build
+```
+Abre un PR a `develop` y mergea con CI en verde.
+
+**Paso 3: Integra `develop` en `main` con un PR**
 ```bash
 # desde GitHub: PR develop -> main, CI en verde, merge
 git checkout main && git pull origin main
 ```
 
-**Paso 3: Actualiza `CHANGELOG.md`** (mueve `[No publicado]` a la nueva versión con fecha) y súbelo con un PR a `develop` y luego a `main`.
-
 **Paso 4: Crea y sube el tag** (¡obligatorio que empiece por `v` minúscula!)
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag -a vX.Y.Z -m "Carmen vX.Y.Z"
+git push origin vX.Y.Z
 ```
 
 ### ¿Qué ocurre entonces?

@@ -12,7 +12,7 @@ Es un plugin **opt-in**: no toca la configuración del usuario, solo aporta
 | Fichero | Función |
 |---|---|
 | `ftdetect/mr.vim` | Asigna `filetype=mr` a los ficheros `*.mr`. |
-| `syntax/mr.vim` | Comentarios `#`, strings, secciones (`song`, `version`, `vars`, `part`, `block`, `notes`, `commands`, `operations`), atributos (`repeats`, `bpm`, `default`, `instrument`), comandos del DSL (`OCT`, `SCALE`, … `PATTERN`), operaciones (`VARY`, `ASSIGN` y azúcar `$x += 1`), variables `$x`, notas/duraciones y grupos `( … )`. |
+| `syntax/mr.vim` | Comentarios `#`, strings, secciones (`song`, `version`, `vars`, `part`, `block`, `notes`, `commands`, `operations`), atributos (`repeats`, `bpm`, `default`, `instrument`), comandos del DSL (`OCT`, `SCALE`, `COLLAPSE`, `MODULATE`, `ADD/REMOVE/INVERT TRITONE`, …), operaciones (`VARY`, `ASSIGN` y azúcar `$x += 1`), modificadores (`KEEP`, `SPAN`, `LEFT`, `RIGHT`, `FROM`, `TO`), variables `$x`, notas/duraciones y grupos `( … )`. |
 | `ftplugin/mr.vim` | `expandtab`, 2 espacios, `commentstring=# %s` (el formato canónico usa 2 espacios por nivel y prohíbe tabuladores). |
 
 ## Instalación

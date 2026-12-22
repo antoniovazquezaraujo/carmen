@@ -2,7 +2,7 @@ import { Melody } from '../content';
 import { Player } from '../player';
 import { NoteData } from '../note';
 // Import necessary classes for scale degree calculation
-import { Scale, ScaleTypes } from '../scale';
+import { ScaleTypes } from '../scale';
 import { OctavedGrade } from '../octaved-grade';
 import { PlayMode, arpeggiate } from '../play.mode'; 
 // VariableContext might be needed if substituting variables here, keep for now
@@ -72,21 +72,17 @@ export class NoteGenerationService {
     sourcePresetId?: number,
     sourceProcedureId?: number
   ): NoteData[] {
-    console.log(`[NoteGenSvc] === generateNotesForMelody START === Melody ID: ${melody.id}`);
-    console.log(`[NoteGenSvc] Player state: ${JSON.stringify(player)}`);
     
     let rootNoteDatas: NoteData[] = [];
     const notesToParse = melody.notes || '';
     // Q6(a): la duración por defecto de la melodía (`notes default <dur>` en
     // `.mr`) sustituye al fallback 16n para las notas raíz sin duración.
     const fallbackDuration = melody.defaultDuration ?? '16n';
-    console.log(`[NoteGenSvc] Notes string to parse: "${notesToParse}"`);
 
     // 1. Parse the string into NoteData[]
     if (notesToParse.trim().length > 0) {
       try {
         rootNoteDatas = parseBlockNotes(notesToParse);
-        console.log(`[NoteGenSvc] Parsed NoteData (before propagation):`, JSON.stringify(rootNoteDatas));
       } catch (e) {
         if (isStringVariableNoteError(e)) {
           // #19: una `$variable` string (p. ej. `$motif = "4t:0"`) todavía no
@@ -128,16 +124,12 @@ export class NoteGenerationService {
 
     // --- Skip duration propagation if we just created the default rest --- 
     if (rootNoteDatas.length === 1 && rootNoteDatas[0].type === 'rest' && notesToParse.trim().length === 0) {
-        console.log(`[NoteGenSvc] Skipping duration propagation for default rest.`);
     } else {
         // 2. Propagate group durations (only needed if parsing occurred)
-        console.log(`[NoteGenSvc] Propagating durations...`);
         rootNoteDatas.forEach(rootNote => this.propagateGroupDurations(rootNote));
-        console.log(`[NoteGenSvc] NoteData after propagation:`, JSON.stringify(rootNoteDatas));
     }
 
     // 3. Process individual notes/groups based on PlayMode
-    console.log(`[NoteGenSvc] Processing individual notes/groups...`);
     const finalPlayableNotes: NoteData[] = [];
     for (const noteData of rootNoteDatas) {
         finalPlayableNotes.push(...this.processSingleNoteData(noteData, player, fallbackDuration));
@@ -149,8 +141,6 @@ export class NoteGenerationService {
     const expandedNotes = this.applyOctavePattern(finalPlayableNotes, player.octavePattern);
     this.applyVelocityProfile(expandedNotes, player);
     // <<< Add log before final return >>>
-    console.log(`[NoteGenSvc] === generateNotesForMelody RETURNING === Count: ${expandedNotes.length}, Content: ${JSON.stringify(expandedNotes)}`);
-    console.log(`[NoteGenSvc] === generateNotesForMelody END ===`);
     return expandedNotes;
   }
 
@@ -193,23 +183,25 @@ export class NoteGenerationService {
       if (!pattern || pattern.length === 0) {
           return [new NoteData({ type: 'note', note: baseGrade, duration, velocity: sourceVelocity })];
       }
-      const scaleName = ScaleTypes[player.scale];
-      const currentScale = Scale.getScaleByName(scaleName);
+      const currentScale = player.getCurrentScale();
       if (!currentScale) {
-          console.error(`[NoteGenSvc] PATTERN Error: Invalid scale ${scaleName}. Skipping pattern application.`);
+          console.error(`[NoteGenSvc] PATTERN Error: Invalid scale ${ScaleTypes[player.scale]}. Skipping pattern application.`);
           return [new NoteData({ type: 'rest', duration })];
       }
 
-      const originalSeconds = duration ? durationToSeconds(duration) : durationToSeconds('16n');
+      const bpm = player.bpm;
+      const originalSeconds = duration
+          ? durationToSeconds(duration, bpm)
+          : durationToSeconds('16n', bpm);
       let patternSeconds = 0;
       pattern.forEach(patternNote => {
-          patternSeconds += this.patternItemSeconds(patternNote);
+          patternSeconds += this.patternItemSeconds(patternNote, bpm);
       });
       const scaleFactor = patternSeconds > 0 ? originalSeconds / patternSeconds : 1;
 
-      return this.flattenPatternItems(pattern, baseGrade).map(item => {
+      return this.flattenPatternItems(pattern, baseGrade, bpm).map(item => {
           const scaled = JSON.parse(JSON.stringify(item)) as NoteData;
-          const itemSeconds = durationToSeconds(item.duration ?? '16n');
+          const itemSeconds = durationToSeconds(item.duration ?? '16n', bpm);
           scaled.duration = `${itemSeconds * scaleFactor}s`;
           if (scaled.velocity === undefined && sourceVelocity !== undefined) {
               scaled.velocity = sourceVelocity;
@@ -219,9 +211,9 @@ export class NoteGenerationService {
   }
 
   /** Segundos de un item de nivel superior del patrón (un grupo dura lo declarado). */
-  private patternItemSeconds(item: NoteData): number {
+  private patternItemSeconds(item: NoteData, bpm: number): number {
       const itemDuration = item.type === 'group' ? item.duration : (item.duration ?? '16n');
-      return durationToSeconds(itemDuration ?? '16n');
+      return durationToSeconds(itemDuration ?? '16n', bpm);
   }
 
   /**
@@ -230,11 +222,11 @@ export class NoteGenerationService {
    * tienen se reparten a partes iguales el tiempo restante del grupo. Si el
    * contenido no cabe se lanza error (grupos inválidos no permitidos).
    */
-  private flattenPatternItems(items: NoteData[], baseGrade: number): NoteData[] {
+  private flattenPatternItems(items: NoteData[], baseGrade: number, bpm: number): NoteData[] {
       const result: NoteData[] = [];
       for (const item of items) {
           if (item.type === 'group') {
-              result.push(...this.flattenPatternGroup(item, baseGrade, item.velocity));
+              result.push(...this.flattenPatternGroup(item, baseGrade, bpm, item.velocity));
           } else {
               const clone = JSON.parse(JSON.stringify(item)) as NoteData;
               if (clone.type === 'note' && clone.note !== undefined) {
@@ -246,14 +238,14 @@ export class NoteGenerationService {
       return result;
   }
 
-  private flattenPatternGroup(group: NoteData, baseGrade: number, inheritedVelocity?: number): NoteData[] {
+  private flattenPatternGroup(group: NoteData, baseGrade: number, bpm: number, inheritedVelocity?: number): NoteData[] {
       const groupVelocity = group.velocity ?? inheritedVelocity;
-      const groupSeconds = durationToSeconds(group.duration ?? '16n');
+      const groupSeconds = durationToSeconds(group.duration ?? '16n', bpm);
       const children = group.children ?? [];
       const explicitChildren = children.filter(child => this.hasExplicitDuration(child));
       const implicitChildren = children.filter(child => !this.hasExplicitDuration(child));
       const explicitSeconds = explicitChildren.reduce(
-          (total, child) => total + this.itemDurationSeconds(child),
+          (total, child) => total + this.itemDurationSeconds(child, bpm),
           0
       );
 
@@ -273,9 +265,9 @@ export class NoteGenerationService {
       const result: NoteData[] = [];
       for (const child of children) {
           if (child.type === 'group') {
-              result.push(...this.flattenPatternGroup(child, baseGrade, groupVelocity));
+              result.push(...this.flattenPatternGroup(child, baseGrade, bpm, groupVelocity));
           } else if (this.hasExplicitDuration(child)) {
-              result.push(this.clonePatternLeaf(child, baseGrade, this.itemDurationSeconds(child), groupVelocity));
+              result.push(this.clonePatternLeaf(child, baseGrade, this.itemDurationSeconds(child, bpm), groupVelocity));
           } else {
               result.push(this.clonePatternLeaf(child, baseGrade, shareSeconds, groupVelocity));
           }
@@ -303,8 +295,8 @@ export class NoteGenerationService {
       return item.duration !== undefined && item.duration !== null;
   }
 
-  private itemDurationSeconds(item: NoteData): number {
-      return durationToSeconds(item.duration ?? '16n');
+  private itemDurationSeconds(item: NoteData, bpm: number): number {
+      return durationToSeconds(item.duration ?? '16n', bpm);
   }
 
   /**
@@ -426,7 +418,7 @@ export class NoteGenerationService {
   /** Nota suelta (playmode SINGLE): grado → MIDI con escala/octava/tonalidad. */
   private gradeToSingleNote(grade: number, duration: string, player: Player): NoteData {
       try {
-          const currentScale = Scale.getScaleByName(ScaleTypes[player.scale]);
+          const currentScale = player.getCurrentScale();
           const octavedGrade = new OctavedGrade(currentScale, grade, player.octave);
           const midiNote = octavedGrade.toNote() + player.tonality;
           return new NoteData({ type: 'note', duration, note: midiNote });

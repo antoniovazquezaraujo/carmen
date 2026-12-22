@@ -109,7 +109,6 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
   ngOnInit(): void {
     // NO llamar al servicio desde aquí
     // this.melodyEditorService.setDefaultDuration(this.defaultDuration);
-    console.log(`[MelodyEditor] ngOnInit: Component initialized. Input defaultDuration is: ${this.defaultDuration}`);
     // La duración propia de la melodía manda; si no existe, se usa la global.
     this.syncDefaultDuration(this.songPlayer.globalDefaultDuration);
     this.globalDurationSub = this.songPlayer.globalDefaultDuration$.subscribe(duration => {
@@ -125,8 +124,6 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
       if (change.firstChange || newNotes !== this.lastEmittedNotesString) {
         this.lastEmittedNotesString = null; 
         this.loadNotesFromString(newNotes);
-      } else {
-        // console.log(`[MelodyEditor] ngOnChanges: Skipping reload.`);
       }
     }
     if (changes['defaultDuration'] || changes['defaultDurationOverride']) {
@@ -220,7 +217,6 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
 
   private scrollToElement(elementId: string): void {
     const attemptScroll = (attempt = 1) => {
-      console.log(`[MelodyEditor] scrollToElement attempt ${attempt} for ID: ${elementId}`);
       // Use the component's current visualElements state inside the attempt
       const visualEl = this.visualElements.find(ve => ve.id === elementId);
       const componentId = visualEl?.originalElement.id;
@@ -233,13 +229,11 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
           // Find the DOM element to focus
           if (visualType === 'group-start' || visualType === 'group-end') {
                targetElement = this.elementRef.nativeElement.querySelector(`[data-element-id="${elementId}"]`);
-               console.log(`[MelodyEditor] scrollToElement: Found group marker element?`, targetElement);
           } else {
               const allComponents = [...this.noteComponents.toArray(), ...this.groupComponents.toArray()];
               const targetComponent = allComponents.find(comp => comp.note?.id === componentId);
               if (targetComponent) {
                   targetElement = targetComponent.elementRef.nativeElement;
-                  console.log(`[MelodyEditor] scrollToElement: Found component instance element?`, targetElement);
               }
           }
 
@@ -251,12 +245,10 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
                    }
                    targetElement.focus({ preventScroll: true });
                    // Verify focus AFTER the call
-                   console.log('[MelodyEditor] Active element immediately after focus call:', document.activeElement);
                    if (document.activeElement !== targetElement) {
                         console.warn(`[MelodyEditor] scrollToElement: Focus call did not result in active element ${elementId} (Attempt ${attempt}). Falling back to container.`);
                         this.editorContainer?.nativeElement?.focus({ preventScroll: true });
                    } else {
-                        console.log(`[MelodyEditor] scrollToElement: Focus successful on element ${elementId} (Attempt ${attempt}).`);
                    }
               } catch (e) {
                    console.error(`[MelodyEditor] Error focusing target element (Attempt ${attempt}):`, e);
@@ -320,6 +312,82 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
      this.melodyEditorService.selectNote(id);
   }
 
+  /**
+   * Nota o silencio seleccionado, si lo hay. Es el objetivo de la barra de
+   * edición táctil: los marcadores de grupo y los acordes/arpegios no la
+   * muestran porque sus operaciones son otras.
+   */
+  get selectedSingleNote(): SingleNote | null {
+    if (!this.focusedElement || (this.focusedElement.type !== 'note' && this.focusedElement.type !== 'rest')) {
+      return null;
+    }
+    return this.focusedElement as SingleNote;
+  }
+
+  /** Valor visible de la nota seleccionada: grado, `s` o `$variable`. */
+  get selectedNoteValueText(): string {
+    const note = this.selectedSingleNote;
+    if (!note) {
+      return '';
+    }
+    if (note.variableName) {
+      return '$' + note.variableName;
+    }
+    return note.value === null ? 's' : String(note.value);
+  }
+
+  /** Duración explícita de la nota seleccionada, o `inherited` si hereda. */
+  get selectedNoteDurationText(): string {
+    return this.selectedSingleNote?.duration ?? 'inherited';
+  }
+
+  get selectedNoteIsRest(): boolean {
+    return this.selectedSingleNote?.value === null;
+  }
+
+  /** Un token `$variable` no tiene valor editable desde la GUI. */
+  get selectedNoteIsVariable(): boolean {
+    return this.selectedSingleNote?.variableName !== undefined;
+  }
+
+  // --- Barra de edición táctil ---
+  // Cada botón reutiliza la operación equivalente de rueda/teclado, sin
+  // semántica nueva: valor ±1 grado, un paso del anillo de duraciones,
+  // silencio nota<->`s`, Insert y Delete.
+
+  touchChangeValue(delta: number): void {
+    const note = this.selectedSingleNote;
+    if (note) {
+      this.changeNoteValue(note.id, delta);
+    }
+  }
+
+  touchChangeDuration(delta: number): void {
+    const note = this.selectedSingleNote;
+    if (note) {
+      this.changeDuration(note.id, delta);
+    }
+  }
+
+  touchToggleSilence(): void {
+    const note = this.selectedSingleNote;
+    if (note) {
+      this.toggleSilence(note.id);
+    }
+  }
+
+  touchInsertNote(): void {
+    this.insertNote();
+  }
+
+  touchDeleteNote(): void {
+    this.deleteNote();
+  }
+
+  closeTouchControls(): void {
+    this.selectElement(null);
+  }
+
   onNoteClick(element: MusicElement): void {
     this.selectElement(element.id);
   }
@@ -348,7 +416,6 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
 
   @HostListener('keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent): void {
-    console.log('RAW Keydown Event:', { key: event.key, code: event.code, shiftKey: event.shiftKey });
     if (event.repeat) return;
 
     if (['Insert', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Delete', ' ', '(', ')'].includes(event.key)) {
@@ -356,11 +423,9 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
     }
     
     if (event.key === '(') {
-      console.log('Calling startNewGroup...');
       this.startNewGroup();
       return; 
     } else if (event.key === ')') {
-      console.log('Cerrar grupo (pendiente)');
       return; 
     }
     
@@ -426,15 +491,8 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
                 const parentGroup = this.findParentGroup(elementId, this.elements);
                 
                 if (parentGroup && parentGroup.duration) {
-                    console.log(`[MelodyEditor] Shift+Space (in group ${parentGroup.id}): Setting duration to parent's duration (${parentGroup.duration}) for ${elementId}`);
                     this.melodyEditorService.updateNote(elementId, { duration: parentGroup.duration });
                     this.emitNotesChange();
-                } else if (parentGroup) {
-                     console.log(`[MelodyEditor] Shift+Space (in group ${parentGroup.id}): Parent group has no duration. Doing nothing for ${elementId}`);
-                     // Explicitly do nothing if parent group has no duration
-                } else {
-                    console.log(`[MelodyEditor] Shift+Space (top-level): Doing nothing for ${elementId}`);
-                    // Explicitly do nothing for top-level notes
                 }
                 return; // Action handled, whether something changed or not
             }
@@ -549,7 +607,13 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
   }
   
   onEditorClick(event: MouseEvent) {
-    const clickedInsideNote = (event.target as HTMLElement).closest('app-melody-note, app-melody-group, .group-marker');
+    // La barra táctil y el botón de añadir también cuentan como "dentro":
+    // si no, su clic burbujea hasta aquí y deselecciona la nota que la
+    // propia operación acaba de seleccionar (p. ej. tras Delete, cuando la
+    // barra se recrea durante el mismo clic).
+    const clickedInsideNote = (event.target as HTMLElement).closest(
+      'app-melody-note, app-melody-group, .group-marker, .note-touch-controls, .add-note'
+    );
     if (!clickedInsideNote) {
       this.melodyEditorService.selectNote(null);
     }
@@ -588,7 +652,6 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
     // --- Check if deleting a group marker --- 
     if (selectedVisualElement.type === 'group-start' || selectedVisualElement.type === 'group-end') {
         const groupId = selectedVisualElement.originalElement.id;
-        console.log(`[MelodyEditor] Deleting group via marker ${this.selectedId}. Group ID: ${groupId}`);
         this.melodyEditorService.removeGroupAndPromoteChildren(groupId);
         this.emitNotesChange(); // Emit change because structure changed
         // Focus/Selection is handled by the service method now
@@ -609,7 +672,6 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
             }
         }
         
-        console.log(`[MelodyEditor] Deleting note/rest ${idToDelete}. Selecting ${nextIdToSelect} next.`);
         this.melodyEditorService.removeNote(idToDelete); // Service removes the note
         this.melodyEditorService.selectNote(nextIdToSelect); // Service selects next/previous
         this.emitNotesChange(); // Emit change because data changed
@@ -704,12 +766,10 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
   onWheel(event: WheelEvent, visualElement: VisualElement): void { 
     const now = Date.now();
     if (now - this.lastWheelTime < this.wheelThrottleDelay) {
-      console.log("[MelodyEditor] onWheel throttled.");
       event.preventDefault(); 
       return; 
     } 
     this.lastWheelTime = now;
-    console.log(`[MelodyEditor] onWheel fired. deltaY: ${event.deltaY}`); 
     event.preventDefault();
     this.selectElement(visualElement.id);
     const element = visualElement.originalElement;
@@ -727,7 +787,6 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
         const delta = event.deltaY > 0 ? -1 : 1;
         const currentValue = element.value;
         const calculatedNewValue = (currentValue ?? (delta > 0 ? -1 : 1)) + delta;
-        console.log(`[MelodyEditor] onWheel: Current: ${currentValue}, Delta: ${delta}, NewValue: ${calculatedNewValue}`);
         this.updateNoteValue(element, calculatedNewValue);
       }
     }
@@ -759,24 +818,19 @@ export class MelodyEditorComponent implements OnInit, AfterViewInit, OnDestroy, 
     const noteData = { value: baseNoteValue, type: 'note' as 'note' }; 
     // Usar la duración por defecto del componente
     const durationToUse = this.defaultDuration;
-    console.log(`[MelodyEditor] insertNote: Using component default duration: ${durationToUse}`);
     let newNoteId: string | null = null;
     if (this.focusedElement) {
         if (this.focusedElement.type === 'group') {
-            console.log(`Insert note inside group ${this.focusedElement.id}`);
             // Pasar la duración explícitamente
             newNoteId = this.melodyEditorService.addNoteToGroup(this.focusedElement.id, noteData, durationToUse);
         } else {
-            console.log(`Insert note after element ${this.focusedElement.id}`);
             // Pasar la duración explícitamente
             newNoteId = this.melodyEditorService.addNoteAfter(this.focusedElement.id, noteData, durationToUse);
         }
     } else {
-        console.log('Insert note at the end');
         // Pasar la duración explícitamente
         newNoteId = this.melodyEditorService.addNote(noteData, durationToUse);
     }
-    console.log('New note ID:', newNoteId);
     if (newNoteId) {
         this.emitNotesChange(); 
     }

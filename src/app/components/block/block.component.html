@@ -54,10 +54,9 @@ en el cuerpo con `app-block-content-links`.
 
         <span class="header-item repetitions-container">
           <span class="repetitions-label" style="margin-right: 2px; font-size: 12px;">×</span>
-          <input type="number"
+          <input type="number" inputmode="numeric"
             id="repeatingTimes"
             class="repetitions-input"
-            style="width:32px !important; max-width:32px !important;"
             [(ngModel)]="node.repeatingTimes"
             min="0" max="99" step="1"
             pTooltip="Repeats"

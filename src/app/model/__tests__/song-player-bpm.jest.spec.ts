@@ -7,6 +7,8 @@
  * llamadas mock.
  */
 import * as Tone from 'tone';
+import { NoteData } from '../note';
+import { Player } from '../player';
 import { Song } from '../song';
 import { SongPlayer } from '../song.player';
 import { AudioEngineService } from '../../services/audio-engine.service';
@@ -121,5 +123,30 @@ describe('SongPlayer · live-tempo (#18)', () => {
 
     expect(audioEngine.getTransportBpm()).toBe(100);
     expect(globalState.isPlaying).toBe(false);
+  });
+
+  it('reescala las duraciones de PATTERN al cambiar el BPM en vivo', () => {
+    const song = new Song();
+    song.bpm = 120;
+    expect(initializePlayback(player, song)).toBe(true);
+
+    const patternNote = new NoteData({ type: 'note', note: 0, duration: '0.25s' });
+    const musicalNote = new NoteData({ type: 'note', note: 1, duration: '4n' });
+    const part = {
+      noteDatas: [patternNote, musicalNote],
+      player: {} as Player,
+      instrumentId: 'test-instrument',
+      noteDataIndex: 0,
+      pendingTurnsToPlay: 2,
+      fractionalTurns: 0.5
+    };
+    (player as unknown as { currentPartSoundInfo: unknown[] }).currentPartSoundInfo = [part];
+
+    player.setTransportBpm(60);
+
+    expect(patternNote.duration).toBe('0.5s');
+    expect(musicalNote.duration).toBe('4n');
+    expect(part.pendingTurnsToPlay).toBe(4);
+    expect(part.fractionalTurns).toBe(1);
   });
 });

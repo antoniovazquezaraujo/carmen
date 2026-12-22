@@ -5,7 +5,6 @@ import { NoteData } from '../model/note';
 
 @Injectable()
 export class MelodyEditorService {
-    private readonly serviceInstanceId = Math.random().toString(36).substring(2, 7);
     private readonly elementsSubject = new BehaviorSubject<MusicElement[]>([]);
     elements$ = this.elementsSubject.asObservable();
     
@@ -13,10 +12,6 @@ export class MelodyEditorService {
     private readonly selectedElementIdSubject = new BehaviorSubject<string | null>(null);
     selectedElementId$ = this.selectedElementIdSubject.asObservable();
 
-    constructor() {
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] Created`);
-    }
-    
     get selectedElementId(): string | null {
         return this.selectedElementIdSubject.value;
     }
@@ -30,8 +25,6 @@ export class MelodyEditorService {
     }
     
     addNote(noteData: Partial<SingleNote>, duration: NoteDuration): string | null {
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNote called. Input noteData:`, noteData, `Duration: ${duration}`);
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNote - Using provided duration: ${duration}`);
         const newNote = NoteFactory.createSingleNote(
             noteData?.value ?? 1,
             duration
@@ -43,25 +36,45 @@ export class MelodyEditorService {
     }
     
     addNoteAfter(id: string, noteData: Partial<SingleNote>, duration: NoteDuration): string | null {
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNoteAfter called for id ${id}. Input noteData:`, noteData, `Duration: ${duration}`);
-        const currentElements = this.elementsSubject.value;
-        const index = currentElements.findIndex(e => e.id === id);
-        if (index === -1) return null;
-
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNoteAfter - Using provided duration: ${duration}`);
         const newNote = NoteFactory.createSingleNote(
             noteData?.value ?? 1,
             duration
         );
-        const newElements = [...currentElements];
-        newElements.splice(index + 1, 0, newNote);
-        this.elementsSubject.next(newElements);
+        // Busca también dentro de grupos genéricos: Insert tras una nota
+        // anidada en `(...)` inserta como hermana, dentro del grupo. Los
+        // hijos de acordes/arpegios quedan fuera: ahí insertar cambiaría
+        // la composición del acorde, no la secuencia.
+        const inserted = this.insertAfterInGroups(this.elementsSubject.value, id, newNote);
+        if (!inserted) return null;
+
+        this.elementsSubject.next(inserted);
         this.selectNote(newNote.id);
         return newNote.id;
     }
+
+    /** Inserta `newNote` tras `id` en el nivel que lo contenga (grupos incluidos). */
+    private insertAfterInGroups(elements: MusicElement[], id: string, newNote: SingleNote): MusicElement[] | null {
+        const index = elements.findIndex(e => e.id === id);
+        if (index !== -1) {
+            const newElements = [...elements];
+            newElements.splice(index + 1, 0, newNote);
+            return newElements;
+        }
+        for (let i = 0; i < elements.length; i++) {
+            const element = elements[i];
+            if (element.type === 'group' && element.children) {
+                const newChildren = this.insertAfterInGroups(element.children, id, newNote);
+                if (newChildren) {
+                    const newElements = [...elements];
+                    newElements[i] = { ...element, children: newChildren } as GenericGroup;
+                    return newElements;
+                }
+            }
+        }
+        return null;
+    }
     
     addNoteToGroup(groupId: string, noteData: Partial<SingleNote>, duration: NoteDuration): string | null {
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNoteToGroup called for groupId ${groupId}. Input noteData:`, noteData, `Duration: ${duration}`);
         const { element: group } = this.findElementAndParent(groupId);
 
         if (!group || group.type !== 'group') {
@@ -69,7 +82,6 @@ export class MelodyEditorService {
             return null;
         }
 
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] addNoteToGroup - Using provided duration: ${duration}`);
         const newNote = NoteFactory.createSingleNote(
             noteData?.value ?? 1, 
             duration
@@ -86,13 +98,35 @@ export class MelodyEditorService {
     }
     
     removeNote(id: string): void {
-        const currentElements = this.elementsSubject.value;
-        const newElements = currentElements.filter(e => e.id !== id);
-        this.elementsSubject.next(newElements);
+        // También dentro de grupos genéricos, en simetría con addNoteAfter:
+        // borrar una nota anidada en `(...)` la quita de su grupo.
+        const newElements = this.removeFromGroups(this.elementsSubject.value, id);
+        if (newElements) {
+            this.elementsSubject.next(newElements);
+        }
         // If the removed note was selected, deselect
         if (this.selectedElementId === id) {
             this.selectedElementIdSubject.next(null);
         }
+    }
+
+    /** Quita `id` del nivel que lo contenga (grupos incluidos); `null` si no está. */
+    private removeFromGroups(elements: MusicElement[], id: string): MusicElement[] | null {
+        if (elements.some(e => e.id === id)) {
+            return elements.filter(e => e.id !== id);
+        }
+        for (let i = 0; i < elements.length; i++) {
+            const element = elements[i];
+            if (element.type === 'group' && element.children) {
+                const newChildren = this.removeFromGroups(element.children, id);
+                if (newChildren) {
+                    const newElements = [...elements];
+                    newElements[i] = { ...element, children: newChildren } as GenericGroup;
+                    return newElements;
+                }
+            }
+        }
+        return null;
     }
     
     selectNote(id: string | null): void {
@@ -143,7 +177,6 @@ export class MelodyEditorService {
                 }
                 if (JSON.stringify(element) !== JSON.stringify(updatedElement)) {
                     listChanged = true; 
-                    console.log('[MelodyEditorService] findAndUpdateRecursively: Target found & modified. Returning updated:', JSON.parse(JSON.stringify(updatedElement)));
                     return updatedElement;
                 } else {
                     return element; 
@@ -162,7 +195,6 @@ export class MelodyEditorService {
                 const result = this.findAndUpdateRecursively(currentChildren, id, changes);
                 if (result.modified) {
                     listChanged = true;
-                    console.log(`[MelodyEditorService] findAndUpdateRecursively: Child of ${element.id} (${element.type}) was modified. Updating parent.`);
                     if (updateProp === 'children') {
                         return { ...element, children: result.newElements } as GenericGroup;
                     } else {
@@ -179,10 +211,7 @@ export class MelodyEditorService {
         const currentElements = this.elementsSubject.value;
         const result = this.findAndUpdateRecursively([...currentElements], id, changes);
         if (result.modified) {
-            console.log(`[MelodyEditorService] updateNote: Update detected for element ${id} or its children. Emitting new elements. Changes:`, changes);
             this.elementsSubject.next(result.newElements);
-        } else {
-            console.log(`[MelodyEditorService] updateNote: Element ${id} not found or no effective changes needed.`);
         }
     }
     
@@ -199,9 +228,7 @@ export class MelodyEditorService {
     }
 
     startGroup(duration: NoteDuration, afterVisualElementId?: string | null): string {
-        console.log(`[MelodyEditorService INSTANCE ${this.serviceInstanceId}] startGroup - Using provided duration: ${duration}`);
         const newGroup = NoteFactory.createGenericGroup([], duration);
-        console.log('Service: Created new group:', newGroup);
         const currentElements = this.elementsSubject.value;
         let newElements = [...currentElements];
         let insertIndex = newElements.length;
@@ -223,7 +250,6 @@ export class MelodyEditorService {
             }
         }
         newElements.splice(insertIndex, 0, newGroup);
-        console.log('Service: Emitting new elements:', newElements);
         this.elementsSubject.next(newElements);
         return newGroup.id;
     }
@@ -310,13 +336,11 @@ export class MelodyEditorService {
     moveGroupStartLeft(groupId: string): void {
         const { element: group, parent } = this.findElementAndParent(groupId);
         if (!group || group.type !== 'group') {
-            console.log('Move prevented: Target is not a valid group.');
             return;
         }
         const sourceList = parent ? (parent as GenericGroup).children : this.elementsSubject.value;
         const groupIndex = sourceList.findIndex(e => e.id === groupId);
         if (groupIndex <= 0) {
-             console.log('Move prevented: Group is already at the start or not found in the expected list.');
             return; 
         }
         const elementBefore = sourceList[groupIndex - 1];
@@ -326,7 +350,6 @@ export class MelodyEditorService {
         // Apply group duration to the element being included if it has no duration
         let elementToInclude = { ...elementBefore };
         if (elementToInclude.duration === undefined && groupDuration !== undefined) {
-            console.log(`[MelodyEditorService] Applying group duration ${groupDuration} to element ${elementToInclude.id} being included by moveGroupStartLeft.`);
             elementToInclude.duration = groupDuration;
         }
 
@@ -361,12 +384,10 @@ export class MelodyEditorService {
     moveGroupStartRight(groupId: string): void {
         const { element: group, parent } = this.findElementAndParent(groupId);
         if (!group || group.type !== 'group') {
-            console.log('Move prevented: Target is not a valid group.');
             return;
         }
         const currentGroup = group as GenericGroup;
         if (!currentGroup.children || currentGroup.children.length === 0) {
-            console.log('Move prevented: Group has no children to move out.');
             return;
         }
         const firstChild = currentGroup.children[0];
@@ -400,12 +421,10 @@ export class MelodyEditorService {
     moveGroupEndLeft(groupId: string): void {
         const { element: group, parent } = this.findElementAndParent(groupId);
         if (!group || group.type !== 'group') {
-            console.log('Move prevented: Target is not a valid group.');
             return;
         }
         const currentGroup = group as GenericGroup;
         if (!currentGroup.children || currentGroup.children.length === 0) {
-            console.log('Move prevented: Group has no children to move out.');
             return;
         }
         const lastChild = currentGroup.children[currentGroup.children.length - 1];
@@ -439,13 +458,11 @@ export class MelodyEditorService {
     moveGroupEndRight(groupId: string): void {
         const { element: group, parent } = this.findElementAndParent(groupId);
         if (!group || group.type !== 'group') {
-            console.log('Move prevented: Target is not a valid group.');
             return;
         }
         const sourceList = parent ? (parent as GenericGroup).children : this.elementsSubject.value;
         const groupIndex = sourceList.findIndex(e => e.id === groupId);
         if (groupIndex === -1 || groupIndex >= sourceList.length - 1) {
-            console.log('Move prevented: Group is already at the end or not found in expected list.');
             return;
         }
         const elementAfter = sourceList[groupIndex + 1];
@@ -455,7 +472,6 @@ export class MelodyEditorService {
         // Apply group duration to the element being included if it has no duration
         let elementToInclude = { ...elementAfter };
         if (elementToInclude.duration === undefined && groupDuration !== undefined) {
-            console.log(`[MelodyEditorService] Applying group duration ${groupDuration} to element ${elementToInclude.id} being included by moveGroupEndRight.`);
             elementToInclude.duration = groupDuration;
         }
 
@@ -498,7 +514,6 @@ export class MelodyEditorService {
             const childCopy = { ...child }; 
             if (childCopy.duration === undefined && groupDuration !== undefined) {
                 childCopy.duration = groupDuration;
-                console.log(`[MelodyEditorService] Promoting child ${childCopy.id}, assigning group duration ${groupDuration}`);
             }
             return childCopy;
         });
@@ -538,16 +553,13 @@ export class MelodyEditorService {
         // Update the list (either parent's children or root)
         if (parent && (parent.type === 'group' || parent.type === 'arpeggio' || parent.type === 'chord')) {
             // We need to handle different parent types if necessary, assuming GenericGroup for now
-            console.log(`[MelodyEditorService] Updating parent ${parent.id} children after removing group ${groupId}`);
             this.updateNote(parent.id, { children: updatedList }); 
         } else {
-            console.log(`[MelodyEditorService] Updating root elements after removing group ${groupId}`);
             this.elementsSubject.next(updatedList);
         }
 
         // Select the first promoted child, or fallback to adjacent element
         const finalIdToSelect = firstChildIdToSelect ?? nextElementIdFallback;
-        console.log(`[MelodyEditorService] Selecting element after group removal: ${finalIdToSelect}`);
         this.selectNote(finalIdToSelect); 
     }
     // <<< ----------------------------- >>>
