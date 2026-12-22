@@ -27,6 +27,8 @@ La documentación pública (`docs/user/`) se publica sola con `.github/workflows
 
 ### Publicación de la aplicación web
 
+Angular empaqueta las fuentes de `src/fonts/` en `media/` y copia sus licencias OFL desde `src/assets/fonts/`. Proceden de `@fontsource-variable/manrope` y `@fontsource-variable/fraunces` 5.3.2. Para actualizarlas, conserva los subconjuntos de `wght.css` (Manrope) y `standard.css` (Fraunces, con tamaño óptico), sus rangos Unicode y las rutas relativas de `fonts.css`. Comprueba que el ZIP incluye los WOFF2 en `media/` y las licencias en `assets/fonts/`.
+
 `.github/workflows/deploy-web-app.yml` compila la app con `--base-href ./` y la publica en:
 
 👉 <https://antoniovazquezaraujo.github.io/carmen/app/>

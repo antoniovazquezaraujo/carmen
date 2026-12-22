@@ -4,6 +4,8 @@
 
 **Carmen** is a harmony studio: an editor to compose songs with parts, structural blocks and arpeggios, plus a text language — **`.mr`** — that is the canonical representation of every song. The GUI is a guided view of that text.
 
+The app includes its interface fonts, so it can display them even when Google Fonts is blocked.
+
 ## Getting started
 
 1. Start the app:

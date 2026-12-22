@@ -123,6 +123,8 @@ Edit it in the GUI, in the advanced text view (`.mr` button) or with any editor;
 
 [Apache-2.0](LICENSE).
 
+The bundled [Manrope](src/assets/fonts/manrope-OFL.txt) and [Fraunces](src/assets/fonts/fraunces-OFL.txt) fonts use the SIL Open Font License 1.1.
+
 ## Compact view research
 
 Run `npm run research:views` with Node 22 after installing dependencies. Pass
