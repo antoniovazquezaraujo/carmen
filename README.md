@@ -127,7 +127,10 @@ Edit it in the GUI, in the advanced text view (`.mr` button) or with any editor;
 
 Run `npm run research:views` with Node 22 after installing dependencies. Pass
 `-- /path/to/output` to replace the default directory `dist/research`.
-The command overwrites four files in that directory.
+The command overwrites six files in that directory.
+
+- `ambiguity.md` tracks which full parent sets remain after adding pitches to each of the 33 KEY 0 views. Equal starting sets share a section. Only exact collapse origins at any KEY are candidates.
+- `ambiguity.json` lists the same states as offsets from D. Each subset represents all orders of addition. Missing multi-pitch subsets have no survivors. An empty path means no additions, and null means no such path.
 
 - `structures.tex` contains the transposition classes also shown at the top of `views.md`. Steps include the octave return. Tritone pairs ignore orientation. Sets counts distinct transpositions.
 - `views.md` lists all origins of each pitch set and counts distinct sets shared
