@@ -1,0 +1,49 @@
+# Distance to both ends of a tritone
+
+[Tables](distance.md) · [Raw distances](distance.json) · [Listening study notes in Spanish](../../docs/developer/tritone-distance.md)
+
+D F A and A C E both need four more ascending thirds to complete F–B.
+Starting from D reaches F after one step and B after six. Starting from A
+reaches B after four and F after six. Does the difference between 7 and 10
+predict which ending sounds more restful?
+
+## Definition
+
+Index pitches in a cycle of ascending diatonic thirds. Count the starting
+pitch as step zero. For tritone (u,v) and starting degree g, compute
+
+    d(g,x) = (index(x) - index(g)) mod 7
+    S(g,u,v) = d(g,u) + d(g,v)
+
+Use residues 0 through 6. Keep pairs in order of first appearance in the
+original scale. Swapping the two endpoints leaves S unchanged. Direction
+comes from ascending thirds. The triad labels identify the starting degree.
+This score does not account for voicing, bass, preceding music or tonal focus.
+
+In WHITE the cycle A C E G B D F gives 10, 8, 6, 4, 2, 7, 5.
+For two tritones retain both scores and explore their unweighted sum.
+Compare within each family. Each added pair increases the mean by six.
+
+## Why the jumps occur
+
+With m endpoints each step subtracts m. At a departing endpoint one
+distance wraps from 0 to 6, adding 7 to that change. WHITE therefore
+has changes of −2 or +5. BLUE, GREEN, PINK and RED have −4 or +3.
+Modulo 7 the step is always −m. Both 2 and 4 are coprime to 7, so all
+seven totals must differ even if listeners hear ties.
+
+## A test case for aggregation
+
+BLUE E G Bb scores (2, 10), total 12, and contains E–Bb. C E G scores
+(4, 5), total 9, with neither tritone complete. Taking the smallest pair
+score reverses that ranking. Test these opposing predictions before choosing
+an aggregation rule. No listener data have been collected.
+
+## Reproduce with Node 22
+
+```sh
+npm run research:distance
+npm run test:distance
+diff research/tritone-distance/distance.md dist/research/distance.md
+diff research/tritone-distance/distance.json dist/research/distance.json
+```

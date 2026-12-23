@@ -9,6 +9,7 @@ All notable changes to **Carmen**. Format based on
 ### Added
 
 - Publish reproducible compact view studies in the [research catalogue](research/README.md).
+- Compare ascending third distances to tritone endpoints in five seven-note scales with `npm run research:distance`.
 
 ## [2.0.0] - 2026-12-10
 

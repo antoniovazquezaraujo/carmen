@@ -19,7 +19,9 @@
     "test:expansions": "npm run build:core --silent && node scripts/research-expansions.test.cjs",
     "test:views": "npm run build:core --silent && node scripts/research-views.test.cjs",
     "lab:tritones": "npm run build:core --silent && node scripts/tritone-lab.cjs",
-    "lab:audio": "node scripts/tritone-lab-server.cjs"
+    "lab:audio": "node scripts/tritone-lab-server.cjs",
+    "research:distance": "npm run build:core --silent && node scripts/research-distance.cjs",
+    "test:distance": "npm run build:core --silent && node scripts/research-distance.test.cjs"
   },
   "private": true,
   "dependencies": {

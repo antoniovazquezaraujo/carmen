@@ -1,4 +1,4 @@
-# Compact view research
+# Harmony research
 
 Start with the study README in each directory. While a study is under review,
 follow its PR to access the files on its branch.
@@ -7,6 +7,7 @@ follow its PR to access the files on its branch.
 | --- | --- | --- |
 | Which parents survive successive pitch additions? | `view-ambiguity/` | [#214](https://github.com/antoniovazquezaraujo/carmen/pull/214) |
 | Which expansions work in every key? | `expansion-guarantees/` | [#217](https://github.com/antoniovazquezaraujo/carmen/pull/217) |
+| How far is each degree from both tritone endpoints? | [tritone-distance](tritone-distance/README.md) | [Tables](tritone-distance/distance.md) |
 
 Ambiguity counts distinct full pitch sets. Expansion counts family and KEY choices.
 Several choices can produce the same pitches.
