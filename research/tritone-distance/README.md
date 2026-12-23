@@ -47,3 +47,30 @@ npm run test:distance
 diff research/tritone-distance/distance.md dist/research/distance.md
 diff research/tritone-distance/distance.json dist/research/distance.json
 ```
+
+## Which mean changes a decision?
+
+[Scores and disagreements](means.md) · [All 105 comparisons](means.json)
+
+Apply the power mean to the positive per-tritone sums, with equal weights.
+For orders 1, −1 and −2 raise each sum to that power, average, then take
+the reciprocal power. Order zero is the geometric mean. The four scores
+agree for WHITE. Negative orders give the nearer threat more influence.
+
+Each family contributes 21 unordered pairs. Compare unrounded scores with
+absolute tolerance 1e-10. Eight pairs split the predictions, five in BLUE
+and one each in GREEN, PINK and RED. The latter three repeat the same
+numerical comparison, (10,5) versus (6,8), up to order. The 105 pairs
+are neither independent trials nor evidence of listener preference.
+
+For a move from A to B subtract A's score from B's. Positive changes
+predict relief under that model. These comparisons assume fixed tritones
+and include all destinations without imposing a voice-leading cost.
+They cannot determine how listeners update their context during modulation.
+
+```sh
+npm run research:means
+npm run test:distance
+diff research/tritone-distance/means.md dist/research/means.md
+diff research/tritone-distance/means.json dist/research/means.json
+```

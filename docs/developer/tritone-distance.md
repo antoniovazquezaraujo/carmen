@@ -31,3 +31,29 @@ extremo cada una, también se separan. C da 8 y F da 5.
 Queda abierta la relación entre el centro geométrico de la escala, el grado
 de partida de la pila y la referencia que el oyente ha adquirido durante el
 pasaje. En una modulación interesa observar cuándo cambia esa referencia.
+
+## Dos pruebas que distinguen las cuatro predicciones
+
+Usar el mismo comienzo en BLUE para las dos alternativas de cada ensayo.
+Una opción es terminar el pasaje común en A–C–E y presentar un solo acorde
+más. Repetir con otro comienzo para controlar el efecto del camino de llegada.
+Preguntar «¿Con qué final pararías aquí?» antes de mostrar la tabla.
+Alternar el orden, permitir el empate y registrar la falta de seguridad aparte.
+
+1. C–E–G frente a E–G–Si♭.
+2. D–Sol♭–A frente a Si♭–D–Sol♭.
+
+| Media | Final más distante en 1 | Final más distante en 2 |
+| --- | --- | --- |
+| Aritmética | E–G–Si♭ | D–Sol♭–A |
+| Geométrica | Empate | D–Sol♭–A |
+| Armónica | C–E–G | D–Sol♭–A |
+| Orden −2 | C–E–G | Si♭–D–Sol♭ |
+
+En la primera prueba el producto vale 20 en ambos casos. En la segunda,
+pasar de (10,4) a (5,6) aleja la amenaza más cercana de 4 a 5, pero cambia
+su identidad. La diferencia entre puntuaciones es pequeña. Un empate oído
+puede deberse a que no se distingue esa diferencia. Repetir antes de extraer
+conclusiones y admitir que ninguna regla explique las respuestas.
+
+[Resultados completos](../../research/tritone-distance/means.md)

@@ -46,3 +46,37 @@ test('published tables and raw data match the generator', () => {
   assert.equal(fs.readFileSync(dir + 'distance.md', 'utf8'), markdown(data));
   assert.deepEqual(JSON.parse(fs.readFileSync(dir + 'distance.json', 'utf8')), data);
 });
+
+const { methods, means, compare, tables } = require('./research-means.cjs');
+const studies = data.map(compare);
+
+test('one tritone preserves WHITE and averaging is independent of pair order', () => {
+  for (const study of studies) {
+    for (const row of study.scores) {
+      assert.deepEqual(row.means, means([...row.sums].reverse()));
+      row.means.forEach((value, i) => {
+        assert.ok(value >= Math.min(...row.sums) - 1e-10);
+        assert.ok(value <= (row.means[i - 1] ?? Math.max(...row.sums)) + 1e-10);
+      });
+    }
+  }
+});
+
+test('compare every unordered pair including exact geometric ties', () => {
+  for (const s of studies) {
+    assert.equal(s.comparisons.length, 21);
+    const split = s.comparisons.filter(c => new Set(c.winners).size > 1);
+    assert.equal(split.length, { WHITE: 0, BLUE: 5, GREEN: 1, PINK: 1, RED: 1 }[s.family]);
+  }
+  const blue = studies.find(s => s.family === 'BLUE');
+  const match = blue.comparisons.find(c => c.from === 'CEG' && c.to === 'EGb');
+  assert.deepEqual(match.winners, ['EGb', '=', 'CEG', 'CEG']);
+  const close = blue.comparisons.find(c => c.from === 'DgA' && c.to === 'bDg');
+  assert.deepEqual(close.winners, ['DgA', 'DgA', 'DgA', 'bDg']);
+});
+
+test('published mean comparisons match the generated results', () => {
+  const dir = __dirname + '/../research/tritone-distance/';
+  assert.equal(fs.readFileSync(dir + 'means.md', 'utf8'), tables(studies));
+  assert.deepEqual(JSON.parse(fs.readFileSync(dir + 'means.json', 'utf8')), { methods, data: studies });
+});

@@ -1,0 +1,1589 @@
+{
+  "methods": [
+    "Arithmetic",
+    "Geometric",
+    "Harmonic",
+    "Order −2"
+  ],
+  "data": [
+    {
+      "family": "WHITE",
+      "pairs": [
+        [
+          3,
+          9
+        ]
+      ],
+      "scores": [
+        {
+          "chord": "DFA",
+          "sums": [
+            7
+          ],
+          "means": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        {
+          "chord": "FAC",
+          "sums": [
+            5
+          ],
+          "means": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "chord": "ACE",
+          "sums": [
+            10
+          ],
+          "means": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "chord": "CEG",
+          "sums": [
+            8
+          ],
+          "means": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "chord": "EGB",
+          "sums": [
+            6
+          ],
+          "means": [
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "chord": "GBD",
+          "sums": [
+            4
+          ],
+          "means": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "chord": "BDF",
+          "sums": [
+            2
+          ],
+          "means": [
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "from": "DFA",
+          "to": "FAC",
+          "winners": [
+            "DFA",
+            "DFA",
+            "DFA",
+            "DFA"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "ACE",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "CEG",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "EGB",
+          "winners": [
+            "DFA",
+            "DFA",
+            "DFA",
+            "DFA"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "GBD",
+          "winners": [
+            "DFA",
+            "DFA",
+            "DFA",
+            "DFA"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "BDF",
+          "winners": [
+            "DFA",
+            "DFA",
+            "DFA",
+            "DFA"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "ACE",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "CEG",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "EGB",
+          "winners": [
+            "EGB",
+            "EGB",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "GBD",
+          "winners": [
+            "FAC",
+            "FAC",
+            "FAC",
+            "FAC"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "BDF",
+          "winners": [
+            "FAC",
+            "FAC",
+            "FAC",
+            "FAC"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "CEG",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "EGB",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "GBD",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "BDF",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "EGB",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "GBD",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "BDF",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "EGB",
+          "to": "GBD",
+          "winners": [
+            "EGB",
+            "EGB",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "EGB",
+          "to": "BDF",
+          "winners": [
+            "EGB",
+            "EGB",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "GBD",
+          "to": "BDF",
+          "winners": [
+            "GBD",
+            "GBD",
+            "GBD",
+            "GBD"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "BLUE",
+      "pairs": [
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "scores": [
+        {
+          "chord": "DgA",
+          "sums": [
+            10,
+            4
+          ],
+          "means": [
+            7,
+            6.324555320336759,
+            5.714285714285714,
+            5.252257314388903
+          ]
+        },
+        {
+          "chord": "gAC",
+          "sums": [
+            8,
+            2
+          ],
+          "means": [
+            5,
+            4,
+            3.2,
+            2.743977362280141
+          ]
+        },
+        {
+          "chord": "ACE",
+          "sums": [
+            6,
+            7
+          ],
+          "means": [
+            6.5,
+            6.48074069840786,
+            6.461538461538462,
+            6.442505906317912
+          ]
+        },
+        {
+          "chord": "CEG",
+          "sums": [
+            4,
+            5
+          ],
+          "means": [
+            4.5,
+            4.47213595499958,
+            4.444444444444445,
+            4.417261042993862
+          ]
+        },
+        {
+          "chord": "EGb",
+          "sums": [
+            2,
+            10
+          ],
+          "means": [
+            6,
+            4.47213595499958,
+            3.3333333333333335,
+            2.7735009811261455
+          ]
+        },
+        {
+          "chord": "GbD",
+          "sums": [
+            7,
+            8
+          ],
+          "means": [
+            7.5,
+            7.483314773547883,
+            7.466666666666667,
+            7.450129178662681
+          ]
+        },
+        {
+          "chord": "bDg",
+          "sums": [
+            5,
+            6
+          ],
+          "means": [
+            5.5,
+            5.477225575051661,
+            5.454545454545454,
+            5.432144762551112
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "from": "DgA",
+          "to": "gAC",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "ACE",
+          "winners": [
+            "DgA",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "CEG",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "EGb",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "bDg",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "bDg"
+          ]
+        },
+        {
+          "from": "gAC",
+          "to": "ACE",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "gAC",
+          "to": "CEG",
+          "winners": [
+            "gAC",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "gAC",
+          "to": "EGb",
+          "winners": [
+            "EGb",
+            "EGb",
+            "EGb",
+            "EGb"
+          ]
+        },
+        {
+          "from": "gAC",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "gAC",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "CEG",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "EGb",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "bDg",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "EGb",
+          "winners": [
+            "EGb",
+            "=",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "EGb",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "EGb",
+          "to": "bDg",
+          "winners": [
+            "EGb",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "GbD",
+          "to": "bDg",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "GREEN",
+      "pairs": [
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "scores": [
+        {
+          "chord": "DFA",
+          "sums": [
+            5,
+            7
+          ],
+          "means": [
+            6,
+            5.916079783099616,
+            5.833333333333333,
+            5.753964555687505
+          ]
+        },
+        {
+          "chord": "FAC",
+          "sums": [
+            10,
+            5
+          ],
+          "means": [
+            7.5,
+            7.0710678118654755,
+            6.666666666666666,
+            6.324555320336758
+          ]
+        },
+        {
+          "chord": "ACE",
+          "sums": [
+            8,
+            10
+          ],
+          "means": [
+            9,
+            8.94427190999916,
+            8.88888888888889,
+            8.834522085987723
+          ]
+        },
+        {
+          "chord": "CEa",
+          "sums": [
+            6,
+            8
+          ],
+          "means": [
+            7,
+            6.928203230275509,
+            6.857142857142858,
+            6.788225099390856
+          ]
+        },
+        {
+          "chord": "EaB",
+          "sums": [
+            4,
+            6
+          ],
+          "means": [
+            5,
+            4.898979485566356,
+            4.800000000000001,
+            4.706787243316417
+          ]
+        },
+        {
+          "chord": "aBD",
+          "sums": [
+            2,
+            4
+          ],
+          "means": [
+            3,
+            2.8284271247461903,
+            2.6666666666666665,
+            2.5298221281347035
+          ]
+        },
+        {
+          "chord": "BDF",
+          "sums": [
+            7,
+            2
+          ],
+          "means": [
+            4.5,
+            3.7416573867739413,
+            3.1111111111111116,
+            2.7196004146003396
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "from": "DFA",
+          "to": "FAC",
+          "winners": [
+            "FAC",
+            "FAC",
+            "FAC",
+            "FAC"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "ACE",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "CEa",
+          "winners": [
+            "CEa",
+            "CEa",
+            "CEa",
+            "CEa"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "EaB",
+          "winners": [
+            "DFA",
+            "DFA",
+            "DFA",
+            "DFA"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "aBD",
+          "winners": [
+            "DFA",
+            "DFA",
+            "DFA",
+            "DFA"
+          ]
+        },
+        {
+          "from": "DFA",
+          "to": "BDF",
+          "winners": [
+            "DFA",
+            "DFA",
+            "DFA",
+            "DFA"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "ACE",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "CEa",
+          "winners": [
+            "FAC",
+            "FAC",
+            "CEa",
+            "CEa"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "EaB",
+          "winners": [
+            "FAC",
+            "FAC",
+            "FAC",
+            "FAC"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "aBD",
+          "winners": [
+            "FAC",
+            "FAC",
+            "FAC",
+            "FAC"
+          ]
+        },
+        {
+          "from": "FAC",
+          "to": "BDF",
+          "winners": [
+            "FAC",
+            "FAC",
+            "FAC",
+            "FAC"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "CEa",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "EaB",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "aBD",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "ACE",
+          "to": "BDF",
+          "winners": [
+            "ACE",
+            "ACE",
+            "ACE",
+            "ACE"
+          ]
+        },
+        {
+          "from": "CEa",
+          "to": "EaB",
+          "winners": [
+            "CEa",
+            "CEa",
+            "CEa",
+            "CEa"
+          ]
+        },
+        {
+          "from": "CEa",
+          "to": "aBD",
+          "winners": [
+            "CEa",
+            "CEa",
+            "CEa",
+            "CEa"
+          ]
+        },
+        {
+          "from": "CEa",
+          "to": "BDF",
+          "winners": [
+            "CEa",
+            "CEa",
+            "CEa",
+            "CEa"
+          ]
+        },
+        {
+          "from": "EaB",
+          "to": "aBD",
+          "winners": [
+            "EaB",
+            "EaB",
+            "EaB",
+            "EaB"
+          ]
+        },
+        {
+          "from": "EaB",
+          "to": "BDF",
+          "winners": [
+            "EaB",
+            "EaB",
+            "EaB",
+            "EaB"
+          ]
+        },
+        {
+          "from": "aBD",
+          "to": "BDF",
+          "winners": [
+            "BDF",
+            "BDF",
+            "BDF",
+            "BDF"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "PINK",
+      "pairs": [
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "scores": [
+        {
+          "chord": "DFa",
+          "sums": [
+            2,
+            7
+          ],
+          "means": [
+            4.5,
+            3.7416573867739413,
+            3.1111111111111116,
+            2.7196004146003396
+          ]
+        },
+        {
+          "chord": "FaC",
+          "sums": [
+            7,
+            5
+          ],
+          "means": [
+            6,
+            5.916079783099616,
+            5.833333333333333,
+            5.753964555687505
+          ]
+        },
+        {
+          "chord": "aCE",
+          "sums": [
+            5,
+            10
+          ],
+          "means": [
+            7.5,
+            7.0710678118654755,
+            6.666666666666666,
+            6.324555320336758
+          ]
+        },
+        {
+          "chord": "CEG",
+          "sums": [
+            10,
+            8
+          ],
+          "means": [
+            9,
+            8.94427190999916,
+            8.88888888888889,
+            8.834522085987723
+          ]
+        },
+        {
+          "chord": "EGB",
+          "sums": [
+            8,
+            6
+          ],
+          "means": [
+            7,
+            6.928203230275509,
+            6.857142857142858,
+            6.788225099390856
+          ]
+        },
+        {
+          "chord": "GBD",
+          "sums": [
+            6,
+            4
+          ],
+          "means": [
+            5,
+            4.898979485566356,
+            4.800000000000001,
+            4.706787243316417
+          ]
+        },
+        {
+          "chord": "BDF",
+          "sums": [
+            4,
+            2
+          ],
+          "means": [
+            3,
+            2.8284271247461903,
+            2.6666666666666665,
+            2.5298221281347035
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "from": "DFa",
+          "to": "FaC",
+          "winners": [
+            "FaC",
+            "FaC",
+            "FaC",
+            "FaC"
+          ]
+        },
+        {
+          "from": "DFa",
+          "to": "aCE",
+          "winners": [
+            "aCE",
+            "aCE",
+            "aCE",
+            "aCE"
+          ]
+        },
+        {
+          "from": "DFa",
+          "to": "CEG",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "DFa",
+          "to": "EGB",
+          "winners": [
+            "EGB",
+            "EGB",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "DFa",
+          "to": "GBD",
+          "winners": [
+            "GBD",
+            "GBD",
+            "GBD",
+            "GBD"
+          ]
+        },
+        {
+          "from": "DFa",
+          "to": "BDF",
+          "winners": [
+            "DFa",
+            "DFa",
+            "DFa",
+            "DFa"
+          ]
+        },
+        {
+          "from": "FaC",
+          "to": "aCE",
+          "winners": [
+            "aCE",
+            "aCE",
+            "aCE",
+            "aCE"
+          ]
+        },
+        {
+          "from": "FaC",
+          "to": "CEG",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "FaC",
+          "to": "EGB",
+          "winners": [
+            "EGB",
+            "EGB",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "FaC",
+          "to": "GBD",
+          "winners": [
+            "FaC",
+            "FaC",
+            "FaC",
+            "FaC"
+          ]
+        },
+        {
+          "from": "FaC",
+          "to": "BDF",
+          "winners": [
+            "FaC",
+            "FaC",
+            "FaC",
+            "FaC"
+          ]
+        },
+        {
+          "from": "aCE",
+          "to": "CEG",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "aCE",
+          "to": "EGB",
+          "winners": [
+            "aCE",
+            "aCE",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "aCE",
+          "to": "GBD",
+          "winners": [
+            "aCE",
+            "aCE",
+            "aCE",
+            "aCE"
+          ]
+        },
+        {
+          "from": "aCE",
+          "to": "BDF",
+          "winners": [
+            "aCE",
+            "aCE",
+            "aCE",
+            "aCE"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "EGB",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "GBD",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "CEG",
+          "to": "BDF",
+          "winners": [
+            "CEG",
+            "CEG",
+            "CEG",
+            "CEG"
+          ]
+        },
+        {
+          "from": "EGB",
+          "to": "GBD",
+          "winners": [
+            "EGB",
+            "EGB",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "EGB",
+          "to": "BDF",
+          "winners": [
+            "EGB",
+            "EGB",
+            "EGB",
+            "EGB"
+          ]
+        },
+        {
+          "from": "GBD",
+          "to": "BDF",
+          "winners": [
+            "GBD",
+            "GBD",
+            "GBD",
+            "GBD"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "RED",
+      "pairs": [
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "scores": [
+        {
+          "chord": "DgA",
+          "sums": [
+            6,
+            8
+          ],
+          "means": [
+            7,
+            6.928203230275509,
+            6.857142857142858,
+            6.788225099390856
+          ]
+        },
+        {
+          "chord": "gAd",
+          "sums": [
+            4,
+            6
+          ],
+          "means": [
+            5,
+            4.898979485566356,
+            4.800000000000001,
+            4.706787243316417
+          ]
+        },
+        {
+          "chord": "Ade",
+          "sums": [
+            2,
+            4
+          ],
+          "means": [
+            3,
+            2.8284271247461903,
+            2.6666666666666665,
+            2.5298221281347035
+          ]
+        },
+        {
+          "chord": "deG",
+          "sums": [
+            7,
+            2
+          ],
+          "means": [
+            4.5,
+            3.7416573867739413,
+            3.1111111111111116,
+            2.7196004146003396
+          ]
+        },
+        {
+          "chord": "eGb",
+          "sums": [
+            5,
+            7
+          ],
+          "means": [
+            6,
+            5.916079783099616,
+            5.833333333333333,
+            5.753964555687505
+          ]
+        },
+        {
+          "chord": "GbD",
+          "sums": [
+            10,
+            5
+          ],
+          "means": [
+            7.5,
+            7.0710678118654755,
+            6.666666666666666,
+            6.324555320336758
+          ]
+        },
+        {
+          "chord": "bDg",
+          "sums": [
+            8,
+            10
+          ],
+          "means": [
+            9,
+            8.94427190999916,
+            8.88888888888889,
+            8.834522085987723
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "from": "DgA",
+          "to": "gAd",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "Ade",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "deG",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "eGb",
+          "winners": [
+            "DgA",
+            "DgA",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "DgA",
+            "DgA"
+          ]
+        },
+        {
+          "from": "DgA",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "gAd",
+          "to": "Ade",
+          "winners": [
+            "gAd",
+            "gAd",
+            "gAd",
+            "gAd"
+          ]
+        },
+        {
+          "from": "gAd",
+          "to": "deG",
+          "winners": [
+            "gAd",
+            "gAd",
+            "gAd",
+            "gAd"
+          ]
+        },
+        {
+          "from": "gAd",
+          "to": "eGb",
+          "winners": [
+            "eGb",
+            "eGb",
+            "eGb",
+            "eGb"
+          ]
+        },
+        {
+          "from": "gAd",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "gAd",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "Ade",
+          "to": "deG",
+          "winners": [
+            "deG",
+            "deG",
+            "deG",
+            "deG"
+          ]
+        },
+        {
+          "from": "Ade",
+          "to": "eGb",
+          "winners": [
+            "eGb",
+            "eGb",
+            "eGb",
+            "eGb"
+          ]
+        },
+        {
+          "from": "Ade",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "Ade",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "deG",
+          "to": "eGb",
+          "winners": [
+            "eGb",
+            "eGb",
+            "eGb",
+            "eGb"
+          ]
+        },
+        {
+          "from": "deG",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "deG",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "eGb",
+          "to": "GbD",
+          "winners": [
+            "GbD",
+            "GbD",
+            "GbD",
+            "GbD"
+          ]
+        },
+        {
+          "from": "eGb",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        },
+        {
+          "from": "GbD",
+          "to": "bDg",
+          "winners": [
+            "bDg",
+            "bDg",
+            "bDg",
+            "bDg"
+          ]
+        }
+      ]
+    }
+  ]
+}
