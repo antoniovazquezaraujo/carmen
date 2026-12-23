@@ -57,3 +57,24 @@ puede deberse a que no se distingue esa diferencia. Repetir antes de extraer
 conclusiones y admitir que ninguna regla explique las respuestas.
 
 [Resultados completos](../../research/tritone-distance/means.md)
+
+## Caminos de salida
+
+[Movimientos y recorridos completos](../../research/tritone-distance/routes.md)
+
+En WHITE comparar Dm → Am con Dm → F → Am. La primera vía conserva una nota
+y pasa de 7 a 10. La segunda conserva dos en cada paso y recorre 7, 5, 10.
+Con la restricción de mantener dos notas, Dm es un máximo local. Si el oyente
+prefiere pasar por F, preguntar si la caída intermedia se oye como un aumento
+de tensión o si domina la continuidad de las voces.
+
+En BLUE partir de E–G–Si♭ (2,10). Ninguna de las seis salidas mejora ambas
+distancias. G–Si♭–D (7,8) gana cinco y pierde dos. C–E–G (4,5) gana dos y
+pierde cinco. Ambas alternativas conservan dos notas. Las cuatro medias
+eligen la primera, aunque discrepan sobre si la segunda alivia la tensión.
+
+Para poner a prueba la decisión local en BLUE, tocar Sol♭–A–C y ofrecer
+D–Sol♭–A o A–C–E. Después probar si D–Sol♭–A invita a quedarse o a continuar
+por Si♭–D–Sol♭ hasta G–Si♭–D. Registrar por separado qué final se espera,
+cuál produce más reposo y qué voces se han movido. Repetir con otro contexto
+previo sin modificar las alternativas. Aún no hay resultados de escucha.

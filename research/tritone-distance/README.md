@@ -74,3 +74,37 @@ npm run test:distance
 diff research/tritone-distance/means.md dist/research/means.md
 diff research/tritone-distance/means.json dist/research/means.json
 ```
+
+## Which moves increase distance?
+
+[Routes and gains](routes.md) · [All directed edges and paths](routes.json)
+
+For each of 35 starting triads, compare all six destinations within the same
+scale. The 210 directed edges include 70 local moves that retain two pitches.
+This experimental neighborhood moves one step in either direction along the
+third cycle. Distances themselves are always measured in ascending thirds.
+
+For each mean M, gain is M(destination) − M(start). With unit move cost this
+is a discrete ascent in distance, equivalently a descent in potential −M.
+Choose the largest strictly positive gain, retain ties within 1e-10, repeat
+and stop when no improvement remains. Strict improvement prevents cycles.
+Free moves reach a global maximum in one step or stay there. Local peaks
+depend on the neighborhood. Shared pitch counts ignore register and voicing.
+
+A Pareto improvement increases at least one pair distance and reduces none.
+Of 42 directed moves per scale, 21 qualify in WHITE, 7 in BLUE and 13 each
+in GREEN, PINK and RED. Every other move either loses distance on all pairs
+or trades one distance for another. Use the signed pair changes to tell which.
+
+Only two starting triads split the four models on the best first local
+decision, both in BLUE. From gAC the arithmetic mean chooses DgA and the
+others ACE. From DgA only order −2 moves, via bDg to GbD. Fixed scores
+cannot represent a changing tonal reference or the effect of repetition.
+These are model predictions awaiting listening tests.
+
+```sh
+npm run research:routes
+npm run test:distance
+diff research/tritone-distance/routes.md dist/research/routes.md
+diff research/tritone-distance/routes.json dist/research/routes.json
+```

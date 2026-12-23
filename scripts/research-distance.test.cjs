@@ -80,3 +80,63 @@ test('published mean comparisons match the generated results', () => {
   assert.equal(fs.readFileSync(dir + 'means.md', 'utf8'), tables(studies));
   assert.deepEqual(JSON.parse(fs.readFileSync(dir + 'means.json', 'utf8')), { methods, data: studies });
 });
+
+const routes = require('./research-routes.cjs');
+const landscapes = data.map(routes.landscape);
+
+test('all directed changes reverse and Pareto improvements increase all means', () => {
+  for (const { nodes } of landscapes) {
+    for (const n of nodes) {
+      assert.equal(new Set(n.edges.map(e => e.to)).size, 6);
+      assert.equal(n.edges.filter(e => e.shared === 2).length, 2);
+      for (const e of n.edges) {
+        const back = nodes.find(b => b.chord === e.to).edges.find(b => b.to === n.chord);
+        assert.ok(e.gain.every((x, i) => x + back.gain[i] === 0));
+        assert.ok(e.change.every((x, i) => x + back.change[i] === 0));
+        if (e.pareto) assert.ok(e.gain.every(x => x > 0));
+      }
+    }
+  }
+});
+
+test('each route maximizes gain among permitted moves and stops at a peak', () => {
+  for (const { nodes } of landscapes) {
+    for (const n of nodes) {
+      for (const mode of ['local', 'free']) {
+        n[mode].forEach((paths, j) => {
+          assert.ok(paths.length);
+          for (const path of paths) {
+            assert.equal(path[0], n.chord);
+            assert.equal(path.length, new Set(path).size);
+            path.forEach((chord, i) => {
+              const current = nodes.find(b => b.chord === chord);
+              const allowed = nodes.filter(b => mode === 'free' ||
+                [...b.chord].filter(p => chord.includes(p)).length >= 2);
+              const peak = Math.max(...allowed.map(b => b.means[j]));
+              const next = nodes.find(b => b.chord === (path[i + 1] ?? chord));
+              assert.ok(Math.abs(next.means[j] - peak) < 1e-10);
+              if (next !== current) assert.ok(next.means[j] > current.means[j]);
+            });
+          }
+        });
+      }
+    }
+  }
+});
+
+test('local and unrestricted maxima differ and BLUE may require a trade-off', () => {
+  const d = landscapes.find(s => s.family === 'WHITE').nodes.find(n => n.chord === 'DFA');
+  assert.deepEqual(d.local[0], [['DFA']]);
+  assert.deepEqual(d.free[0], [['DFA', 'ACE']]);
+  const blue = landscapes.find(s => s.family === 'BLUE').nodes;
+  const e = blue.find(n => n.chord === 'EGb');
+  assert.ok(e.edges.every(edge => !edge.pareto));
+  assert.ok(e.local.every(paths => paths[0][1] === 'GbD'));
+  assert.deepEqual(blue.find(n => n.chord === 'DgA').local[3], [['DgA', 'bDg', 'GbD']]);
+});
+
+test('route snapshots match the generator', () => {
+  const dir = __dirname + '/../research/tritone-distance/';
+  assert.equal(fs.readFileSync(dir + 'routes.md', 'utf8'), routes.tables(landscapes));
+  assert.deepEqual(JSON.parse(fs.readFileSync(dir + 'routes.json', 'utf8')), { methods, data: landscapes });
+});
