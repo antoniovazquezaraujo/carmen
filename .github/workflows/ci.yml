@@ -38,6 +38,7 @@ jobs:
         run: npm test
       - run: npm run test:views
       - run: npm run test:expansions
+      - run: npm run test:distance
 
       # `npm test` does not collect coverage; this step enforces the
       # `coverageThreshold` from jest.config.js.
