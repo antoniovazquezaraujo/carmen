@@ -8,6 +8,7 @@ All notable changes to **Carmen**. Format based on
 
 ### Added
 
+- Catalogue one-note substitutions from WHITE with `npm run research:substitutions`.
 - Publish reproducible compact view studies in the [research catalogue](research/README.md).
 
 ## [2.0.0] - 2026-12-10
