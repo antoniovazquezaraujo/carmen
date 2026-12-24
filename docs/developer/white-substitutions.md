@@ -60,3 +60,51 @@ La tabla de modulación por conteo de WHITE en D todavía indica RED en C
 para KEEP 2. Con GREEN y PINK hay soluciones de una sola sustitución.
 Para KEEP 1 empatan RED en E y GREEN en F con dos sustituciones. Conviene
 separar los empates musicales de la regla de desempate del programa.
+
+## Caminos de modulación
+
+[Mapa y distancias](../../research/white-substitutions/graph.md)
+
+En el catálogo heptatónico hay 132 conexiones entre 60 escalas. Cada paso
+sustituye una sola nota. En 120 casos la mueve un semitono. Los otros doce
+conectan GREEN y PINK del mismo centro por un tono entero.
+
+### Dos formas de llegar a RED desde WHITE en D
+
+Para conservar simultáneamente F–B y Am hasta RED en E, la única ruta mínima
+pasa por GREEN en D. Primero cambiamos G por La♭ y luego D por Mi♭.
+En el segundo paso desaparece D–La♭ y aparece A–Mi♭. La tríada A C E
+sigue disponible en las tres escalas.
+
+Para conservar F–B y C mayor hasta RED en C, la única ruta mínima pasa por
+PINK en D. Primero cambiamos A por La♭ y luego D por Re♭. D–La♭ deja
+paso a Re♭–G. Se mantiene disponible C E G.
+
+Ambas rutas permiten ensayar un mismo objetivo compositivo. Mantener la
+tríada de referencia y hacer perceptible cada sustitución en otra voz.
+Comparar después con el cambio directo para valorar si se oye la escala
+intermedia. El cálculo no indica cuánto tiempo hay que permanecer en ella.
+
+### Cuando el destino conserva más de lo que permite el camino
+
+WHITE en D y BLUE en Re♭ contienen F–B en ese orden. Las nueve escalas
+con ese tritono orientado forman un grupo de ocho y un caso aislado,
+BLUE en Re♭. Ninguno de sus cuatro vecinos conserva la orientación F–B.
+
+Si admitimos B–F y exigimos mantener ambas notas hay dos caminos mínimos
+de cuatro pasos. Uno pasa por GREEN en D, PINK en B y GREEN en B.
+En PINK en B el orden se invierte. El paso a GREEN en B cambia E por
+Sol♭, un tono entero. La orientación F–B se recupera al llegar a BLUE
+en Re♭. Si exigimos además pasos de semitono, las 18 escalas con F y B
+se separan en dos grupos de nueve y se pierde la conexión.
+
+```sh
+npm run research:graph -- route WHITE 0 RED 2 --triad ACE --keep FB --semitone
+npm run research:graph -- route WHITE 0 RED 10 --triad CEG --keep FB --semitone
+npm run research:graph -- route WHITE 0 BLUE 11 --keep FB
+npm run research:graph -- route WHITE 0 BLUE 11 --pair FB
+npm run research:graph -- route WHITE 0 BLUE 11 --pair FB --semitone
+```
+
+Una ruta imposible bajo estas condiciones sigue permitiendo estudiar un
+salto directo o un camino que abandone temporalmente alguna referencia.

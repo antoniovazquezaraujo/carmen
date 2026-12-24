@@ -16,6 +16,8 @@
     "build:cli": "npm run build:core && npm run build:compiler",
     "research:views": "npm run build:core --silent && node scripts/research-views.cjs",
     "research:substitutions": "npm run build:core --silent && node scripts/research-substitutions.cjs",
+    "research:graph": "npm run build:core --silent && node scripts/research-graph.cjs",
+    "test:graph": "npm run build:core --silent && node scripts/research-graph.test.cjs",
     "test:substitutions": "npm run build:core --silent && node scripts/research-substitutions.test.cjs",
     "research:expansions": "npm run build:core --silent && node scripts/research-expansions.cjs",
     "test:expansions": "npm run build:core --silent && node scripts/research-expansions.test.cjs",

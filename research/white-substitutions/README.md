@@ -61,3 +61,62 @@ diff research/white-substitutions/substitutions.json dist/research/substitutions
 
 An open question remains. With the same prior context, does retaining the reference triad
 make a transition sound more continuous than retaining other shared triads?
+
+## Shortest routes across all five families
+
+[Modulation atlas](graph.md) · [Graph and distance matrix](graph.json) · [Worked examples in Spanish](../../docs/developer/white-substitutions.md#caminos-de-modulación)
+
+Each of the 60 nodes represents a family and KEY. An undirected edge
+replaces exactly one pitch class and costs one step. The 132 edges include
+120 semitone swaps and 12 whole-tone swaps between GREEN and PINK at the
+same center. Removing those 12 edges still leaves a connected graph.
+In the full graph the six most distant pairs are RED centers six semitones
+apart. Each requires six substitutions. RED can only be entered from GREEN
+or PINK. The WHITE degree-order argument above applies to neighbors of WHITE.
+
+### Find all shortest paths
+
+Use uppercase families, numeric KEY relative to D and absolute pitch letters
+(C d D e E F g G a A b B, lowercase for flats). After npm ci, run from
+the repository root with Node 22.
+
+```sh
+npm run research:graph -- route WHITE 0 RED 2 --triad ACE --keep FB --semitone
+npm run research:graph -- route WHITE 0 BLUE 11 --pair FB
+npm run research:graph -- route WHITE 0 BLUE 11 --keep FB
+```
+
+| Filter | Required at both endpoints and every intermediate scale |
+| --- | --- |
+| `--triad ACE` | A–C–E in this order as alternating degrees from A |
+| `--pair FB` | Either F–B or B–F |
+| `--keep FB` | F precedes B in scale order, regardless of pair ordinal |
+| `--semitone` | Every exchange moves one semitone |
+
+Filters combine by intersection. Breadth-first search retains every predecessor
+at the minimum distance and reconstructs tied shortest paths. Holding an
+ordered triad requires the same root. An inversion of the pitch set alone
+does not qualify. Filters constrain the available scale material, without
+forcing notes to sound. Path length measures substitutions, without weighting
+voice leading, rhythm, register, context or perceived tension.
+
+All scales supporting a given rooted major or minor triad form one connected
+group of eleven, even with semitone swaps only. A rooted diminished triad
+gives seven, an augmented triad four. The two remaining step patterns (2+4
+and 4+2) occur in one parent per root. Connectivity can change if a second
+constraint is added.
+
+### Reproduce
+
+```sh
+npm run research:graph
+npm run test:graph
+diff research/white-substitutions/graph.md dist/research/graph.md
+diff research/white-substitutions/graph.json dist/research/graph.json
+```
+
+Indices into nodes are zero-based throughout graph.json. Each edge stores both
+pitch names and its shortest chromatic step size. The matrix uses unrestricted
+distances. Summaries give component memberships and unordered pair counts
+for each filter. Tests cross-check distances using Floyd–Warshall and test
+the oriented-pair split at all twelve transpositions.
