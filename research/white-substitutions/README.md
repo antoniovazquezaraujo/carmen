@@ -120,3 +120,43 @@ pitch names and its shortest chromatic step size. The matrix uses unrestricted
 distances. Summaries give component memberships and unordered pair counts
 for each filter. Tests cross-check distances using Floyd–Warshall and test
 the oriented-pair split at all twelve transpositions.
+
+## Comparing shortest routes
+
+[Survey and examples](comparison.md) · [Machine-readable results](comparison.json) · [Musical interpretation in Spanish](../../docs/developer/white-substitutions.md#comparar-recorridos)
+
+```sh
+npm run research:compare -- route WHITE 0 GREEN 3
+npm run research:compare -- route RED 2 RED 3
+npm run research:compare -- route RED 3 PINK 4 --triad ACE
+npm run research:compare -- route RED 3 PINK 4 --keep gC
+npm run research:compare -- route RED 3 PINK 4 --triad ACE --pair gC
+```
+
+The same filters as the atlas apply before finding all minimum-step paths.
+The global survey compares unrestricted shortest paths between distinct
+scales, counting each direction pair once. A persistent set is the intersection
+across every stage, including the endpoints. Reversals count adjacent stages
+that keep both pitches of a tritone but exchange their order. A pair that
+disappears and later returns does not count as an adjacent reversal.
+
+Add the shortest circular semitone distance for each exchanged pitch, and
+separately for each change of geometric center. These totals do not specify
+register, voicing, audible motion or perceived effort. For each rooted triad
+shared by the endpoints, track availability and the distance from its root
+to each tritone at every stage, using the ascending thirds definition above.
+A missing triad has null distance even if its three pitches are available.
+The model leaves the trade-off between these properties to the composer.
+
+The detour check restricts the graph to nodes supporting all shared rooted
+triads at once. The joint check instead selects one rooted triad and one
+oriented tritone at a time and allows any path length. A pair of endpoints
+can therefore contribute several joint checks. Results apply only to these
+five families and single-note substitutions.
+
+```sh
+npm run research:compare
+npm run test:graph
+diff research/white-substitutions/comparison.md dist/research/comparison.md
+diff research/white-substitutions/comparison.json dist/research/comparison.json
+```

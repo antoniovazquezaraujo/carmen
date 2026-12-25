@@ -146,7 +146,7 @@ function markdown({ nodes, summaries, distanceRows }) {
   return lines.join('\n');
 }
 
-function query(args) {
+function query(args, render = showRoute) {
   const nodes = graph();
   const lookup = (family, key) => {
     const i = nodes.findIndex(n => n.family === family && String(n.key) === key);
@@ -170,7 +170,7 @@ function query(args) {
   const routes = paths(records, end);
   if (!routes.length) return 'Both endpoints qualify but no route satisfies the constraints.';
   return ['Steps = ' + records[end].distance + ' | Shortest routes = ' + routes.length,
-    ...routes.map(route => showRoute(nodes, route))].join('\n');
+    ...routes.map(route => render(nodes, route))].join('\n');
 }
 
 if (require.main === module) {
@@ -185,4 +185,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { graph, search, paths, report, markdown, query, summary };
+module.exports = { graph, search, paths, report, markdown, query, summary, label, showRoute };

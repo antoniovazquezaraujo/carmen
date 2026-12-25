@@ -108,3 +108,60 @@ npm run research:graph -- route WHITE 0 BLUE 11 --pair FB --semitone
 
 Una ruta imposible bajo estas condiciones sigue permitiendo estudiar un
 salto directo o un camino que abandone temporalmente alguna referencia.
+
+## Comparar recorridos
+
+[Tablas y casos completos](../../research/white-substitutions/comparison.md)
+
+### Dos sustituciones en distinto orden
+
+De WHITE en D a GREEN en F cambiamos Mi por Mi♭ y La por La♭. Si cambiamos
+primero Mi, pasamos por BLUE en G y F–B se convierte en B–F para volver
+después a F–B. Si cambiamos primero La, pasamos por PINK en D y F–B
+conserva su orientación durante todo el trayecto. Este segundo camino
+invierte D–La♭ en el último paso. Los dos conservan GBD y BDF.
+
+Para una prueba de escucha, mantener idénticos el comienzo y el final.
+Intercambiar únicamente el orden de las dos sustituciones y escuchar si
+se distingue la referencia intermedia. La orientación pertenece a la escala
+y por sí sola no determina la disposición de las voces.
+
+### Dos recorridos de cinco pasos
+
+De RED en E a RED en F hay dos rutas mínimas. Pasando por GREEN D,
+WHITE D, WHITE G y PINK G, podemos utilizar tanto FAC como ACE en cada
+escala. Las sustituciones recorren cinco semitonos y los centros nueve.
+Pasando por PINK Sol♭, GREEN Sol♭, PINK Mi♭ y GREEN Mi♭ se conservan
+La y Do, pero ninguna tríada completa durante todo el recorrido. Los dos
+totales valen siete. Elegir según interese mantener las tríadas o reducir
+el desplazamiento acumulado del centro geométrico.
+
+### Conservar Am o conservar Sol♭–Do
+
+RED en F y PINK en Sol♭ contienen ambas referencias. La elección se
+produce al salir de RED en F, que solo tiene dos vecinos.
+
+| Primer destino | Sustitución | Consecuencia |
+| --- | --- | --- |
+| GREEN en Mi♭ | Mi por Mi♭ | Se conserva Sol♭–Do y se pierde Am |
+| PINK en G | Sol♭ por Sol | Se conserva Am y se pierde Sol♭–Do |
+
+Así se demuestra que ninguna ruta elemental permite conservar las dos
+referencias a la vez. Aceptar la inversión del tritono tampoco lo resuelve.
+
+El único camino de cuatro pasos conserva Sol♭–Do y pasa por GREEN en Mi♭,
+PINK en Mi♭ y GREEN en Sol♭. En esta última vuelve a estar disponible Mi,
+pero las terceras desde La forman La–Re♭–Mi. Ya están las tres notas de Am
+y aún falta recuperar su estructura de grados alternos.
+
+Hay seis caminos mínimos de seis pasos que conservan Am. Uno pasa por
+PINK G, WHITE G, WHITE D, WHITE A y BLUE E. En los dos enfoques la suma
+de desplazamientos de las notas sustituidas vale seis semitonos. Cambia
+la distribución de esos desplazamientos entre los pasos.
+
+Entre los 540 casos que combinan dos escalas, una tríada y un tritono
+orientado comunes, 36 permiten conservar cada referencia por separado
+pero obligan a abandonar alguna al pedir las dos. En los 36 persiste la
+incompatibilidad al admitir la inversión. La restricción se refiere a
+rutas de sustituciones individuales dentro del catálogo, sin excluir un
+salto directo o el uso de material ajeno a la escala.

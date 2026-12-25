@@ -81,3 +81,62 @@ test('atlas is reproducible', () => {
   assert.equal(fs.readFileSync(dir + 'graph.md', 'utf8'), markdown(data));
   assert.deepEqual(JSON.parse(fs.readFileSync(dir + 'graph.json', 'utf8')), data);
 });
+
+const comparison = require('./research-comparison.cjs');
+const survey = comparison.report();
+
+test('count unordered pairs once and distinguish loss of a shared triad from choice', () => {
+  const { byLength, retention } = survey;
+  assert.equal(byLength.reduce((s, x) => s + x.endpoints, 0), 1770);
+  assert.equal(byLength.reduce((s, x) => s + x.routes, 0), 6672);
+  assert.equal(byLength.reduce((s, x) => s + x.tied, 0), 1134);
+  assert.deepEqual(byLength.map(x => x.split.triads), [0, 0, 0, 0, 84, 0]);
+  assert.equal(retention.always, 780);
+  assert.equal(retention.sometimes, 84);
+  assert.equal(retention.detours.length, 24);
+  for (const d of retention.detours) {
+    assert.equal(d.common.length, 1);
+    assert.deepEqual([d.shortest, d.preserving, d.alternatives], [4, 6, 6]);
+  }
+});
+
+test('same endpoints can keep both tritone pitches while reversing their order twice', () => {
+  const routes = survey.examples[0].routes;
+  assert.deepEqual(routes.map(p => p.triads), [['GBD','BDF'], ['GBD','BDF']]);
+  assert.deepEqual(routes.map(p => p.oriented), [[], ['FB']]);
+  assert.deepEqual(routes.map(p => p.inversions.flat()), [['FB','BF'], ['Da']]);
+  assert.deepEqual(routes.map(p => p.centers), [7, 3]);
+});
+
+test('RED E to RED F has two five-step options with different triads and travel', () => {
+  const routes = survey.examples[1].routes;
+  assert.deepEqual(routes.map(p => [p.swaps, p.centers, p.triads]), [[5,9,['FAC','ACE']], [7,7,[]]]);
+  assert.equal(routes[1].stages[2].distances.ACE, null);
+  assert.deepEqual(routes[0].stages[2].distances.ACE, [10]);
+});
+
+test('filtering by ACE exposes the longer routes and their pitch displacement', () => {
+  const ask = flags => comparison.compare(['RED','3','PINK','4',...flags]);
+  assert.match(ask([]), /Steps = 4 .*Shortest routes = 1/);
+  const held = ask(['--triad', 'ACE']);
+  assert.match(held, /Steps = 6 .*Shortest routes = 6/);
+  for (const result of [ask([]), held]) assert.doesNotMatch(result, /Pitch displacement = (?!6)/);
+  assert.equal((held.match(/triads ACE ·/g) || []).length, 6);
+  assert.match(comparison.compare(['WHITE','0','BLUE','11','--keep','FB']), /no route/);
+});
+
+test('comparison snapshots match all metrics', () => {
+  const dir = __dirname + '/../research/white-substitutions/';
+  assert.equal(fs.readFileSync(dir + 'comparison.md', 'utf8'), comparison.markdown(survey));
+  assert.deepEqual(JSON.parse(fs.readFileSync(dir + 'comparison.json', 'utf8')), survey);
+});
+
+test('individually feasible constraints may be incompatible even with pair reversal', () => {
+  const ask = flags => comparison.compare(['RED','3','PINK','4',...flags]);
+  assert.match(ask(['--keep','gC']), /Steps = 4/);
+  assert.match(ask(['--triad','ACE','--keep','gC']), /no route/);
+  assert.match(ask(['--triad','ACE','--pair','gC']), /no route/);
+  assert.equal(survey.joint.feasible, 420);
+  assert.equal(survey.joint.pairBlocked, 84);
+  assert.equal(survey.joint.conflict, 36);
+});
