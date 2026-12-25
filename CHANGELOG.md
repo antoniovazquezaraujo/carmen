@@ -8,6 +8,10 @@ All notable changes to **Carmen**. Format based on
 
 ### Added
 
+- Add a local polyphonic modulation lab with route filters, keyboard navigation and real-time tritone distances via `npm run lab:modulation`.
+- Catalogue one-note substitutions from WHITE with `npm run research:substitutions`.
+- Find shortest paths through 60 seven-note scales with optional triad and tritone filters via `npm run research:graph`.
+- Compare shortest modulation paths, persistent triads and tritone reversals with `npm run research:compare`.
 - Publish reproducible compact view studies in the [research catalogue](research/README.md).
 
 ## [2.0.0] - 2026-12-10
