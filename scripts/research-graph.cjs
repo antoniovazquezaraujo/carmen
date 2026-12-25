@@ -185,4 +185,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { graph, search, paths, report, markdown, query, summary, label, showRoute };
+module.exports = { graph, search, paths, report, markdown, query, summary, label, showRoute, matches };

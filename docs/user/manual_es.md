@@ -646,6 +646,24 @@ En la cabecera del editor:
 
 ---
 
+### Laboratorio local de modulación
+
+En la raíz del repositorio con Node 22 y las dependencias instaladas, ejecutar
+`npm run lab:modulation` y abrir <http://127.0.0.1:4401/>. Elegir origen y destino,
+marcar qué conservar y pulsar **Buscar caminos**. **Escuchar ruta** reproduce
+las escalas en un registro común. El laboratorio funciona aparte del editor.
+
+| Teclas | Función |
+| --- | --- |
+| Q–U, A–J, Z–M | Notas, tríadas y tétradas desde el grado −3 hasta el +3 |
+| ← / → | Escala anterior o siguiente |
+| ↑ / ↓ | Ruta anterior o siguiente |
+| Shift / Espacio / Esc | Subir una octava, sostener, silenciar |
+
+Mantener un acorde al avanzar. **Mantener alturas** deja sonar las notas
+originales. **Mantener grados** adapta las voces al nuevo marco. El pedal
+también puede fijarse con el botón **Pedal**.
+
 ## 8. Guardar y cargar
 
 ### 8.1. Guardar

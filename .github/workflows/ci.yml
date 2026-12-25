@@ -39,6 +39,7 @@ jobs:
       - run: npm run test:views
       - run: npm run test:substitutions
       - run: npm run test:graph
+      - run: npm run test:modulation
       - run: npm run test:expansions
 
       # `npm test` does not collect coverage; this step enforces the
