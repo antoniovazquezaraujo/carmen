@@ -17,6 +17,8 @@
     "research:views": "npm run build:core --silent && node scripts/research-views.cjs",
     "research:substitutions": "npm run build:core --silent && node scripts/research-substitutions.cjs",
     "research:graph": "npm run build:core --silent && node scripts/research-graph.cjs",
+    "research:transitions": "npm run build:core --silent && node scripts/research-transitions.cjs",
+    "test:transitions": "npm run build:core --silent && node scripts/research-transitions.test.cjs",
     "research:compare": "npm run build:core --silent && node scripts/research-comparison.cjs",
     "test:graph": "npm run build:core --silent && node scripts/research-graph.test.cjs",
     "test:substitutions": "npm run build:core --silent && node scripts/research-substitutions.test.cjs",

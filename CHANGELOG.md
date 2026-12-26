@@ -8,6 +8,7 @@ All notable changes to **Carmen**. Format based on
 
 ### Added
 
+- Classify tritone changes and query single-step destinations by intent with `npm run research:transitions`.
 - Add a local polyphonic modulation lab with route filters, keyboard navigation and real-time tritone distances via `npm run lab:modulation`.
 - Catalogue one-note substitutions from WHITE with `npm run research:substitutions`.
 - Find shortest paths through 60 seven-note scales with optional triad and tritone filters via `npm run research:graph`.
