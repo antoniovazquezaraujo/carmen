@@ -107,7 +107,7 @@ select{min-width:0}
 @media(max-width:920px){
   main{display:flex;flex-direction:column;align-items:stretch}.sound{margin:0;flex-wrap:wrap}
   form{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}form h3,form hr{display:none}
-  header{gap:10px}.workspace{order:-1}
+  header{gap:10px}main .workspace{order:-1}
 }
 @media(max-width:620px){
   h1{font-size:12px;padding-left:9px}.brand{font-size:22px}.brand svg{width:26px}
@@ -147,7 +147,7 @@ nav button[aria-pressed=true]:hover{background:var(--ink)}
 }
 @media(max-width:920px){
   body.exploring main{display:grid;grid-template-columns:minmax(0,1fr)}
-  .exploring .workspace{display:contents}
+  .exploring main .workspace{display:contents}
   .exploring #explore{grid-row:1}
   .exploring aside{grid-row:4}
   .exploring #instrument{grid-row:2}
@@ -173,4 +173,47 @@ nav button[aria-pressed=true]:hover{background:var(--ink)}
   #choices button{padding-block:5px}
   .exploring #explore{padding-block:12px}
   .exploring .log{margin-top:8px;padding-top:7px}
+}
+
+#pilotPanel{max-width:1460px;margin:auto;padding:0 clamp(14px,3vw,48px) 24px;display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start;gap:18px}
+.monitor{display:grid;grid-template-columns:150px 1fr 170px;align-items:center;gap:24px}
+.monitor .frame{background:#f2f5ee;padding:14px}
+.monitor .frame svg{height:150px}
+#beats,.pools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#beats span{background:#eff1ec;border-radius:8px;text-align:center;padding:8px;color:var(--muted)}
+#beats span:nth-child(odd){background:var(--mint);color:var(--green)}
+#beats .playing:nth-child(n){background:var(--ink);color:white}
+.pools{grid-template-columns:1fr 1fr}
+.pools strong{display:block;font-size:17px;margin-top:4px;word-spacing:5px}
+.readout{display:grid;justify-items:center;align-content:center;background:var(--ink);color:white;border-radius:12px;align-self:stretch}
+.readout h3{color:#bbdecf}
+#melody{font:600 64px Fraunces,Georgia,serif;color:#ffdc9b}
+#program{position:relative;display:grid;gap:6px;max-height:42vh;overflow:auto}
+#program label{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:8px 14px;gap:5px;background:#f6f7f3;border-radius:10px;white-space:pre}
+#program label[aria-current]{background:var(--mint);color:var(--green)}
+#program select{margin:0;width:48%;max-width:340px}
+@media(max-width:1050px){
+  .monitor{grid-template-columns:105px 1fr 120px;gap:12px}
+  .monitor .frame svg{height:120px}
+}
+@media(max-width:920px){
+  #pilotPanel{grid-template-columns:minmax(0,1fr);gap:12px}
+  #pilotPanel>.card{grid-template-columns:1fr 1fr;gap:10px}
+  #pilotPanel>.card>:is(h2,fieldset,p){grid-column:span 2}
+  #pilotSettings{grid-template-columns:1fr 1fr;gap:10px}
+  #pilotSettings label:has(#bpm){grid-column:span 2}
+}
+@media(max-width:620px){
+  nav button{min-width:0;flex:1;padding:7px 3px}
+  .monitor{grid-template-columns:1fr 88px;gap:8px}
+  .monitor .frame{display:none}
+  .monitor h2{font-size:17px}
+  .monitor h3{font-size:10px;letter-spacing:0}
+  .pools strong{font-size:13px;word-spacing:1px}
+  #melody{font-size:40px}
+  #barNumber,#pilotSettings .tick{font-size:11px}
+  #runPilot{justify-content:center}
+  #runPilot kbd{display:none}
+  #program label{padding:7px;font-size:12px}
+  #program select,#pilotSettings select{font-size:12px;padding:7px 3px}
 }

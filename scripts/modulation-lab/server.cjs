@@ -46,6 +46,8 @@ const files = {
   '/': ['index.html', 'text/html'],
   '/lab.css': ['lab.css', 'text/css'],
   '/explore.mjs': ['explore.mjs', 'text/javascript'],
+  '/autopilot.mjs': ['autopilot.mjs', 'text/javascript'],
+  '/pilot-panel.mjs': ['pilot-panel.mjs', 'text/javascript'],
   '/main.mjs': ['main.mjs', 'text/javascript'],
   '/instrument.mjs': ['instrument.mjs', 'text/javascript'],
   '/manrope.woff2': ['../../src/fonts/manrope-latin-wght-normal.woff2', 'font/woff2'],

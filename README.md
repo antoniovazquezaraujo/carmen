@@ -136,6 +136,10 @@ Choose **Exploración libre** to improvise without a fixed destination.
 Filter the next move by tritone effect or retained material. Preview with
 ↑/↓, accept with → and backtrack with ←. Esc silences the preview.
 
+Choose **Piloto automático** to listen to a route or confirmed history.
+Select a triad for each step. The melody draws from that triad on beats
+1 and 3 and from the remaining scale notes on beats 2 and 4.
+
 ## Compact view research
 
 See the [research catalogue](research/README.md) for study reports and reproduction steps.

@@ -88,6 +88,28 @@ tritono. Se muestran las medias aritmética, geométrica y armónica de las suma
 por pareja. El cálculo se omite si las alturas retenidas no corresponden a
 una pila del marco activo. Estas cifras son hipótesis geométricas de trabajo.
 
+## Piloto automático
+
+En la ruta inicial, seleccionar el grado −1 en WHITE · D. Las notas C E G
+ocupan los tiempos 1 y 3. D F A B se reparten los tiempos 2 y 4. Escuchar
+dos compases por escala y repetir con el grado 0 en ese primer paso.
+D F A pasan a los tiempos fuertes y C E G B a los débiles. Como se conservan
+los índices sorteados, los demás pasos se oyen igual. Desactivar el
+acompañamiento permite aislar la melodía. Con él activo, la tríada se ataca
+al principio de cada compás en un registro inferior.
+
+En cada bloque de dos compases se extraen al azar las tres notas de la tríada
+sin reposición y se repite una al azar en el cuarto tiempo fuerte. Los
+cuatro tiempos débiles agotan el grupo complementario. Con un solo compás
+por escala suenan cuatro notas de la melodía. **Nueva variación** renueva
+el sorteo de todos los pasos. El bucle vuelve directamente al origen, por lo
+que el salto de vuelta puede incumplir los filtros del recorrido de ida.
+
+Cada ruta conserva sus grados en memoria. El historial libre incluye solo
+el origen y los destinos aceptados. Si se vuelve a una misma escala en otro
+paso se le puede asignar otra tríada. Esc, cambiar de modo o perder el foco
+detienen las voces, incluidas las ya programadas en el reloj de Web Audio.
+
 ## Implementación
 
 El servidor local reutiliza el catálogo, el filtro y la búsqueda en anchura

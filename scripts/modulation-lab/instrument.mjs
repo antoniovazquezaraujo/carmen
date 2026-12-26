@@ -96,18 +96,22 @@ export function synthesizer() {
       synth.volume = value;
       if (master) master.gain.setTargetAtTime(value, context.currentTime, 0.015);
     },
-    start(midi) {
-      const now = context.currentTime;
+    get now() { return context.currentTime; },
+    start(midi, now = context.currentTime, level = 1, duration) {
       const osc = context.createOscillator();
       const amp = context.createGain();
       osc.type = synth.tone;
       osc.frequency.value = 440 * 2 ** ((midi - 69) / 12);
       amp.gain.setValueAtTime(0, now);
-      amp.gain.linearRampToValueAtTime(0.18, now + 0.015);
-      amp.gain.setTargetAtTime(0.10, now + 0.02, 0.2);
+      amp.gain.linearRampToValueAtTime(0.18 * level, now + 0.015);
+      amp.gain.setTargetAtTime(0.10 * level, now + 0.02, 0.2);
       osc.connect(amp).connect(master);
       osc.onended = () => { osc.disconnect(); amp.disconnect(); };
-      osc.start();
+      osc.start(now);
+      if (duration !== undefined) {
+        amp.gain.setTargetAtTime(0, now + duration, 0.022);
+        osc.stop(now + duration + 0.13);
+      }
       return { midi, stop() {
         const t = context.currentTime;
         amp.gain.cancelScheduledValues(t);

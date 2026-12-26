@@ -1,4 +1,5 @@
 import { names, note, spell, rows, degrees, chord, inspect, Keyboard, synthesizer } from './instrument.mjs';
+import { createPilot } from './pilot-panel.mjs';
 import { Explorer, effects, relax } from './explore.mjs';
 
 const $ = id => document.getElementById(id);
@@ -13,6 +14,20 @@ const showStatus = (text, error = false) => {
   $('status').classList.toggle('error', error);
   $('status').textContent = text;
 };
+
+const pilot = createPilot({ synth, unlock, title, diagram });
+const piloting = () => !$('pilotPanel').hidden;
+
+function openPilot() {
+  if (piloting()) return;
+  silence();
+  requestId++;
+  document.querySelector('main').hidden = true;
+  $('pilotPanel').hidden = false;
+  $('pilot').setAttribute('aria-pressed', true);
+  $(free ? 'free' : 'planned').setAttribute('aria-pressed', false);
+  pilot.open(nodes, routes, route, explorer?.trail, free);
+}
 
 let nodes = [];
 let routes = [];
@@ -56,6 +71,13 @@ function fillOrigin(id, filters) {
 }
 
 function switchMode(open) {
+  if (piloting()) {
+    pilot.stop();
+    $('pilotPanel').hidden = true;
+    document.querySelector('main').hidden = false;
+    $('pilot').setAttribute('aria-pressed', false);
+    $(free ? 'free' : 'planned').setAttribute('aria-pressed', true);
+  }
   if (free === open || !current()) return;
   stopPreview();
   requestId++;
@@ -244,7 +266,7 @@ async function findRoutes() {
     }
     silence();
     previous = null;
-    $('planned').disabled = $('free').disabled = false;
+    $('pilot').disabled = $('planned').disabled = $('free').disabled = false;
     routes = data.routes;
     route = step = 0;
     draw();
@@ -386,6 +408,7 @@ function stopPreview() {
 }
 
 function silence() {
+  pilot.stop();
   stopPreview();
   keyboard.clear();
   reflect();
@@ -488,6 +511,7 @@ function makeKeys() {
 
 function bind() {
   bindExplorer();
+  $('pilot').onclick = openPilot;
   $('config').onchange = e => {
     if (['from','fromKey'].includes(e.target.id)) {
       if (free) {
@@ -525,11 +549,18 @@ function bind() {
   window.addEventListener('keydown', e => {
     if (e.code === 'Escape') {
       silence();
-      if (free) navigate('here');
+      if (free && !piloting()) navigate('here');
       document.activeElement.blur();
       return;
     }
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches?.('input,select')) return;
+    if (piloting()) {
+      if (e.code === 'Space' && !e.target.matches?.('button')) {
+        e.preventDefault();
+        if (!e.repeat) pilot.toggle();
+      }
+      return;
+    }
     const key = e.code.startsWith('Key') ? e.code.slice(3) : '';
     const actions = {
       ArrowRight: () => free ? navigate('accept') : go(step + 1),

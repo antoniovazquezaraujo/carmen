@@ -25,7 +25,42 @@
 <nav aria-label="Modo de navegación">
   <button id="planned" aria-pressed="true" disabled>Ruta planificada</button>
   <button id="free" aria-pressed="false" disabled>Exploración libre</button>
+  <button id="pilot" aria-pressed="false" disabled>Piloto automático</button>
 </nav>
+<section id="pilotPanel" aria-label="Piloto automático" hidden>
+  <div class="card workspace">
+    <h2>Reproducción</h2>
+    <fieldset id="pilotSettings" class="workspace">
+      <label>Recorrido<select id="pilotPath"></select></label>
+      <label>Compases por escala<select id="bars"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label>
+      <label>Tempo · <output id="tempo">96</output> ppm<input id="bpm" type="range" min="40" max="180" value="96"></label>
+      <label class="tick"><input type="checkbox" id="backing" checked>Acompañar con la tríada</label>
+      <label class="tick"><input type="checkbox" id="loop">Repetir en bucle</label>
+    </fieldset>
+    <button class="primary" id="runPilot">▶ Reproducir <kbd>Espacio</kbd></button>
+    <button id="shuffle">Nueva variación</button>
+    <p class="caption" id="pilotStatus" role="status">Cada variación se conserva hasta que pidas otra.</p>
+  </div>
+  <div class="workspace">
+    <section class="card monitor">
+      <div class="frame" id="pilotFrame"></div>
+      <div class="workspace">
+        <h2 id="pilotTitle"></h2>
+        <div id="beats" aria-label="Tiempos del compás"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <div class="pools">
+          <div><h3>1 y 3 · Fuertes</h3><strong id="strong"></strong></div>
+          <div><h3>2 y 4 · Débiles</h3><strong id="weak"></strong></div>
+        </div>
+      </div>
+      <div class="readout"><h3 id="pilotPosition"></h3><strong id="melody">–</strong><span id="barNumber">4/4</span></div>
+    </section>
+    <section class="card workspace">
+      <div class="bar"><h2>Tríadas por paso</h2><span class="caption">Grado · notas de la tríada</span></div>
+      <fieldset id="program"></fieldset>
+      <p class="caption">La melodía alterna notas de la tríada con las demás notas de la escala. En dos compases suenan las siete.</p>
+    </section>
+  </div>
+</section>
 <main>
   <aside class="card">
     <h2 id="configTitle">Configurar ruta</h2>

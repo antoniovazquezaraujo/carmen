@@ -671,6 +671,18 @@ the original again. Press → to commit, ← to undo or Esc to silence and cance
 the preview. Each accepted step updates the origin. Changing the origin manually
 starts a new history. History is local to the current page.
 
+In **Piloto automático**, select a planned route or the confirmed history of
+**Exploración libre**. Choose a triad for each step, including the starting
+scale. Each entry shows its degree and notes. Set the tempo and choose 1, 2,
+4 or 8 bars per scale. Press **Reproducir** or Space to start or stop.
+
+The melody plays one note per beat in 4/4. Beats 1 and 3 draw from the triad.
+Beats 2 and 4 draw from the other four notes. Each two-bar block covers all
+seven notes. Uncheck **Acompañar con la tríada** to hear the melody alone.
+**Repetir en bucle** repeats the entire sequence. Stop to edit a triad and
+replay with the same random choices, or press **Nueva variación** to redraw.
+Reloading the page clears the program.
+
 ## 8. Saving and loading
 
 ### 8.1. Saving

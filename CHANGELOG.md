@@ -8,6 +8,7 @@ All notable changes to **Carmen**. Format based on
 
 ### Added
 
+- Add autoplay to the modulation lab with per-step triads, randomized strong and weak beats, and repeatable playback.
 - Explore one-step modulations in the lab with live filters, playable previews and reversible history.
 - Classify tritone changes and query single-step destinations by intent with `npm run research:transitions`.
 - Add a local polyphonic modulation lab with route filters, keyboard navigation and real-time tritone distances via `npm run lab:modulation`.
