@@ -664,6 +664,15 @@ Mantener un acorde al avanzar. **Mantener alturas** deja sonar las notas
 originales. **Mantener grados** adapta las voces al nuevo marco. El pedal
 también puede fijarse con el botón **Pedal**.
 
+En **Exploración libre**, elige el origen y filtra las salidas por operación
+sobre los tritonos, orientación, nota que sale y material que quieras conservar.
+Los resultados cambian al instante. Pulsa ↑/↓ o elige una fila para probar
+una escala en el teclado. **Escuchar** toca la candidata. Pulsa **Actual**
+para tocar otra vez la escala de partida. Usa → para confirmar, ← para
+retroceder o Esc para silenciar y cancelar la prueba. Cada paso confirmado
+pasa a ser el nuevo origen. Cambiarlo a mano reinicia el historial, que solo
+se mantiene durante la sesión de la página.
+
 ## 8. Guardar y cargar
 
 ### 8.1. Guardar

@@ -21,6 +21,38 @@ el servidor. Para comprobar los cálculos, ejecutar `npm run test:modulation`.
 4. Seleccionar F–B y conservar su orientación. Pulsar **Buscar caminos**.
    Solo queda la ruta por PINK. Desmarcar la orientación para recuperar ambas.
 
+## Explorar sin destino
+
+La primera vez que se pulsa **Exploración libre**, el origen es el marco
+activo de la ruta planificada. Después, cada modo conserva su propio estado.
+
+1. Partir de WHITE en D. Hay seis salidas. En **Tritonos**, elegir **Añadir
+   uno** para reducirlas a cuatro. **Sin inversiones** deja GREEN y PINK en D.
+2. En **Mantener grados**, pulsar F para oír D–F–A. Con ↑/↓ comparar GREEN
+   y PINK. PINK lleva la voz superior a La♭. La prueba no cambia el historial.
+3. Elegir la tríada A C E. Solo queda GREEN. Confirmar con →. Los filtros
+   sobre el material conservado siguen activos. La operación, la nota que sale
+   y la exigencia de invertir alguna pareja se aplican una sola vez.
+4. Volver con ← para recuperar los ajustes y la candidata anterior. Probar
+   ahora C E G en lugar de A C E para obtener PINK. Al confirmar otra salida
+   se construye una rama nueva a partir del punto recuperado.
+
+**Sin inversiones** comprueba las parejas que sobreviven. Para exigir que un
+tritono concreto sobreviva, seleccionarlo en **Conservar**. Si se permite
+invertirlo, el selector seguirá el nuevo orden al confirmar el paso. La opción
+**Mantener las parejas** admite inversiones salvo que se filtren aparte. Los
+filtros se combinan por intersección. Si no queda ninguna salida, se calcula
+un conjunto mínimo de filtros que se podría relajar y se muestra la sugerencia sin aplicarla.
+
+**Reiniciar aquí** borra el historial y limpia filtros desde el último
+origen confirmado. **Limpiar filtros** mantiene el historial. No se guarda
+nada al recargar la página. El resumen de ruta usa los pasos confirmados,
+mientras que las tríadas comunes de la vista previa comparan origen y salida.
+
+El servidor clasifica cada arista con el mismo código que genera el
+[catálogo de transiciones](../../research/tritone-transitions/transitions.md).
+El navegador filtra las salidas locales y no necesita pedir cada paso al servidor.
+
 ## Buscar recorridos
 
 El laboratorio usa los 60 nodos heptatónicos del [atlas](../../research/white-substitutions/graph.md).

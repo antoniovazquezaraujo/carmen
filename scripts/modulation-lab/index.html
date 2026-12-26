@@ -22,18 +22,35 @@
     <button id="stop" type="button">■ Silencio <kbd>Esc</kbd></button>
   </div>
 </header>
+<nav aria-label="Modo de navegación">
+  <button id="planned" aria-pressed="true" disabled>Ruta planificada</button>
+  <button id="free" aria-pressed="false" disabled>Exploración libre</button>
+</nav>
 <main>
   <aside class="card">
-    <h2>Configurar ruta</h2>
+    <h2 id="configTitle">Configurar ruta</h2>
     <form id="config">
       <fieldset><legend>Origen</legend><div class="scale"><select id="from" aria-label="Familia de origen"></select><select id="fromKey" aria-label="Centro de origen"></select></div></fieldset>
-      <fieldset><legend>Destino</legend><div class="scale"><select id="to" aria-label="Familia de destino"></select><select id="toKey" aria-label="Centro de destino"></select></div></fieldset>
-      <label>Procedimiento<select id="mode">
+      <fieldset id="destination"><legend>Destino</legend><div class="scale"><select id="to" aria-label="Familia de destino"></select><select id="toKey" aria-label="Centro de destino"></select></div></fieldset>
+      <label id="procedure">Procedimiento<select id="mode">
         <option value="shortest">Sustituciones mínimas</option>
         <option value="exact">Número de pasos</option>
         <option value="direct">Cambio directo</option>
       </select></label>
       <label hidden id="length">Pasos sin repetir escalas<select id="steps"></select></label>
+      <label hidden id="operation">Tritonos<select id="effect">
+        <option value="">Cualquier operación</option>
+        <option value="add">Añadir uno</option>
+        <option value="remove">Eliminar uno</option>
+        <option value="replace">Reemplazar uno</option>
+        <option value="retain">Mantener las parejas</option>
+      </select></label>
+      <label hidden id="direction">Orientación de las parejas comunes<select id="order">
+        <option value="">Indiferente</option>
+        <option value="keep">Sin inversiones</option>
+        <option value="reverse">Invertir alguna</option>
+      </select></label>
+      <label hidden id="outgoing">Nota que sale<select id="out"></select></label>
       <label class="tick"><input id="semitone" type="checkbox">Solo semitonos</label>
       <hr>
       <h3>Conservar</h3>
@@ -41,10 +58,11 @@
         <label>Tritono<select id="pair"></select></label>
         <label>Tríada<select id="triad"></select></label>
       </div>
-      <label class="tick"><input type="checkbox" id="orientation" checked>Orientación del tritono</label>
+      <label class="tick"><input type="checkbox" id="orientation" checked>Orden del tritono elegido</label>
       <label class="tick"><input type="checkbox" id="fixed">Centro de la escala</label>
       <fieldset><legend>Notas fijas</legend><div id="pitches"></div></fieldset>
-      <button class="primary" type="submit">Buscar caminos <span>→</span></button>
+      <button id="clear" type="button" hidden>Limpiar filtros</button>
+      <button id="search" class="primary" type="submit">Buscar caminos <span>→</span></button>
       <p id="status" role="status">Cargando el catálogo…</p>
     </form>
     <section id="summary" hidden>
@@ -54,6 +72,31 @@
     </section>
   </aside>
   <div class="workspace">
+    <section class="card" id="explore" hidden>
+      <div class="bar">
+        <h2>Próximo paso</h2>
+        <a id="jump" href="#configTitle">Filtros</a>
+        <div class="transport">
+          <button id="prevChoice" aria-label="Salida anterior">↑</button>
+          <output id="choiceCount"></output>
+          <button id="nextChoice" aria-label="Salida siguiente">↓</button>
+          <button id="audition">▶ Escuchar</button>
+        </div>
+      </div>
+      <div class="compare">
+        <button class="frame" id="here" title="Tocar la escala actual"></button>
+        <div id="choices" aria-label="Destinos compatibles"></div>
+        <button class="frame" id="there" title="Probar el destino en el teclado"></button>
+      </div>
+      <div class="bar footer">
+        <div id="changes" aria-live="polite"></div>
+        <div class="transport">
+          <button id="undo">← Volver</button>
+          <button id="accept" class="primary">Aceptar →</button>
+        </div>
+      </div>
+      <div class="log"><span>Historial</span><output id="trail"></output><button id="restart" title="Borrar el historial y los filtros desde la escala confirmada">Reiniciar aquí</button></div>
+    </section>
     <section class="card" id="itinerary">
       <div class="bar">
         <h2>Recorrido</h2>
@@ -86,7 +129,7 @@
         </div>
       </div>
       <div id="keyboard"></div>
-      <div class="hints"><span><kbd>Shift</kbd> +1 octava</span><span>← → paso · ↑ ↓ ruta</span><span>El grado 0 es el centro.</span></div>
+      <div class="hints"><span><kbd>Shift</kbd> +1 octava</span><span id="hint">← → paso · ↑ ↓ ruta</span><span>El grado 0 es el centro.</span></div>
     </section>
     <section class="card" id="analysis">
       <div><h3>Última tecla</h3><div id="last"></div></div>

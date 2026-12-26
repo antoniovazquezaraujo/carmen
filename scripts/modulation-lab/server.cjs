@@ -3,7 +3,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { graph, search, paths, matches } = require('../research-graph.cjs');
 
+const { classify } = require('../research-transitions.cjs');
 const nodes = graph();
+const browserNodes = nodes.map(node => ({
+  ...node,
+  edges: node.edges.map(e => ({ ...e, transition: classify(node, nodes[e.to], e) }))
+}));
 
 function plan({ from, to, mode = 'shortest', keep, pair, triad, pitches = '', semitone, fixed }) {
   const origin = nodes[from];
@@ -40,6 +45,7 @@ function plan({ from, to, mode = 'shortest', keep, pair, triad, pitches = '', se
 const files = {
   '/': ['index.html', 'text/html'],
   '/lab.css': ['lab.css', 'text/css'],
+  '/explore.mjs': ['explore.mjs', 'text/javascript'],
   '/main.mjs': ['main.mjs', 'text/javascript'],
   '/instrument.mjs': ['instrument.mjs', 'text/javascript'],
   '/manrope.woff2': ['../../src/fonts/manrope-latin-wght-normal.woff2', 'font/woff2'],
@@ -54,7 +60,7 @@ function serve(request, response) {
   let url;
   try { url = new URL(request.url, 'http://localhost'); }
   catch { return send(400, 'text/plain', 'Bad URL'); }
-  if (url.pathname === '/nodes') return send(200, 'application/json', JSON.stringify(nodes));
+  if (url.pathname === '/nodes') return send(200, 'application/json', JSON.stringify(browserNodes));
   if (url.pathname === '/routes') {
     try {
       const result = plan(JSON.parse(url.searchParams.get('settings')));
@@ -77,4 +83,4 @@ if (require.main === module) {
     console.log('Carmen · Modulation lab · http://127.0.0.1:' + port + '/');
   });
 }
-module.exports = { plan, nodes, serve };
+module.exports = { plan, nodes, browserNodes, serve };

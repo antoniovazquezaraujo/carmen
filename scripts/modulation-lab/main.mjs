@@ -1,4 +1,5 @@
 import { names, note, spell, rows, degrees, chord, inspect, Keyboard, synthesizer } from './instrument.mjs';
+import { Explorer, effects, relax } from './explore.mjs';
 
 const $ = id => document.getElementById(id);
 const synth = synthesizer();
@@ -7,7 +8,7 @@ const pads = new Map();
 const tones = midi => midi.map(n => names[n % 12]).join('');
 const index = (family, key) => nodes.findIndex(n => n.family === family && n.key === key);
 const title = node => node.family + ' · ' + note(names[node.center]);
-const current = () => nodes[routes[route]?.[step]];
+const current = () => nodes[free ? explorer.active : routes[route]?.[step]];
 const showStatus = (text, error = false) => {
   $('status').classList.toggle('error', error);
   $('status').textContent = text;
@@ -21,6 +22,165 @@ let preview = null;
 let previous = null;
 let requestId = 0;
 
+let explorer = null;
+let free = false;
+let savedPlan;
+let savedStatus;
+const selectedPitches = () => [...$('pitches').querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.pitch).join('');
+
+function readFilters() {
+  return {
+    pair: $('pair').value, ordered: $('orientation').checked,
+    triad: $('triad').value, fixed: $('fixed').checked, pitches: selectedPitches(),
+    semitone: $('semitone').checked, effect: $('effect').value,
+    orientation: $('order').value, out: $('out').value
+  };
+}
+
+function fillOrigin(id, filters) {
+  $('from').value = nodes[id].family;
+  $('fromKey').value = nodes[id].key;
+  originOptions();
+  $('pair').value = filters.pair || '';
+  $('orientation').checked = filters.ordered ?? true;
+  $('triad').value = filters.triad || '';
+  $('fixed').checked = Boolean(filters.fixed);
+  $('semitone').checked = Boolean(filters.semitone);
+  $('effect').value = filters.effect || '';
+  $('order').value = filters.orientation || '';
+  $('out').value = filters.out || '';
+  for (const b of $('pitches').children) {
+    b.setAttribute('aria-pressed', Boolean(filters.pitches?.includes(b.dataset.pitch)));
+  }
+  controls();
+}
+
+function switchMode(open) {
+  if (free === open || !current()) return;
+  stopPreview();
+  requestId++;
+  if (open) {
+    savedPlan = { origin: index($('from').value, Number($('fromKey').value)), filters: readFilters() };
+    savedStatus = { text: $('status').textContent, error: $('status').classList.contains('error') };
+    explorer ??= new Explorer(nodes, routes[route][step]);
+  }
+  free = open;
+  document.body.classList.toggle('exploring', free);
+  $('planned').setAttribute('aria-pressed', !free);
+  $('free').setAttribute('aria-pressed', free);
+  for (const id of ['destination','procedure','search','itinerary']) $(id).hidden = free;
+  for (const id of ['operation','direction','outgoing','clear','explore']) $(id).hidden = !free;
+  $('configTitle').textContent = free ? 'Explorar salidas' : 'Configurar ruta';
+  if (free) {
+    const link = document.createElement('a');
+    link.href = '#explore';
+    link.className = 'caption';
+    link.textContent = 'Ver salidas ↑';
+    $('configTitle').append(link);
+  }
+  $('hint').textContent = free ? '↑ ↓ probar · → aceptar · ← volver' : '← → paso · ↑ ↓ ruta';
+  if (free) {
+    fillOrigin(explorer.origin, explorer.filters);
+    drawFree();
+  } else {
+    fillOrigin(savedPlan.origin, savedPlan.filters);
+    showStatus(savedStatus.text, savedStatus.error);
+    draw();
+  }
+}
+
+function navigate(action, offset) {
+  stopPreview();
+  if (action === 'choose') explorer.choose(offset);
+  if (action === 'here') explorer.testing = false;
+  if (action === 'accept' || action === 'back' || action === 'reset') {
+    if (action === 'accept') explorer.accept();
+    if (action === 'back') explorer.back();
+    if (action === 'reset') explorer.reset(explorer.origin);
+    fillOrigin(explorer.origin, explorer.filters);
+  }
+  drawFree();
+}
+
+const filterNames = {
+  effect: 'operación', orientation: 'orientación', out: 'nota que sale',
+  pair: 'tritono', ordered: 'orden del tritono elegido', triad: 'tríada',
+  pitches: 'notas fijas', semitone: 'solo semitonos', fixed: 'centro fijo'
+};
+
+function freeFrame(id, node, prev, next, active, caption) {
+  const button = $(id);
+  button.setAttribute('aria-current', active ? 'step' : 'false');
+  button.disabled = !node;
+  if (!node) { button.textContent = 'Sin destino'; return; }
+  button.innerHTML = '<span class="caption">' + caption + '</span><strong>' + title(node) +
+    '</strong>' + diagram(node, prev, next) + '<small>' + node.pairs.map(p => spell(p, '–')).join(' · ') + '</small>';
+}
+
+function drawFree() {
+  const { origin, choices, selected, testing, history, trail } = explorer;
+  const source = nodes[origin];
+  const target = selected && nodes[selected.to];
+  const position = choices.indexOf(selected);
+  $('choiceCount').textContent = 'Salida ' + (position + 1) + ' / ' + choices.length;
+  $('undo').disabled = !history.length && !testing;
+  $('prevChoice').disabled = $('nextChoice').disabled = !selected;
+  $('accept').disabled = $('audition').disabled = !selected;
+  $('restart').disabled = !history.length;
+  freeFrame('here', source, null, target, !testing, 'Actual');
+  freeFrame('there', target, source, null, testing, 'Destino');
+  $('choices').replaceChildren(...choices.map((edge, i) => {
+    const button = document.createElement('button');
+    const m = edge.transition;
+    button.setAttribute('aria-pressed', edge === selected);
+    button.innerHTML = '<strong>' + title(nodes[edge.to]) + '</strong><span>' +
+      note(edge.out) + ' → ' + note(edge.incoming) + '</span><span>' +
+      effects[m.effect] + (m.reversed.length ? ' + inv.' : '') + '</span>';
+    button.onclick = () => navigate('choose', i - position);
+    return button;
+  }));
+  if (selected) {
+    const m = selected.transition;
+    const changes = [['Mantiene',m.kept],['Invierte',m.reversed],['Elimina',m.removed],['Añade',m.added]]
+      .filter(([,pairs]) => pairs.length)
+      .map(([verb, pairs]) => verb + ' ' + pairs.map(pair => spell(pair,'–')).join(', '));
+    $('changes').innerHTML = changes.join(' · ') + '<small>Tríadas comunes · ' +
+      m.triads.map(t => spell(t, '')).join(' · ') + '</small>';
+    showStatus(testing ? 'Prueba en el teclado. Pulsa → para aceptar o Esc para cancelar.' : 'Elige una salida para probarla. Pulsa → para confirmarla.');
+  } else {
+    const hint = relax(source.edges, explorer.filters).map(k => filterNames[k]).join(' y ');
+    const empty = document.createElement('p');
+    empty.textContent = 'Sin salidas compatibles. Prueba a liberar estos filtros · ' + hint + '.';
+    $('choices').append(empty);
+    $('changes').textContent = 'Sigues en ' + title(source);
+    showStatus('No hay salidas con esta combinación.', true);
+  }
+  $('trail').textContent = trail.map(i => title(nodes[i])).join(' → ');
+  $('trail').scrollLeft = $('trail').scrollWidth;
+  showSummary(trail.map(i => nodes[i]));
+  drawKeyboard(current(), testing ? 'Prueba · ' : 'Actual · ');
+}
+
+function bindExplorer() {
+  $('planned').onclick = () => switchMode(false);
+  $('free').onclick = () => switchMode(true);
+  $('prevChoice').onclick = () => navigate('choose', -1);
+  $('nextChoice').onclick = () => navigate('choose', 1);
+  $('here').onclick = () => navigate('here');
+  $('there').onclick = () => navigate('choose', 0);
+  $('accept').onclick = () => navigate('accept');
+  $('undo').onclick = () => navigate('back');
+  $('restart').onclick = () => navigate('reset');
+  $('clear').onclick = () => {
+    fillOrigin(explorer.origin, {});
+    dirty();
+  };
+  $('audition').onclick = () => {
+    if (preview === null) navigate('choose', 0);
+    playRoute();
+  };
+}
+
 function options(id, entries, value) {
   $(id).replaceChildren(...entries.map(([key, text]) => new Option(text, key)));
   if (value !== undefined) $(id).value = String(value);
@@ -28,6 +188,7 @@ function options(id, entries, value) {
 
 function originOptions() {
   const source = nodes[index($('from').value, Number($('fromKey').value))];
+  options('out', [['', 'Cualquiera'], ...[...source.pitches].map(p => [p, note(p)])]);
   options('pair', [['', 'Libre'], ...source.pairs.map(p => [p, spell(p, '–')])]);
   options('triad', [['', 'Libre'], ...source.triads.map(t => [t, spell(t)])]);
   $('pitches').replaceChildren(...[...source.pitches].map(p => {
@@ -45,14 +206,20 @@ function originOptions() {
 }
 
 function controls() {
-  $('length').hidden = $('mode').value !== 'exact';
-  $('semitone').disabled = $('mode').value === 'direct';
+  $('length').hidden = free || $('mode').value !== 'exact';
+  $('semitone').disabled = !free && $('mode').value === 'direct';
   $('orientation').disabled = !$('pair').value;
 }
 
 function dirty() {
   requestId++;
   controls();
+  if (free) {
+    stopPreview();
+    explorer.filter(readFilters());
+    drawFree();
+    return;
+  }
   showStatus('Pulsa Buscar caminos para aplicar los cambios.');
 }
 
@@ -62,7 +229,7 @@ async function findRoutes() {
     from: index($('from').value, Number($('fromKey').value)),
     to: index($('to').value, Number($('toKey').value)),
     mode: $('mode').value === 'exact' ? $('steps').value : $('mode').value,
-    pitches: [...$('pitches').querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.pitch).join(''),
+    pitches: selectedPitches(),
     triad: $('triad').value, fixed: $('fixed').checked, semitone: $('semitone').checked,
     [$('orientation').checked ? 'keep' : 'pair']: $('pair').value
   };
@@ -77,6 +244,7 @@ async function findRoutes() {
     }
     silence();
     previous = null;
+    $('planned').disabled = $('free').disabled = false;
     routes = data.routes;
     route = step = 0;
     draw();
@@ -113,9 +281,7 @@ function diagram(node, prev, next) {
   return '<svg viewBox="0 0 100 156" aria-hidden="true">' + [...links, ...dots].join('') + '</svg>';
 }
 
-function draw() {
-  const path = routes[route].map(i => nodes[i]);
-  const node = path[step];
+function showSummary(path) {
   $('summary').hidden = false;
   const shared = field => [...path[0][field]].filter(p => path.every(n => n[field].includes(p)));
   const triads = shared('triads').map(t => spell(t, '')).join(' · ');
@@ -130,6 +296,12 @@ function draw() {
     flips += next.pairs.filter(p => path[i].pairs.includes([...p].reverse().join(''))).length;
   }
   $('travel').textContent = 'Centro · ' + travel + ' semitonos ↔ Inversiones · ' + flips;
+}
+
+function draw() {
+  const path = routes[route].map(i => nodes[i]);
+  const node = path[step];
+  showSummary(path);
   $('frames').replaceChildren(...path.map((n, i) => {
     const button = document.createElement('button');
     button.className = 'frame';
@@ -156,7 +328,11 @@ function draw() {
   $('up').disabled = $('down').disabled = routes.length < 2;
   $('back').disabled = step === 0;
   $('next').disabled = step === path.length - 1;
-  $('active').textContent = title(node) + '  /  KEY ' + node.key;
+  drawKeyboard(node);
+}
+
+function drawKeyboard(node, prefix = '') {
+  $('active').textContent = prefix + title(node) + '  /  KEY ' + node.key;
   for (const { element, column, size } of pads.values()) {
     const text = spell(tones(chord(node, column, size)));
     element.querySelector('span').textContent = text;
@@ -174,7 +350,7 @@ function reflect() {
     pad.element.classList.toggle('pressed', matching.some(g => g.held));
     pad.element.classList.toggle('latched', matching.some(g => !g.held));
   }
-  for (const dot of $('frames').querySelectorAll('[aria-current=step] [data-note]')) {
+  for (const dot of $(free ? 'explore' : 'frames').querySelectorAll('[aria-current=step] [data-note]')) {
     dot.classList.toggle('hit', lit.has(dot.dataset.note));
   }
   $('pedal').setAttribute('aria-pressed', keyboard.pedal);
@@ -204,6 +380,7 @@ function stopPreview() {
   clearTimeout(preview);
   preview = null;
   keyboard.release('preview', true);
+  $('audition').textContent = '▶ Escuchar';
   $('listen').textContent = '▶ Escuchar ruta';
   $('listen').setAttribute('aria-pressed', false);
 }
@@ -225,18 +402,25 @@ function go(newStep, newRoute = route) {
 function playRoute() {
   if (!current() || !unlock()) return;
   if (preview !== null) { stopPreview(); reflect(); return; }
-  silence();
-  $('listen').textContent = '■ Parar ruta';
-  $('listen').setAttribute('aria-pressed', true);
+  if (free) {
+    $('audition').textContent = '■ Parar';
+  } else {
+    silence();
+    $('listen').textContent = '■ Parar ruta';
+    $('listen').setAttribute('aria-pressed', true);
+  }
+  const length = free ? 1 : routes[route].length;
   // Play all seven pitches from low to high in the same chromatic window.
   let i = 0;
   let notes;
   function tick() {
     keyboard.release('preview', true);
-    if (i >= routes[route].length * 7) { stopPreview(); reflect(); return; }
+    if (i >= length * 7) { stopPreview(); reflect(); return; }
     if (i % 7 === 0) {
-      step = i / 7;
-      draw();
+      if (!free) {
+        step = i / 7;
+        draw();
+      }
       notes = [...current().pitches].map((p, index) => {
         const column = (index + 3) % 7;
         const midi = chord(current(), column, 1)[0];
@@ -303,11 +487,18 @@ function makeKeys() {
 }
 
 function bind() {
+  bindExplorer();
   $('config').onchange = e => {
-    if (['from','fromKey'].includes(e.target.id)) originOptions();
+    if (['from','fromKey'].includes(e.target.id)) {
+      if (free) {
+        explorer.reset(index($('from').value, Number($('fromKey').value)));
+        fillOrigin(explorer.origin, explorer.filters);
+      } else originOptions();
+    }
+    if (e.target.type === 'checkbox') e.target.blur();
     dirty();
   };
-  $('config').onsubmit = e => { e.preventDefault(); findRoutes(); };
+  $('config').onsubmit = e => { e.preventDefault(); if (!free) findRoutes(); };
   $('next').onclick = () => go(step + 1);
   $('back').onclick = () => go(step - 1);
   $('up').onclick = () => go(step, route - 1);
@@ -332,12 +523,19 @@ function bind() {
   });
   let spaceDown = false;
   window.addEventListener('keydown', e => {
-    if (e.code === 'Escape') { silence(); document.activeElement.blur(); return; }
+    if (e.code === 'Escape') {
+      silence();
+      if (free) navigate('here');
+      document.activeElement.blur();
+      return;
+    }
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches?.('input,select')) return;
     const key = e.code.startsWith('Key') ? e.code.slice(3) : '';
     const actions = {
-      ArrowRight: () => go(step + 1), ArrowLeft: () => go(step - 1),
-      ArrowDown: () => go(step, route + 1), ArrowUp: () => go(step, route - 1),
+      ArrowRight: () => free ? navigate('accept') : go(step + 1),
+      ArrowLeft: () => free ? navigate('back') : go(step - 1),
+      ArrowDown: () => free ? navigate('choose', 1) : go(step, route + 1),
+      ArrowUp: () => free ? navigate('choose', -1) : go(step, route - 1),
       Space: () => { spaceDown = !keyboard.pedal; keyboard.sustain(true); reflect(); }
     };
     if (e.code === 'Space' && e.target.matches?.('button')) return;

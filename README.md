@@ -132,6 +132,10 @@ Open <http://127.0.0.1:4401/> to play the 60 seven-note scales, filter
 routes and compare sustained pitches with sustained degrees. Use left/right
 for steps and up/down for alternative routes. See the [walkthrough in Spanish](docs/developer/laboratorio-modulacion.md).
 
+Choose **Exploración libre** to improvise without a fixed destination.
+Filter the next move by tritone effect or retained material. Preview with
+↑/↓, accept with → and backtrack with ←. Esc silences the preview.
+
 ## Compact view research
 
 See the [research catalogue](research/README.md) for study reports and reproduction steps.

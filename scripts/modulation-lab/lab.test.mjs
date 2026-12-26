@@ -102,7 +102,7 @@ test('local HTTP server exposes only the lab and validates route settings', asyn
   assert.equal((await get('/routes?settings=bad')).status, 400);
   const params = encodeURIComponent(JSON.stringify({ from, to }));
   assert.deepEqual(await (await get('/routes?settings=' + params)).json(), plan({ from, to }));
-  for (const file of ['','main.mjs','lab.css','instrument.mjs','manrope.woff2','fraunces.woff2']) {
+  for (const file of ['','main.mjs','explore.mjs','lab.css','instrument.mjs','manrope.woff2','fraunces.woff2']) {
     assert.equal((await get('/' + file)).status, 200);
   }
 });
