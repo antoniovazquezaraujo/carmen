@@ -1,0 +1,1468 @@
+{
+  "source": {
+    "family": "WHITE",
+    "center": 2,
+    "key": 0,
+    "notes": [
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      0
+    ],
+    "pairs": [
+      [
+        5,
+        11
+      ]
+    ],
+    "triads": [
+      {
+        "notes": [
+          2,
+          5,
+          9
+        ],
+        "steps": [
+          3,
+          4
+        ],
+        "distances": [
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      {
+        "notes": [
+          4,
+          7,
+          11
+        ],
+        "steps": [
+          3,
+          4
+        ],
+        "distances": [
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "notes": [
+          5,
+          9,
+          0
+        ],
+        "steps": [
+          4,
+          3
+        ],
+        "distances": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "notes": [
+          7,
+          11,
+          2
+        ],
+        "steps": [
+          4,
+          3
+        ],
+        "distances": [
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "notes": [
+          9,
+          0,
+          4
+        ],
+        "steps": [
+          3,
+          4
+        ],
+        "distances": [
+          [
+            6,
+            4
+          ]
+        ]
+      },
+      {
+        "notes": [
+          11,
+          2,
+          5
+        ],
+        "steps": [
+          3,
+          3
+        ],
+        "distances": [
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "notes": [
+          0,
+          4,
+          7
+        ],
+        "steps": [
+          4,
+          3
+        ],
+        "distances": [
+          [
+            5,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  "parentCount": 60,
+  "moves": [
+    {
+      "target": {
+        "family": "WHITE",
+        "center": 7,
+        "key": 5,
+        "notes": [
+          7,
+          9,
+          10,
+          0,
+          2,
+          4,
+          5
+        ],
+        "pairs": [
+          [
+            10,
+            4
+          ]
+        ],
+        "triads": [
+          {
+            "notes": [
+              7,
+              10,
+              2
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                1,
+                6
+              ]
+            ]
+          },
+          {
+            "notes": [
+              9,
+              0,
+              4
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                4,
+                2
+              ]
+            ]
+          },
+          {
+            "notes": [
+              10,
+              2,
+              5
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                0,
+                5
+              ]
+            ]
+          },
+          {
+            "notes": [
+              0,
+              4,
+              7
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "notes": [
+              2,
+              5,
+              9
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                6,
+                4
+              ]
+            ]
+          },
+          {
+            "notes": [
+              4,
+              7,
+              10
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "notes": [
+              5,
+              9,
+              0
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                5,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "out": 11,
+      "incoming": 10,
+      "orientation": "lost",
+      "added": [
+        [
+          10,
+          4
+        ]
+      ],
+      "mapping": [
+        4,
+        5,
+        6,
+        0,
+        1,
+        2,
+        3
+      ],
+      "localEvidence": [
+        [
+          10
+        ]
+      ],
+      "fullEvidence": [
+        [
+          10,
+          9,
+          0,
+          2,
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "target": {
+        "family": "WHITE",
+        "center": 9,
+        "key": 7,
+        "notes": [
+          9,
+          11,
+          0,
+          2,
+          4,
+          6,
+          7
+        ],
+        "pairs": [
+          [
+            0,
+            6
+          ]
+        ],
+        "triads": [
+          {
+            "notes": [
+              9,
+              0,
+              4
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                1,
+                6
+              ]
+            ]
+          },
+          {
+            "notes": [
+              11,
+              2,
+              6
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                4,
+                2
+              ]
+            ]
+          },
+          {
+            "notes": [
+              0,
+              4,
+              7
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                0,
+                5
+              ]
+            ]
+          },
+          {
+            "notes": [
+              2,
+              6,
+              9
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "notes": [
+              4,
+              7,
+              11
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                6,
+                4
+              ]
+            ]
+          },
+          {
+            "notes": [
+              6,
+              9,
+              0
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "notes": [
+              7,
+              11,
+              2
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                5,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "out": 5,
+      "incoming": 6,
+      "orientation": "lost",
+      "added": [
+        [
+          0,
+          6
+        ]
+      ],
+      "mapping": [
+        3,
+        4,
+        5,
+        6,
+        0,
+        1,
+        2
+      ],
+      "localEvidence": [
+        [
+          6
+        ]
+      ],
+      "fullEvidence": [
+        [
+          6,
+          11,
+          0,
+          2,
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "target": {
+        "family": "BLUE",
+        "center": 7,
+        "key": 5,
+        "notes": [
+          7,
+          9,
+          11,
+          0,
+          2,
+          3,
+          5
+        ],
+        "pairs": [
+          [
+            9,
+            3
+          ],
+          [
+            11,
+            5
+          ]
+        ],
+        "triads": [
+          {
+            "notes": [
+              7,
+              11,
+              2
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                4,
+                6
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "notes": [
+              9,
+              0,
+              3
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "notes": [
+              11,
+              2,
+              5
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                3,
+                5
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "notes": [
+              0,
+              3,
+              7
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                6,
+                1
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "notes": [
+              2,
+              5,
+              9
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                2,
+                4
+              ],
+              [
+                6,
+                1
+              ]
+            ]
+          },
+          {
+            "notes": [
+              3,
+              7,
+              11
+            ],
+            "steps": [
+              4,
+              4
+            ],
+            "distances": [
+              [
+                5,
+                0
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "notes": [
+              5,
+              9,
+              0
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "out": 4,
+      "incoming": 3,
+      "orientation": "reversed",
+      "added": [
+        [
+          9,
+          3
+        ]
+      ],
+      "mapping": [
+        4,
+        5,
+        6,
+        0,
+        1,
+        2,
+        3
+      ],
+      "localEvidence": [
+        [
+          3
+        ]
+      ],
+      "fullEvidence": [
+        [
+          3,
+          7,
+          9,
+          11,
+          5
+        ]
+      ]
+    },
+    {
+      "target": {
+        "family": "BLUE",
+        "center": 9,
+        "key": 7,
+        "notes": [
+          9,
+          11,
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "pairs": [
+          [
+            11,
+            5
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "triads": [
+          {
+            "notes": [
+              9,
+              1,
+              4
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                4,
+                6
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "notes": [
+              11,
+              2,
+              5
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "notes": [
+              1,
+              4,
+              7
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                3,
+                5
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "notes": [
+              2,
+              5,
+              9
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                6,
+                1
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "notes": [
+              4,
+              7,
+              11
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                2,
+                4
+              ],
+              [
+                6,
+                1
+              ]
+            ]
+          },
+          {
+            "notes": [
+              5,
+              9,
+              1
+            ],
+            "steps": [
+              4,
+              4
+            ],
+            "distances": [
+              [
+                5,
+                0
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "notes": [
+              7,
+              11,
+              2
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "out": 0,
+      "incoming": 1,
+      "orientation": "reversed",
+      "added": [
+        [
+          1,
+          7
+        ]
+      ],
+      "mapping": [
+        3,
+        4,
+        5,
+        6,
+        0,
+        1,
+        2
+      ],
+      "localEvidence": [
+        [
+          1
+        ]
+      ],
+      "fullEvidence": [
+        [
+          1,
+          9,
+          11,
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "target": {
+        "family": "GREEN",
+        "center": 2,
+        "key": 0,
+        "notes": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          11,
+          0
+        ],
+        "pairs": [
+          [
+            2,
+            8
+          ],
+          [
+            5,
+            11
+          ]
+        ],
+        "triads": [
+          {
+            "notes": [
+              2,
+              5,
+              9
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                0,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ]
+          },
+          {
+            "notes": [
+              4,
+              8,
+              11
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ]
+          },
+          {
+            "notes": [
+              5,
+              9,
+              0
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                6,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ]
+          },
+          {
+            "notes": [
+              8,
+              11,
+              2
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "notes": [
+              9,
+              0,
+              4
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                5,
+                3
+              ],
+              [
+                6,
+                4
+              ]
+            ]
+          },
+          {
+            "notes": [
+              11,
+              2,
+              5
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "notes": [
+              0,
+              4,
+              8
+            ],
+            "steps": [
+              4,
+              4
+            ],
+            "distances": [
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "out": 7,
+      "incoming": 8,
+      "orientation": "kept",
+      "added": [
+        [
+          2,
+          8
+        ]
+      ],
+      "mapping": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "localEvidence": [
+        [
+          8,
+          9
+        ]
+      ],
+      "fullEvidence": [
+        [
+          8,
+          2,
+          4,
+          5,
+          9,
+          0
+        ],
+        [
+          8,
+          2,
+          5,
+          9,
+          11,
+          0
+        ]
+      ]
+    },
+    {
+      "target": {
+        "family": "PINK",
+        "center": 2,
+        "key": 0,
+        "notes": [
+          2,
+          4,
+          5,
+          7,
+          8,
+          11,
+          0
+        ],
+        "pairs": [
+          [
+            2,
+            8
+          ],
+          [
+            5,
+            11
+          ]
+        ],
+        "triads": [
+          {
+            "notes": [
+              2,
+              5,
+              8
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                6
+              ]
+            ]
+          },
+          {
+            "notes": [
+              4,
+              7,
+              11
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                2
+              ]
+            ]
+          },
+          {
+            "notes": [
+              5,
+              8,
+              0
+            ],
+            "steps": [
+              3,
+              4
+            ],
+            "distances": [
+              [
+                6,
+                1
+              ],
+              [
+                0,
+                5
+              ]
+            ]
+          },
+          {
+            "notes": [
+              7,
+              11,
+              2
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "notes": [
+              8,
+              0,
+              4
+            ],
+            "steps": [
+              4,
+              4
+            ],
+            "distances": [
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                4
+              ]
+            ]
+          },
+          {
+            "notes": [
+              11,
+              2,
+              5
+            ],
+            "steps": [
+              3,
+              3
+            ],
+            "distances": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "notes": [
+              0,
+              4,
+              7
+            ],
+            "steps": [
+              4,
+              3
+            ],
+            "distances": [
+              [
+                4,
+                6
+              ],
+              [
+                5,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "out": 9,
+      "incoming": 8,
+      "orientation": "kept",
+      "added": [
+        [
+          2,
+          8
+        ]
+      ],
+      "mapping": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "localEvidence": [
+        [
+          8,
+          7
+        ]
+      ],
+      "fullEvidence": [
+        [
+          8,
+          2,
+          4,
+          5,
+          7,
+          11
+        ],
+        [
+          8,
+          2,
+          4,
+          7,
+          11,
+          0
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "destination": "GREEN D",
+      "stages": [
+        {
+          "pitches": [
+            2,
+            8,
+            5,
+            11
+          ],
+          "local": [
+            "GREEN D",
+            "PINK D"
+          ],
+          "full": [
+            "GREEN D",
+            "GREEN F",
+            "GREEN a",
+            "GREEN B",
+            "PINK D",
+            "PINK F",
+            "PINK a",
+            "PINK B"
+          ]
+        },
+        {
+          "pitches": [
+            2,
+            8,
+            5,
+            11,
+            9
+          ],
+          "local": [
+            "GREEN D"
+          ],
+          "full": [
+            "GREEN D",
+            "GREEN B",
+            "PINK B"
+          ]
+        },
+        {
+          "pitches": [
+            2,
+            8,
+            5,
+            11,
+            9,
+            0
+          ],
+          "local": [
+            "GREEN D"
+          ],
+          "full": [
+            "GREEN D"
+          ]
+        }
+      ]
+    },
+    {
+      "destination": "PINK D",
+      "stages": [
+        {
+          "pitches": [
+            2,
+            8,
+            5,
+            11
+          ],
+          "local": [
+            "GREEN D",
+            "PINK D"
+          ],
+          "full": [
+            "GREEN D",
+            "GREEN F",
+            "GREEN a",
+            "GREEN B",
+            "PINK D",
+            "PINK F",
+            "PINK a",
+            "PINK B"
+          ]
+        },
+        {
+          "pitches": [
+            2,
+            8,
+            5,
+            11,
+            7
+          ],
+          "local": [
+            "PINK D"
+          ],
+          "full": [
+            "GREEN F",
+            "PINK D",
+            "PINK F"
+          ]
+        },
+        {
+          "pitches": [
+            2,
+            8,
+            5,
+            11,
+            7,
+            4
+          ],
+          "local": [
+            "PINK D"
+          ],
+          "full": [
+            "PINK D"
+          ]
+        }
+      ]
+    }
+  ]
+}

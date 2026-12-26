@@ -1,0 +1,9439 @@
+{
+  "classes": [
+    {
+      "id": "0011",
+      "effect": "replace",
+      "inverse": "0011",
+      "count": 24,
+      "counts": {
+        "kept": 0,
+        "reversed": 0,
+        "removed": 1,
+        "added": 1
+      },
+      "families": [
+        "WHITE → WHITE"
+      ]
+    },
+    {
+      "id": "0101",
+      "effect": "add",
+      "inverse": "0110",
+      "count": 24,
+      "counts": {
+        "kept": 0,
+        "reversed": 1,
+        "removed": 0,
+        "added": 1
+      },
+      "families": [
+        "WHITE → BLUE"
+      ]
+    },
+    {
+      "id": "1001",
+      "effect": "add",
+      "inverse": "1010",
+      "count": 24,
+      "counts": {
+        "kept": 1,
+        "reversed": 0,
+        "removed": 0,
+        "added": 1
+      },
+      "families": [
+        "WHITE → GREEN",
+        "WHITE → PINK"
+      ]
+    },
+    {
+      "id": "0110",
+      "effect": "remove",
+      "inverse": "0101",
+      "count": 24,
+      "counts": {
+        "kept": 0,
+        "reversed": 1,
+        "removed": 1,
+        "added": 0
+      },
+      "families": [
+        "BLUE → WHITE"
+      ]
+    },
+    {
+      "id": "0111",
+      "effect": "replace",
+      "inverse": "0111",
+      "count": 24,
+      "counts": {
+        "kept": 0,
+        "reversed": 1,
+        "removed": 1,
+        "added": 1
+      },
+      "families": [
+        "BLUE → GREEN",
+        "GREEN → BLUE"
+      ]
+    },
+    {
+      "id": "1011",
+      "effect": "replace",
+      "inverse": "1011",
+      "count": 72,
+      "counts": {
+        "kept": 1,
+        "reversed": 0,
+        "removed": 1,
+        "added": 1
+      },
+      "families": [
+        "BLUE → PINK",
+        "RED → GREEN",
+        "RED → PINK",
+        "GREEN → RED",
+        "PINK → BLUE",
+        "PINK → RED"
+      ]
+    },
+    {
+      "id": "1010",
+      "effect": "remove",
+      "inverse": "1001",
+      "count": 24,
+      "counts": {
+        "kept": 1,
+        "reversed": 0,
+        "removed": 1,
+        "added": 0
+      },
+      "families": [
+        "GREEN → WHITE",
+        "PINK → WHITE"
+      ]
+    },
+    {
+      "id": "2000",
+      "effect": "retain",
+      "inverse": "2000",
+      "count": 24,
+      "counts": {
+        "kept": 2,
+        "reversed": 0,
+        "removed": 0,
+        "added": 0
+      },
+      "families": [
+        "GREEN → PINK",
+        "PINK → GREEN"
+      ]
+    },
+    {
+      "id": "1100",
+      "effect": "retain",
+      "inverse": "1100",
+      "count": 24,
+      "counts": {
+        "kept": 1,
+        "reversed": 1,
+        "removed": 0,
+        "added": 0
+      },
+      "families": [
+        "GREEN → PINK",
+        "PINK → GREEN"
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "from": "WHITE C",
+      "to": "WHITE F",
+      "fromKey": 10,
+      "toKey": 3,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "eA"
+      ],
+      "after": [
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "CeG",
+        "eGb",
+        "GbD",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE C",
+      "to": "WHITE G",
+      "fromKey": 10,
+      "toKey": 5,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "eA"
+      ],
+      "after": [
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "DFA",
+        "FAC",
+        "GbD",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE C",
+      "to": "BLUE F",
+      "fromKey": 10,
+      "toKey": 3,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "eA"
+      ],
+      "after": [
+        "Gd",
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [],
+      "added": [
+        "Gd"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "CeG",
+        "eGb",
+        "FAC",
+        "ACe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE C",
+      "to": "BLUE G",
+      "fromKey": 10,
+      "toKey": 5,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "eA"
+      ],
+      "after": [
+        "Ae",
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [],
+      "added": [
+        "BF"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "CeG",
+        "DFA",
+        "FAC",
+        "ACe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE C",
+      "to": "GREEN C",
+      "fromKey": 10,
+      "toKey": 10,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "eA"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Cg"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "CeG",
+        "eGb",
+        "GbD",
+        "ACe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE C",
+      "to": "PINK C",
+      "fromKey": 10,
+      "toKey": 10,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "eA"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Cg"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "DFA",
+        "FAC",
+        "ACe",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE d",
+      "to": "WHITE g",
+      "fromKey": 11,
+      "toKey": 4,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "Eb"
+      ],
+      "after": [
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "dEa",
+        "EaB",
+        "aBe",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE d",
+      "to": "WHITE a",
+      "fromKey": 11,
+      "toKey": 6,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "Eb"
+      ],
+      "after": [
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "egb",
+        "gbd",
+        "aBe",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE d",
+      "to": "BLUE g",
+      "fromKey": 11,
+      "toKey": 4,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "Eb"
+      ],
+      "after": [
+        "aD",
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [],
+      "added": [
+        "aD"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "dEa",
+        "EaB",
+        "gbd",
+        "bdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE d",
+      "to": "BLUE a",
+      "fromKey": 11,
+      "toKey": 6,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "Eb"
+      ],
+      "after": [
+        "bE",
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [],
+      "added": [
+        "Cg"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "dEa",
+        "egb",
+        "gbd",
+        "bdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE d",
+      "to": "GREEN d",
+      "fromKey": 11,
+      "toKey": 11,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "Eb"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "dG"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "dEa",
+        "EaB",
+        "aBe",
+        "bdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE d",
+      "to": "PINK d",
+      "fromKey": 11,
+      "toKey": 11,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "Eb"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "dG"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "egb",
+        "gbd",
+        "bdE",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE D",
+      "to": "WHITE G",
+      "fromKey": 0,
+      "toKey": 5,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "FB"
+      ],
+      "after": [
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "DFA",
+        "FAC",
+        "ACE",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE D",
+      "to": "WHITE A",
+      "fromKey": 0,
+      "toKey": 7,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "FB"
+      ],
+      "after": [
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "EGB",
+        "GBD",
+        "ACE",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE D",
+      "to": "BLUE G",
+      "fromKey": 0,
+      "toKey": 5,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "FB"
+      ],
+      "after": [
+        "Ae",
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [],
+      "added": [
+        "Ae"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "DFA",
+        "FAC",
+        "GBD",
+        "BDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE D",
+      "to": "BLUE A",
+      "fromKey": 0,
+      "toKey": 7,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "FB"
+      ],
+      "after": [
+        "BF",
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [],
+      "added": [
+        "dG"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "DFA",
+        "EGB",
+        "GBD",
+        "BDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE D",
+      "to": "GREEN D",
+      "fromKey": 0,
+      "toKey": 0,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "FB"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Da"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "DFA",
+        "FAC",
+        "ACE",
+        "BDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE D",
+      "to": "PINK D",
+      "fromKey": 0,
+      "toKey": 0,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "FB"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Da"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "EGB",
+        "GBD",
+        "BDF",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE e",
+      "to": "WHITE a",
+      "fromKey": 1,
+      "toKey": 6,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "gC"
+      ],
+      "after": [
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "egb",
+        "gbd",
+        "bdF",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE e",
+      "to": "WHITE b",
+      "fromKey": 1,
+      "toKey": 8,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "gC"
+      ],
+      "after": [
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "FaC",
+        "aCe",
+        "bdF",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE e",
+      "to": "BLUE a",
+      "fromKey": 1,
+      "toKey": 6,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "gC"
+      ],
+      "after": [
+        "bE",
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [],
+      "added": [
+        "bE"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "egb",
+        "gbd",
+        "aCe",
+        "Ceg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE e",
+      "to": "BLUE b",
+      "fromKey": 1,
+      "toKey": 8,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "gC"
+      ],
+      "after": [
+        "Cg",
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [],
+      "added": [
+        "Da"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "egb",
+        "FaC",
+        "aCe",
+        "Ceg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE e",
+      "to": "GREEN e",
+      "fromKey": 1,
+      "toKey": 1,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "gC"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "eA"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "egb",
+        "gbd",
+        "bdF",
+        "Ceg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE e",
+      "to": "PINK e",
+      "fromKey": 1,
+      "toKey": 1,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "gC"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "eA"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "FaC",
+        "aCe",
+        "Ceg",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE E",
+      "to": "WHITE A",
+      "fromKey": 2,
+      "toKey": 7,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "Gd"
+      ],
+      "after": [
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "EGB",
+        "GBD",
+        "BDg",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE E",
+      "to": "WHITE B",
+      "fromKey": 2,
+      "toKey": 9,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "Gd"
+      ],
+      "after": [
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "gAd",
+        "AdE",
+        "BDg",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE E",
+      "to": "BLUE A",
+      "fromKey": 2,
+      "toKey": 7,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "Gd"
+      ],
+      "after": [
+        "BF",
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [],
+      "added": [
+        "BF"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "EGB",
+        "GBD",
+        "AdE",
+        "dEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE E",
+      "to": "BLUE B",
+      "fromKey": 2,
+      "toKey": 9,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "Gd"
+      ],
+      "after": [
+        "dG",
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [],
+      "added": [
+        "eA"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "EGB",
+        "gAd",
+        "AdE",
+        "dEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE E",
+      "to": "GREEN E",
+      "fromKey": 2,
+      "toKey": 2,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "Gd"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Eb"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "EGB",
+        "GBD",
+        "BDg",
+        "dEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE E",
+      "to": "PINK E",
+      "fromKey": 2,
+      "toKey": 2,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "Gd"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Eb"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "gAd",
+        "AdE",
+        "dEG",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE F",
+      "to": "WHITE C",
+      "fromKey": 3,
+      "toKey": 10,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "aD"
+      ],
+      "after": [
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "GbD",
+        "bDF",
+        "CeG",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE F",
+      "to": "WHITE b",
+      "fromKey": 3,
+      "toKey": 8,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "aD"
+      ],
+      "after": [
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "FaC",
+        "aCe",
+        "CeG",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE F",
+      "to": "BLUE C",
+      "fromKey": 3,
+      "toKey": 10,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "aD"
+      ],
+      "after": [
+        "Da",
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [],
+      "added": [
+        "Eb"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "FaC",
+        "GbD",
+        "bDF",
+        "DFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE F",
+      "to": "BLUE b",
+      "fromKey": 3,
+      "toKey": 8,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "aD"
+      ],
+      "after": [
+        "Cg",
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [],
+      "added": [
+        "Cg"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "FaC",
+        "aCe",
+        "bDF",
+        "DFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE F",
+      "to": "GREEN F",
+      "fromKey": 3,
+      "toKey": 3,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "aD"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "FB"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "FaC",
+        "aCe",
+        "CeG",
+        "DFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE F",
+      "to": "PINK F",
+      "fromKey": 3,
+      "toKey": 3,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "aD"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "FB"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "GbD",
+        "bDF",
+        "DFa",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE g",
+      "to": "WHITE d",
+      "fromKey": 4,
+      "toKey": 11,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "Ae"
+      ],
+      "after": [
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "aBe",
+        "Beg",
+        "dEa",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE g",
+      "to": "WHITE B",
+      "fromKey": 4,
+      "toKey": 9,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "Ae"
+      ],
+      "after": [
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "gAd",
+        "AdE",
+        "dEa",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE g",
+      "to": "BLUE d",
+      "fromKey": 4,
+      "toKey": 11,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "Ae"
+      ],
+      "after": [
+        "eA",
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [],
+      "added": [
+        "FB"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "gAd",
+        "aBe",
+        "Beg",
+        "egA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE g",
+      "to": "BLUE B",
+      "fromKey": 4,
+      "toKey": 9,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "Ae"
+      ],
+      "after": [
+        "dG",
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [],
+      "added": [
+        "dG"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "gAd",
+        "AdE",
+        "Beg",
+        "egA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE g",
+      "to": "GREEN g",
+      "fromKey": 4,
+      "toKey": 4,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "Ae"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "gC"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "gAd",
+        "AdE",
+        "dEa",
+        "egA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE g",
+      "to": "PINK g",
+      "fromKey": 4,
+      "toKey": 4,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "Ae"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "gC"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "aBe",
+        "Beg",
+        "egA",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE G",
+      "to": "WHITE C",
+      "fromKey": 5,
+      "toKey": 10,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "bE"
+      ],
+      "after": [
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "GbD",
+        "bDF",
+        "DFA",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE G",
+      "to": "WHITE D",
+      "fromKey": 5,
+      "toKey": 0,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "bE"
+      ],
+      "after": [
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "ACE",
+        "CEG",
+        "DFA",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE G",
+      "to": "BLUE C",
+      "fromKey": 5,
+      "toKey": 10,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "bE"
+      ],
+      "after": [
+        "Da",
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [],
+      "added": [
+        "Da"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "GbD",
+        "bDF",
+        "CEG",
+        "EGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE G",
+      "to": "BLUE D",
+      "fromKey": 5,
+      "toKey": 0,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "bE"
+      ],
+      "after": [
+        "Eb",
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [],
+      "added": [
+        "gC"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "GbD",
+        "ACE",
+        "CEG",
+        "EGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE G",
+      "to": "GREEN G",
+      "fromKey": 5,
+      "toKey": 5,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "bE"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Gd"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "GbD",
+        "bDF",
+        "DFA",
+        "EGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE G",
+      "to": "PINK G",
+      "fromKey": 5,
+      "toKey": 5,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "bE"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Gd"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "ACE",
+        "CEG",
+        "EGb",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE a",
+      "to": "WHITE d",
+      "fromKey": 6,
+      "toKey": 11,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "BF"
+      ],
+      "after": [
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "aBe",
+        "Beg",
+        "egb",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE a",
+      "to": "WHITE e",
+      "fromKey": 6,
+      "toKey": 1,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "BF"
+      ],
+      "after": [
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "bdF",
+        "dFa",
+        "egb",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE a",
+      "to": "BLUE d",
+      "fromKey": 6,
+      "toKey": 11,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "BF"
+      ],
+      "after": [
+        "eA",
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [],
+      "added": [
+        "eA"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "aBe",
+        "Beg",
+        "dFa",
+        "FaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE a",
+      "to": "BLUE e",
+      "fromKey": 6,
+      "toKey": 1,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "BF"
+      ],
+      "after": [
+        "FB",
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [],
+      "added": [
+        "Gd"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "aBe",
+        "bdF",
+        "dFa",
+        "FaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE a",
+      "to": "GREEN a",
+      "fromKey": 6,
+      "toKey": 6,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "BF"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "aD"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "aBe",
+        "Beg",
+        "egb",
+        "FaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE a",
+      "to": "PINK a",
+      "fromKey": 6,
+      "toKey": 6,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "BF"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "aD"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "bdF",
+        "dFa",
+        "FaB",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE A",
+      "to": "WHITE D",
+      "fromKey": 7,
+      "toKey": 0,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "Cg"
+      ],
+      "after": [
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "ACE",
+        "CEG",
+        "EGB",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE A",
+      "to": "WHITE E",
+      "fromKey": 7,
+      "toKey": 2,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "Cg"
+      ],
+      "after": [
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "BDg",
+        "DgA",
+        "EGB",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE A",
+      "to": "BLUE D",
+      "fromKey": 7,
+      "toKey": 0,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "Cg"
+      ],
+      "after": [
+        "Eb",
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [],
+      "added": [
+        "Eb"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "ACE",
+        "CEG",
+        "DgA",
+        "gAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE A",
+      "to": "BLUE E",
+      "fromKey": 7,
+      "toKey": 2,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "Cg"
+      ],
+      "after": [
+        "gC",
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [],
+      "added": [
+        "aD"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "ACE",
+        "BDg",
+        "DgA",
+        "gAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE A",
+      "to": "GREEN A",
+      "fromKey": 7,
+      "toKey": 7,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "Cg"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Ae"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "ACE",
+        "CEG",
+        "EGB",
+        "gAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE A",
+      "to": "PINK A",
+      "fromKey": 7,
+      "toKey": 7,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "Cg"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "Ae"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "BDg",
+        "DgA",
+        "gAC",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE b",
+      "to": "WHITE e",
+      "fromKey": 8,
+      "toKey": 1,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "dG"
+      ],
+      "after": [
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "bdF",
+        "dFa",
+        "FaC",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE b",
+      "to": "WHITE F",
+      "fromKey": 8,
+      "toKey": 3,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "dG"
+      ],
+      "after": [
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "CeG",
+        "eGb",
+        "FaC",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE b",
+      "to": "BLUE e",
+      "fromKey": 8,
+      "toKey": 1,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "dG"
+      ],
+      "after": [
+        "FB",
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [],
+      "added": [
+        "FB"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "bdF",
+        "dFa",
+        "eGb",
+        "Gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE b",
+      "to": "BLUE F",
+      "fromKey": 8,
+      "toKey": 3,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "dG"
+      ],
+      "after": [
+        "Gd",
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [],
+      "added": [
+        "Ae"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "bdF",
+        "CeG",
+        "eGb",
+        "Gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE b",
+      "to": "GREEN b",
+      "fromKey": 8,
+      "toKey": 8,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "dG"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "bE"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "bdF",
+        "dFa",
+        "FaC",
+        "Gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE b",
+      "to": "PINK b",
+      "fromKey": 8,
+      "toKey": 8,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "dG"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "bE"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "CeG",
+        "eGb",
+        "Gbd",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE B",
+      "to": "WHITE E",
+      "fromKey": 9,
+      "toKey": 2,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "Da"
+      ],
+      "after": [
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "BDg",
+        "DgA",
+        "gAd",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE B",
+      "to": "WHITE g",
+      "fromKey": 9,
+      "toKey": 4,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "Da"
+      ],
+      "after": [
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "0011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "dEa",
+        "EaB",
+        "gAd",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE B",
+      "to": "BLUE E",
+      "fromKey": 9,
+      "toKey": 2,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "Da"
+      ],
+      "after": [
+        "gC",
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [],
+      "added": [
+        "gC"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "BDg",
+        "DgA",
+        "EaB",
+        "aBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE B",
+      "to": "BLUE g",
+      "fromKey": 9,
+      "toKey": 4,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "Da"
+      ],
+      "after": [
+        "aD",
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [],
+      "added": [
+        "bE"
+      ],
+      "id": "0101",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "BDg",
+        "dEa",
+        "EaB",
+        "aBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE B",
+      "to": "GREEN B",
+      "fromKey": 9,
+      "toKey": 9,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "Da"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "BF"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "BDg",
+        "DgA",
+        "gAd",
+        "aBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "WHITE B",
+      "to": "PINK B",
+      "fromKey": 9,
+      "toKey": 9,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "Da"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [
+        "BF"
+      ],
+      "id": "1001",
+      "effect": "add",
+      "translation": null,
+      "triads": [
+        "dEa",
+        "EaB",
+        "aBD",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE C",
+      "to": "WHITE F",
+      "fromKey": 10,
+      "toKey": 3,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "Da",
+        "Eb"
+      ],
+      "after": [
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [
+        "Eb"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "DFa",
+        "FaC",
+        "GbD",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE C",
+      "to": "WHITE G",
+      "fromKey": 10,
+      "toKey": 5,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "Da",
+        "Eb"
+      ],
+      "after": [
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [
+        "Da"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "CEG",
+        "EGb",
+        "GbD",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE C",
+      "to": "GREEN b",
+      "fromKey": 10,
+      "toKey": 8,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "Da",
+        "Eb"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "CEG",
+        "EGb",
+        "FaC",
+        "aCE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE C",
+      "to": "PINK D",
+      "fromKey": 10,
+      "toKey": 0,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "Da",
+        "Eb"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "CEG",
+        "DFa",
+        "FaC",
+        "aCE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE d",
+      "to": "WHITE g",
+      "fromKey": 11,
+      "toKey": 4,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "eA",
+        "FB"
+      ],
+      "after": [
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [
+        "FB"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "egA",
+        "gAd",
+        "aBe",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE d",
+      "to": "WHITE a",
+      "fromKey": 11,
+      "toKey": 6,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "eA",
+        "FB"
+      ],
+      "after": [
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [
+        "eA"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "dFa",
+        "FaB",
+        "aBe",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE d",
+      "to": "GREEN B",
+      "fromKey": 11,
+      "toKey": 9,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "eA",
+        "FB"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "dFa",
+        "FaB",
+        "gAd",
+        "AdF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE d",
+      "to": "PINK e",
+      "fromKey": 11,
+      "toKey": 1,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "eA",
+        "FB"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "dFa",
+        "egA",
+        "gAd",
+        "AdF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE D",
+      "to": "WHITE G",
+      "fromKey": 0,
+      "toKey": 5,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "Eb",
+        "gC"
+      ],
+      "after": [
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [
+        "gC"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "EGb",
+        "GbD",
+        "ACE",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE D",
+      "to": "WHITE A",
+      "fromKey": 0,
+      "toKey": 7,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "Eb",
+        "gC"
+      ],
+      "after": [
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [
+        "Eb"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "DgA",
+        "gAC",
+        "ACE",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE D",
+      "to": "GREEN C",
+      "fromKey": 0,
+      "toKey": 10,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "Eb",
+        "gC"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "DgA",
+        "gAC",
+        "GbD",
+        "bDg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE D",
+      "to": "PINK E",
+      "fromKey": 0,
+      "toKey": 2,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "Eb",
+        "gC"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "DgA",
+        "EGb",
+        "GbD",
+        "bDg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE e",
+      "to": "WHITE a",
+      "fromKey": 1,
+      "toKey": 6,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "FB",
+        "Gd"
+      ],
+      "after": [
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [
+        "Gd"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "FaB",
+        "aBe",
+        "bdF",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE e",
+      "to": "WHITE b",
+      "fromKey": 1,
+      "toKey": 8,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "FB",
+        "Gd"
+      ],
+      "after": [
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [
+        "FB"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "eGb",
+        "Gbd",
+        "bdF",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE e",
+      "to": "GREEN d",
+      "fromKey": 1,
+      "toKey": 11,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "FB",
+        "Gd"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "eGb",
+        "Gbd",
+        "aBe",
+        "BeG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE e",
+      "to": "PINK F",
+      "fromKey": 1,
+      "toKey": 3,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "FB",
+        "Gd"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "eGb",
+        "FaB",
+        "aBe",
+        "BeG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE E",
+      "to": "WHITE A",
+      "fromKey": 2,
+      "toKey": 7,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "gC",
+        "aD"
+      ],
+      "after": [
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [
+        "aD"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "gAC",
+        "ACE",
+        "BDg",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE E",
+      "to": "WHITE B",
+      "fromKey": 2,
+      "toKey": 9,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "gC",
+        "aD"
+      ],
+      "after": [
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [
+        "gC"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "EaB",
+        "aBD",
+        "BDg",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE E",
+      "to": "GREEN D",
+      "fromKey": 2,
+      "toKey": 0,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "gC",
+        "aD"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "EaB",
+        "aBD",
+        "ACE",
+        "CEa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE E",
+      "to": "PINK g",
+      "fromKey": 2,
+      "toKey": 4,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "gC",
+        "aD"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "EaB",
+        "gAC",
+        "ACE",
+        "CEa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE F",
+      "to": "WHITE C",
+      "fromKey": 3,
+      "toKey": 10,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "Gd",
+        "Ae"
+      ],
+      "after": [
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [
+        "Gd"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "FAC",
+        "ACe",
+        "CeG",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE F",
+      "to": "WHITE b",
+      "fromKey": 3,
+      "toKey": 8,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "Gd",
+        "Ae"
+      ],
+      "after": [
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [
+        "Ae"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "Gbd",
+        "bdF",
+        "CeG",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE F",
+      "to": "GREEN e",
+      "fromKey": 3,
+      "toKey": 1,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "Gd",
+        "Ae"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "FAC",
+        "ACe",
+        "bdF",
+        "dFA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE F",
+      "to": "PINK G",
+      "fromKey": 3,
+      "toKey": 5,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "Gd",
+        "Ae"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "FAC",
+        "Gbd",
+        "bdF",
+        "dFA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE g",
+      "to": "WHITE d",
+      "fromKey": 4,
+      "toKey": 11,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "aD",
+        "bE"
+      ],
+      "after": [
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [
+        "aD"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "gbd",
+        "bdE",
+        "dEa",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE g",
+      "to": "WHITE B",
+      "fromKey": 4,
+      "toKey": 9,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "aD",
+        "bE"
+      ],
+      "after": [
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [
+        "bE"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "aBD",
+        "BDg",
+        "dEa",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE g",
+      "to": "GREEN E",
+      "fromKey": 4,
+      "toKey": 2,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "aD",
+        "bE"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "gbd",
+        "bdE",
+        "BDg",
+        "Dgb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE g",
+      "to": "PINK a",
+      "fromKey": 4,
+      "toKey": 6,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "aD",
+        "bE"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "gbd",
+        "aBD",
+        "BDg",
+        "Dgb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE G",
+      "to": "WHITE C",
+      "fromKey": 5,
+      "toKey": 10,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "Ae",
+        "BF"
+      ],
+      "after": [
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [
+        "BF"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "ACe",
+        "CeG",
+        "DFA",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE G",
+      "to": "WHITE D",
+      "fromKey": 5,
+      "toKey": 0,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "Ae",
+        "BF"
+      ],
+      "after": [
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [
+        "Ae"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "GBD",
+        "BDF",
+        "DFA",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE G",
+      "to": "GREEN F",
+      "fromKey": 5,
+      "toKey": 3,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "Ae",
+        "BF"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "GBD",
+        "BDF",
+        "CeG",
+        "eGB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE G",
+      "to": "PINK A",
+      "fromKey": 5,
+      "toKey": 7,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "Ae",
+        "BF"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "GBD",
+        "ACe",
+        "CeG",
+        "eGB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE a",
+      "to": "WHITE d",
+      "fromKey": 6,
+      "toKey": 11,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "bE",
+        "Cg"
+      ],
+      "after": [
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [
+        "Cg"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "bdE",
+        "dEa",
+        "egb",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE a",
+      "to": "WHITE e",
+      "fromKey": 6,
+      "toKey": 1,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "bE",
+        "Cg"
+      ],
+      "after": [
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [
+        "bE"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "aCe",
+        "Ceg",
+        "egb",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE a",
+      "to": "GREEN g",
+      "fromKey": 6,
+      "toKey": 4,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "bE",
+        "Cg"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "aCe",
+        "Ceg",
+        "dEa",
+        "EaC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE a",
+      "to": "PINK b",
+      "fromKey": 6,
+      "toKey": 8,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "bE",
+        "Cg"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "aCe",
+        "bdE",
+        "dEa",
+        "EaC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE A",
+      "to": "WHITE D",
+      "fromKey": 7,
+      "toKey": 0,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "BF",
+        "dG"
+      ],
+      "after": [
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [
+        "dG"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "BDF",
+        "DFA",
+        "EGB",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE A",
+      "to": "WHITE E",
+      "fromKey": 7,
+      "toKey": 2,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "BF",
+        "dG"
+      ],
+      "after": [
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [
+        "BF"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "AdE",
+        "dEG",
+        "EGB",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE A",
+      "to": "GREEN G",
+      "fromKey": 7,
+      "toKey": 5,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "BF",
+        "dG"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "AdE",
+        "dEG",
+        "DFA",
+        "FAd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE A",
+      "to": "PINK B",
+      "fromKey": 7,
+      "toKey": 9,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "BF",
+        "dG"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "AdE",
+        "BDF",
+        "DFA",
+        "FAd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE b",
+      "to": "WHITE e",
+      "fromKey": 8,
+      "toKey": 1,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "Cg",
+        "Da"
+      ],
+      "after": [
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [
+        "Da"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "Ceg",
+        "egb",
+        "FaC",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE b",
+      "to": "WHITE F",
+      "fromKey": 8,
+      "toKey": 3,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "Cg",
+        "Da"
+      ],
+      "after": [
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [
+        "Cg"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "bDF",
+        "DFa",
+        "FaC",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE b",
+      "to": "GREEN a",
+      "fromKey": 8,
+      "toKey": 6,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "Cg",
+        "Da"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "bDF",
+        "DFa",
+        "egb",
+        "gbD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE b",
+      "to": "PINK C",
+      "fromKey": 8,
+      "toKey": 10,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "Cg",
+        "Da"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "bDF",
+        "Ceg",
+        "egb",
+        "gbD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE B",
+      "to": "WHITE E",
+      "fromKey": 9,
+      "toKey": 2,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "dG",
+        "eA"
+      ],
+      "after": [
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [
+        "eA"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "dEG",
+        "EGB",
+        "gAd",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE B",
+      "to": "WHITE g",
+      "fromKey": 9,
+      "toKey": 4,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "dG",
+        "eA"
+      ],
+      "after": [
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [
+        "dG"
+      ],
+      "added": [],
+      "id": "0110",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "Beg",
+        "egA",
+        "gAd",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE B",
+      "to": "GREEN A",
+      "fromKey": 9,
+      "toKey": 7,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "dG",
+        "eA"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "Beg",
+        "egA",
+        "EGB",
+        "GBe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "BLUE B",
+      "to": "PINK d",
+      "fromKey": 9,
+      "toKey": 11,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "dG",
+        "eA"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "Beg",
+        "dEG",
+        "EGB",
+        "GBe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED C",
+      "to": "GREEN b",
+      "fromKey": 10,
+      "toKey": 8,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "dG",
+        "FB"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "CEG",
+        "dFa",
+        "FaC",
+        "aCE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED C",
+      "to": "PINK D",
+      "fromKey": 10,
+      "toKey": 0,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "dG",
+        "FB"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "CEG",
+        "EGB",
+        "FaC",
+        "aCE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED d",
+      "to": "GREEN B",
+      "fromKey": 11,
+      "toKey": 9,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "Da",
+        "gC"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "dFa",
+        "DgA",
+        "gAd",
+        "AdF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED d",
+      "to": "PINK e",
+      "fromKey": 11,
+      "toKey": 1,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "Da",
+        "gC"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "dFa",
+        "FaC",
+        "gAd",
+        "AdF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED D",
+      "to": "GREEN C",
+      "fromKey": 0,
+      "toKey": 10,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "eA",
+        "Gd"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "DgA",
+        "eGb",
+        "GbD",
+        "bDg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED D",
+      "to": "PINK E",
+      "fromKey": 0,
+      "toKey": 2,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "eA",
+        "Gd"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "DgA",
+        "gAd",
+        "GbD",
+        "bDg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED e",
+      "to": "GREEN d",
+      "fromKey": 1,
+      "toKey": 11,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "Eb",
+        "aD"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "eGb",
+        "EaB",
+        "aBe",
+        "BeG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED e",
+      "to": "PINK F",
+      "fromKey": 1,
+      "toKey": 3,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "Eb",
+        "aD"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "eGb",
+        "GbD",
+        "aBe",
+        "BeG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED E",
+      "to": "GREEN D",
+      "fromKey": 2,
+      "toKey": 0,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "FB",
+        "Ae"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "EaB",
+        "FAC",
+        "ACE",
+        "CEa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED E",
+      "to": "PINK g",
+      "fromKey": 2,
+      "toKey": 4,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "FB",
+        "Ae"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "EaB",
+        "aBe",
+        "ACE",
+        "CEa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED F",
+      "to": "GREEN e",
+      "fromKey": 3,
+      "toKey": 1,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "gC",
+        "bE"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "FAC",
+        "gbd",
+        "bdF",
+        "dFA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED F",
+      "to": "PINK G",
+      "fromKey": 3,
+      "toKey": 5,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "gC",
+        "bE"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "FAC",
+        "ACE",
+        "bdF",
+        "dFA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED g",
+      "to": "GREEN E",
+      "fromKey": 4,
+      "toKey": 2,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "Gd",
+        "BF"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "gbd",
+        "GBD",
+        "BDg",
+        "Dgb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED g",
+      "to": "PINK a",
+      "fromKey": 4,
+      "toKey": 6,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "Gd",
+        "BF"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "gbd",
+        "bdF",
+        "BDg",
+        "Dgb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED G",
+      "to": "GREEN F",
+      "fromKey": 5,
+      "toKey": 3,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "aD",
+        "Cg"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "GBD",
+        "aCe",
+        "CeG",
+        "eGB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED G",
+      "to": "PINK A",
+      "fromKey": 5,
+      "toKey": 7,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "aD",
+        "Cg"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "GBD",
+        "BDg",
+        "CeG",
+        "eGB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED a",
+      "to": "GREEN g",
+      "fromKey": 6,
+      "toKey": 4,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "Ae",
+        "dG"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "aCe",
+        "AdE",
+        "dEa",
+        "EaC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED a",
+      "to": "PINK b",
+      "fromKey": 6,
+      "toKey": 8,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "Ae",
+        "dG"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "aCe",
+        "CeG",
+        "dEa",
+        "EaC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED A",
+      "to": "GREEN G",
+      "fromKey": 7,
+      "toKey": 5,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "bE",
+        "Da"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "AdE",
+        "bDF",
+        "DFA",
+        "FAd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED A",
+      "to": "PINK B",
+      "fromKey": 7,
+      "toKey": 9,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "bE",
+        "Da"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "AdE",
+        "dEa",
+        "DFA",
+        "FAd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED b",
+      "to": "GREEN a",
+      "fromKey": 8,
+      "toKey": 6,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "BF",
+        "eA"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "bDF",
+        "Beg",
+        "egb",
+        "gbD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED b",
+      "to": "PINK C",
+      "fromKey": 8,
+      "toKey": 10,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "BF",
+        "eA"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "bDF",
+        "DFA",
+        "egb",
+        "gbD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED B",
+      "to": "GREEN A",
+      "fromKey": 9,
+      "toKey": 7,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "Cg",
+        "Eb"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "Beg",
+        "CEG",
+        "EGB",
+        "GBe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "RED B",
+      "to": "PINK d",
+      "fromKey": 9,
+      "toKey": 11,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "Cg",
+        "Eb"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "Beg",
+        "egb",
+        "EGB",
+        "GBe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN C",
+      "to": "WHITE C",
+      "fromKey": 10,
+      "toKey": 10,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "CeG",
+        "eGb",
+        "GbD",
+        "ACe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN C",
+      "to": "BLUE D",
+      "fromKey": 10,
+      "toKey": 0,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "Eb",
+        "gC"
+      ],
+      "kept": [],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "DgA",
+        "gAC",
+        "GbD",
+        "bDg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN C",
+      "to": "RED D",
+      "fromKey": 10,
+      "toKey": 0,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "eA",
+        "Gd"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "DgA",
+        "eGb",
+        "GbD",
+        "bDg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN C",
+      "to": "PINK C",
+      "fromKey": 10,
+      "toKey": 10,
+      "out": "G",
+      "incoming": "F",
+      "step": -2,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "Cg",
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "ACe"
+      ],
+      "regrouped": [
+        "DgA",
+        "gAC",
+        "bDg"
+      ]
+    },
+    {
+      "from": "GREEN C",
+      "to": "PINK A",
+      "fromKey": 10,
+      "toKey": 7,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "CeG",
+        "DgA",
+        "gAC",
+        "ACe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN d",
+      "to": "WHITE d",
+      "fromKey": 11,
+      "toKey": 11,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "dEa",
+        "EaB",
+        "aBe",
+        "bdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN d",
+      "to": "BLUE e",
+      "fromKey": 11,
+      "toKey": 1,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "FB",
+        "Gd"
+      ],
+      "kept": [],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "eGb",
+        "Gbd",
+        "aBe",
+        "BeG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN d",
+      "to": "RED e",
+      "fromKey": 11,
+      "toKey": 1,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "Eb",
+        "aD"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "eGb",
+        "EaB",
+        "aBe",
+        "BeG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN d",
+      "to": "PINK d",
+      "fromKey": 11,
+      "toKey": 11,
+      "out": "a",
+      "incoming": "g",
+      "step": -2,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "dG",
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "bdE"
+      ],
+      "regrouped": [
+        "eGb",
+        "Gbd",
+        "BeG"
+      ]
+    },
+    {
+      "from": "GREEN d",
+      "to": "PINK b",
+      "fromKey": 11,
+      "toKey": 8,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "dEa",
+        "eGb",
+        "Gbd",
+        "bdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN D",
+      "to": "WHITE D",
+      "fromKey": 0,
+      "toKey": 0,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "DFA",
+        "FAC",
+        "ACE",
+        "BDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN D",
+      "to": "BLUE E",
+      "fromKey": 0,
+      "toKey": 2,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "gC",
+        "aD"
+      ],
+      "kept": [],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "EaB",
+        "aBD",
+        "ACE",
+        "CEa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN D",
+      "to": "RED E",
+      "fromKey": 0,
+      "toKey": 2,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "FB",
+        "Ae"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "EaB",
+        "FAC",
+        "ACE",
+        "CEa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN D",
+      "to": "PINK D",
+      "fromKey": 0,
+      "toKey": 0,
+      "out": "A",
+      "incoming": "G",
+      "step": -2,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "Da",
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "BDF"
+      ],
+      "regrouped": [
+        "EaB",
+        "aBD",
+        "CEa"
+      ]
+    },
+    {
+      "from": "GREEN D",
+      "to": "PINK B",
+      "fromKey": 0,
+      "toKey": 9,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "DFA",
+        "EaB",
+        "aBD",
+        "BDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN e",
+      "to": "WHITE e",
+      "fromKey": 1,
+      "toKey": 1,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "egb",
+        "gbd",
+        "bdF",
+        "Ceg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN e",
+      "to": "BLUE F",
+      "fromKey": 1,
+      "toKey": 3,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "Gd",
+        "Ae"
+      ],
+      "kept": [],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "FAC",
+        "ACe",
+        "bdF",
+        "dFA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN e",
+      "to": "RED F",
+      "fromKey": 1,
+      "toKey": 3,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "gC",
+        "bE"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "FAC",
+        "gbd",
+        "bdF",
+        "dFA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN e",
+      "to": "PINK C",
+      "fromKey": 1,
+      "toKey": 10,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "egb",
+        "FAC",
+        "ACe",
+        "Ceg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN e",
+      "to": "PINK e",
+      "fromKey": 1,
+      "toKey": 1,
+      "out": "b",
+      "incoming": "a",
+      "step": -2,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "eA",
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "Ceg"
+      ],
+      "regrouped": [
+        "FAC",
+        "ACe",
+        "dFA"
+      ]
+    },
+    {
+      "from": "GREEN E",
+      "to": "WHITE E",
+      "fromKey": 2,
+      "toKey": 2,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "EGB",
+        "GBD",
+        "BDg",
+        "dEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN E",
+      "to": "BLUE g",
+      "fromKey": 2,
+      "toKey": 4,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "aD",
+        "bE"
+      ],
+      "kept": [],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "gbd",
+        "bdE",
+        "BDg",
+        "Dgb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN E",
+      "to": "RED g",
+      "fromKey": 2,
+      "toKey": 4,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "Gd",
+        "BF"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "gbd",
+        "GBD",
+        "BDg",
+        "Dgb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN E",
+      "to": "PINK d",
+      "fromKey": 2,
+      "toKey": 11,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "EGB",
+        "gbd",
+        "bdE",
+        "dEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN E",
+      "to": "PINK E",
+      "fromKey": 2,
+      "toKey": 2,
+      "out": "B",
+      "incoming": "A",
+      "step": -2,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Eb",
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "dEG"
+      ],
+      "regrouped": [
+        "gbd",
+        "bdE",
+        "Dgb"
+      ]
+    },
+    {
+      "from": "GREEN F",
+      "to": "WHITE F",
+      "fromKey": 3,
+      "toKey": 3,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "FaC",
+        "aCe",
+        "CeG",
+        "DFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN F",
+      "to": "BLUE G",
+      "fromKey": 3,
+      "toKey": 5,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "Ae",
+        "BF"
+      ],
+      "kept": [],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "GBD",
+        "BDF",
+        "CeG",
+        "eGB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN F",
+      "to": "RED G",
+      "fromKey": 3,
+      "toKey": 5,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "aD",
+        "Cg"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "GBD",
+        "aCe",
+        "CeG",
+        "eGB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN F",
+      "to": "PINK D",
+      "fromKey": 3,
+      "toKey": 0,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "FaC",
+        "GBD",
+        "BDF",
+        "DFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN F",
+      "to": "PINK F",
+      "fromKey": 3,
+      "toKey": 3,
+      "out": "C",
+      "incoming": "b",
+      "step": -2,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "FB",
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "DFa"
+      ],
+      "regrouped": [
+        "GBD",
+        "BDF",
+        "eGB"
+      ]
+    },
+    {
+      "from": "GREEN g",
+      "to": "WHITE g",
+      "fromKey": 4,
+      "toKey": 4,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "gAd",
+        "AdE",
+        "dEa",
+        "egA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN g",
+      "to": "BLUE a",
+      "fromKey": 4,
+      "toKey": 6,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "bE",
+        "Cg"
+      ],
+      "kept": [],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "aCe",
+        "Ceg",
+        "dEa",
+        "EaC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN g",
+      "to": "RED a",
+      "fromKey": 4,
+      "toKey": 6,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "Ae",
+        "dG"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "aCe",
+        "AdE",
+        "dEa",
+        "EaC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN g",
+      "to": "PINK e",
+      "fromKey": 4,
+      "toKey": 1,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "gAd",
+        "aCe",
+        "Ceg",
+        "egA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN g",
+      "to": "PINK g",
+      "fromKey": 4,
+      "toKey": 4,
+      "out": "d",
+      "incoming": "B",
+      "step": -2,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "gC",
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "egA"
+      ],
+      "regrouped": [
+        "aCe",
+        "Ceg",
+        "EaC"
+      ]
+    },
+    {
+      "from": "GREEN G",
+      "to": "WHITE G",
+      "fromKey": 5,
+      "toKey": 5,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "GbD",
+        "bDF",
+        "DFA",
+        "EGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN G",
+      "to": "BLUE A",
+      "fromKey": 5,
+      "toKey": 7,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "BF",
+        "dG"
+      ],
+      "kept": [],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "AdE",
+        "dEG",
+        "DFA",
+        "FAd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN G",
+      "to": "RED A",
+      "fromKey": 5,
+      "toKey": 7,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "bE",
+        "Da"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "AdE",
+        "bDF",
+        "DFA",
+        "FAd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN G",
+      "to": "PINK E",
+      "fromKey": 5,
+      "toKey": 2,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "GbD",
+        "AdE",
+        "dEG",
+        "EGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN G",
+      "to": "PINK G",
+      "fromKey": 5,
+      "toKey": 5,
+      "out": "D",
+      "incoming": "C",
+      "step": -2,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "Gd",
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "EGb"
+      ],
+      "regrouped": [
+        "AdE",
+        "dEG",
+        "FAd"
+      ]
+    },
+    {
+      "from": "GREEN a",
+      "to": "WHITE a",
+      "fromKey": 6,
+      "toKey": 6,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "aBe",
+        "Beg",
+        "egb",
+        "FaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN a",
+      "to": "BLUE b",
+      "fromKey": 6,
+      "toKey": 8,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "Cg",
+        "Da"
+      ],
+      "kept": [],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "bDF",
+        "DFa",
+        "egb",
+        "gbD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN a",
+      "to": "RED b",
+      "fromKey": 6,
+      "toKey": 8,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "BF",
+        "eA"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "bDF",
+        "Beg",
+        "egb",
+        "gbD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN a",
+      "to": "PINK F",
+      "fromKey": 6,
+      "toKey": 3,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "aBe",
+        "bDF",
+        "DFa",
+        "FaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN a",
+      "to": "PINK a",
+      "fromKey": 6,
+      "toKey": 6,
+      "out": "e",
+      "incoming": "d",
+      "step": -2,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "aD",
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "FaB"
+      ],
+      "regrouped": [
+        "bDF",
+        "DFa",
+        "gbD"
+      ]
+    },
+    {
+      "from": "GREEN A",
+      "to": "WHITE A",
+      "fromKey": 7,
+      "toKey": 7,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "ACE",
+        "CEG",
+        "EGB",
+        "gAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN A",
+      "to": "BLUE B",
+      "fromKey": 7,
+      "toKey": 9,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "dG",
+        "eA"
+      ],
+      "kept": [],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "Beg",
+        "egA",
+        "EGB",
+        "GBe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN A",
+      "to": "RED B",
+      "fromKey": 7,
+      "toKey": 9,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "Cg",
+        "Eb"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "Beg",
+        "CEG",
+        "EGB",
+        "GBe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN A",
+      "to": "PINK g",
+      "fromKey": 7,
+      "toKey": 4,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "ACE",
+        "Beg",
+        "egA",
+        "gAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN A",
+      "to": "PINK A",
+      "fromKey": 7,
+      "toKey": 7,
+      "out": "E",
+      "incoming": "D",
+      "step": -2,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Ae",
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "gAC"
+      ],
+      "regrouped": [
+        "Beg",
+        "egA",
+        "GBe"
+      ]
+    },
+    {
+      "from": "GREEN b",
+      "to": "WHITE b",
+      "fromKey": 8,
+      "toKey": 8,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "bdF",
+        "dFa",
+        "FaC",
+        "Gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN b",
+      "to": "BLUE C",
+      "fromKey": 8,
+      "toKey": 10,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "Da",
+        "Eb"
+      ],
+      "kept": [],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "CEG",
+        "EGb",
+        "FaC",
+        "aCE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN b",
+      "to": "RED C",
+      "fromKey": 8,
+      "toKey": 10,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "dG",
+        "FB"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "CEG",
+        "dFa",
+        "FaC",
+        "aCE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN b",
+      "to": "PINK G",
+      "fromKey": 8,
+      "toKey": 5,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "bdF",
+        "CEG",
+        "EGb",
+        "Gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN b",
+      "to": "PINK b",
+      "fromKey": 8,
+      "toKey": 8,
+      "out": "F",
+      "incoming": "e",
+      "step": -2,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "bE",
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "Gbd"
+      ],
+      "regrouped": [
+        "CEG",
+        "EGb",
+        "aCE"
+      ]
+    },
+    {
+      "from": "GREEN B",
+      "to": "WHITE B",
+      "fromKey": 9,
+      "toKey": 9,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "BDg",
+        "DgA",
+        "gAd",
+        "aBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN B",
+      "to": "BLUE d",
+      "fromKey": 9,
+      "toKey": 11,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "eA",
+        "FB"
+      ],
+      "kept": [],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "0111",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "dFa",
+        "FaB",
+        "gAd",
+        "AdF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN B",
+      "to": "RED d",
+      "fromKey": 9,
+      "toKey": 11,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "Da",
+        "gC"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "swapped",
+      "triads": [
+        "dFa",
+        "DgA",
+        "gAd",
+        "AdF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN B",
+      "to": "PINK a",
+      "fromKey": 9,
+      "toKey": 6,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "BDg",
+        "dFa",
+        "FaB",
+        "aBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "GREEN B",
+      "to": "PINK B",
+      "fromKey": 9,
+      "toKey": 9,
+      "out": "g",
+      "incoming": "E",
+      "step": -2,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "BF",
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "aBD"
+      ],
+      "regrouped": [
+        "dFa",
+        "FaB",
+        "AdF"
+      ]
+    },
+    {
+      "from": "PINK C",
+      "to": "WHITE C",
+      "fromKey": 10,
+      "toKey": 10,
+      "out": "g",
+      "incoming": "G",
+      "step": 1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "DFA",
+        "FAC",
+        "ACe",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK C",
+      "to": "BLUE b",
+      "fromKey": 10,
+      "toKey": 8,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "Cg",
+        "Da"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "Ceg",
+        "egb",
+        "gbD",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK C",
+      "to": "RED b",
+      "fromKey": 10,
+      "toKey": 8,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "BF",
+        "eA"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "DFA",
+        "egb",
+        "gbD",
+        "bDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK C",
+      "to": "GREEN C",
+      "fromKey": 10,
+      "toKey": 10,
+      "out": "F",
+      "incoming": "G",
+      "step": 2,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "Cg",
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "ACe"
+      ],
+      "regrouped": [
+        "Ceg",
+        "egb",
+        "gbD"
+      ]
+    },
+    {
+      "from": "PINK C",
+      "to": "GREEN e",
+      "fromKey": 10,
+      "toKey": 1,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "Cg",
+        "eA"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [
+        "Cg"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "Ceg",
+        "egb",
+        "FAC",
+        "ACe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK d",
+      "to": "WHITE d",
+      "fromKey": 11,
+      "toKey": 11,
+      "out": "G",
+      "incoming": "a",
+      "step": 1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "egb",
+        "gbd",
+        "bdE",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK d",
+      "to": "BLUE B",
+      "fromKey": 11,
+      "toKey": 9,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "dG",
+        "eA"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "dEG",
+        "EGB",
+        "GBe",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK d",
+      "to": "RED B",
+      "fromKey": 11,
+      "toKey": 9,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "Cg",
+        "Eb"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "egb",
+        "EGB",
+        "GBe",
+        "Beg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK d",
+      "to": "GREEN d",
+      "fromKey": 11,
+      "toKey": 11,
+      "out": "g",
+      "incoming": "a",
+      "step": 2,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "dG",
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "bdE"
+      ],
+      "regrouped": [
+        "dEG",
+        "EGB",
+        "GBe"
+      ]
+    },
+    {
+      "from": "PINK d",
+      "to": "GREEN E",
+      "fromKey": 11,
+      "toKey": 2,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "dG",
+        "Eb"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [
+        "dG"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "dEG",
+        "EGB",
+        "gbd",
+        "bdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK D",
+      "to": "WHITE D",
+      "fromKey": 0,
+      "toKey": 0,
+      "out": "a",
+      "incoming": "A",
+      "step": 1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "EGB",
+        "GBD",
+        "BDF",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK D",
+      "to": "BLUE C",
+      "fromKey": 0,
+      "toKey": 10,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "Da",
+        "Eb"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "DFa",
+        "FaC",
+        "aCE",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK D",
+      "to": "RED C",
+      "fromKey": 0,
+      "toKey": 10,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "dG",
+        "FB"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "EGB",
+        "FaC",
+        "aCE",
+        "CEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK D",
+      "to": "GREEN D",
+      "fromKey": 0,
+      "toKey": 0,
+      "out": "G",
+      "incoming": "A",
+      "step": 2,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "Da",
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "BDF"
+      ],
+      "regrouped": [
+        "DFa",
+        "FaC",
+        "aCE"
+      ]
+    },
+    {
+      "from": "PINK D",
+      "to": "GREEN F",
+      "fromKey": 0,
+      "toKey": 3,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "Da",
+        "FB"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [
+        "Da"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "DFa",
+        "FaC",
+        "GBD",
+        "BDF"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK e",
+      "to": "WHITE e",
+      "fromKey": 1,
+      "toKey": 1,
+      "out": "A",
+      "incoming": "b",
+      "step": 1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "FaC",
+        "aCe",
+        "Ceg",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK e",
+      "to": "BLUE d",
+      "fromKey": 1,
+      "toKey": 11,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "eA",
+        "FB"
+      ],
+      "kept": [
+        "eA"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "egA",
+        "gAd",
+        "AdF",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK e",
+      "to": "RED d",
+      "fromKey": 1,
+      "toKey": 11,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "Da",
+        "gC"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "eA"
+      ],
+      "added": [
+        "Da"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "FaC",
+        "gAd",
+        "AdF",
+        "dFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK e",
+      "to": "GREEN e",
+      "fromKey": 1,
+      "toKey": 1,
+      "out": "a",
+      "incoming": "b",
+      "step": 2,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "eA",
+        "gC"
+      ],
+      "kept": [
+        "eA",
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "Ceg"
+      ],
+      "regrouped": [
+        "egA",
+        "gAd",
+        "AdF"
+      ]
+    },
+    {
+      "from": "PINK e",
+      "to": "GREEN g",
+      "fromKey": 1,
+      "toKey": 4,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "eA",
+        "gC"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [
+        "eA"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "egA",
+        "gAd",
+        "aCe",
+        "Ceg"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK E",
+      "to": "WHITE E",
+      "fromKey": 2,
+      "toKey": 2,
+      "out": "b",
+      "incoming": "B",
+      "step": 1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "gAd",
+        "AdE",
+        "dEG",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK E",
+      "to": "BLUE D",
+      "fromKey": 2,
+      "toKey": 0,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "Eb",
+        "gC"
+      ],
+      "kept": [
+        "Eb"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "EGb",
+        "GbD",
+        "bDg",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK E",
+      "to": "RED D",
+      "fromKey": 2,
+      "toKey": 0,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "eA",
+        "Gd"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "Eb"
+      ],
+      "added": [
+        "eA"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "gAd",
+        "GbD",
+        "bDg",
+        "DgA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK E",
+      "to": "GREEN E",
+      "fromKey": 2,
+      "toKey": 2,
+      "out": "A",
+      "incoming": "B",
+      "step": 2,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "Eb",
+        "Gd"
+      ],
+      "kept": [
+        "Eb",
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "dEG"
+      ],
+      "regrouped": [
+        "EGb",
+        "GbD",
+        "bDg"
+      ]
+    },
+    {
+      "from": "PINK E",
+      "to": "GREEN G",
+      "fromKey": 2,
+      "toKey": 5,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "Eb",
+        "Gd"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [
+        "Eb"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "EGb",
+        "GbD",
+        "AdE",
+        "dEG"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK F",
+      "to": "WHITE F",
+      "fromKey": 3,
+      "toKey": 3,
+      "out": "B",
+      "incoming": "C",
+      "step": 1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "GbD",
+        "bDF",
+        "DFa",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK F",
+      "to": "BLUE e",
+      "fromKey": 3,
+      "toKey": 1,
+      "out": "D",
+      "incoming": "d",
+      "step": -1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "FB",
+        "Gd"
+      ],
+      "kept": [
+        "FB"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "FaB",
+        "aBe",
+        "BeG",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK F",
+      "to": "RED e",
+      "fromKey": 3,
+      "toKey": 1,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "Eb",
+        "aD"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "FB"
+      ],
+      "added": [
+        "Eb"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "GbD",
+        "aBe",
+        "BeG",
+        "eGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK F",
+      "to": "GREEN F",
+      "fromKey": 3,
+      "toKey": 3,
+      "out": "b",
+      "incoming": "C",
+      "step": 2,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "FB",
+        "aD"
+      ],
+      "kept": [
+        "FB",
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "DFa"
+      ],
+      "regrouped": [
+        "FaB",
+        "aBe",
+        "BeG"
+      ]
+    },
+    {
+      "from": "PINK F",
+      "to": "GREEN a",
+      "fromKey": 3,
+      "toKey": 6,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "FB",
+        "aD"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [
+        "FB"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "FaB",
+        "aBe",
+        "bDF",
+        "DFa"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK g",
+      "to": "WHITE g",
+      "fromKey": 4,
+      "toKey": 4,
+      "out": "C",
+      "incoming": "d",
+      "step": 1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "aBe",
+        "Beg",
+        "egA",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK g",
+      "to": "BLUE E",
+      "fromKey": 4,
+      "toKey": 2,
+      "out": "e",
+      "incoming": "D",
+      "step": -1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "gC",
+        "aD"
+      ],
+      "kept": [
+        "gC"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "gAC",
+        "ACE",
+        "CEa",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK g",
+      "to": "RED E",
+      "fromKey": 4,
+      "toKey": 2,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "FB",
+        "Ae"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "gC"
+      ],
+      "added": [
+        "FB"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "aBe",
+        "ACE",
+        "CEa",
+        "EaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK g",
+      "to": "GREEN g",
+      "fromKey": 4,
+      "toKey": 4,
+      "out": "B",
+      "incoming": "d",
+      "step": 2,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "gC",
+        "Ae"
+      ],
+      "kept": [
+        "gC",
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "egA"
+      ],
+      "regrouped": [
+        "gAC",
+        "ACE",
+        "CEa"
+      ]
+    },
+    {
+      "from": "PINK g",
+      "to": "GREEN A",
+      "fromKey": 4,
+      "toKey": 7,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "gC",
+        "Ae"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [
+        "gC"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "gAC",
+        "ACE",
+        "Beg",
+        "egA"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK G",
+      "to": "WHITE G",
+      "fromKey": 5,
+      "toKey": 5,
+      "out": "d",
+      "incoming": "D",
+      "step": 1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "ACE",
+        "CEG",
+        "EGb",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK G",
+      "to": "BLUE F",
+      "fromKey": 5,
+      "toKey": 3,
+      "out": "E",
+      "incoming": "e",
+      "step": -1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "Gd",
+        "Ae"
+      ],
+      "kept": [
+        "Gd"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "Gbd",
+        "bdF",
+        "dFA",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK G",
+      "to": "RED F",
+      "fromKey": 5,
+      "toKey": 3,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "gC",
+        "bE"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "Gd"
+      ],
+      "added": [
+        "gC"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "ACE",
+        "bdF",
+        "dFA",
+        "FAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK G",
+      "to": "GREEN G",
+      "fromKey": 5,
+      "toKey": 5,
+      "out": "C",
+      "incoming": "D",
+      "step": 2,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "Gd",
+        "bE"
+      ],
+      "kept": [
+        "Gd",
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "EGb"
+      ],
+      "regrouped": [
+        "Gbd",
+        "bdF",
+        "dFA"
+      ]
+    },
+    {
+      "from": "PINK G",
+      "to": "GREEN b",
+      "fromKey": 5,
+      "toKey": 8,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "Gd",
+        "bE"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [
+        "Gd"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "Gbd",
+        "bdF",
+        "CEG",
+        "EGb"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK a",
+      "to": "WHITE a",
+      "fromKey": 6,
+      "toKey": 6,
+      "out": "D",
+      "incoming": "e",
+      "step": 1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "bdF",
+        "dFa",
+        "FaB",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK a",
+      "to": "BLUE g",
+      "fromKey": 6,
+      "toKey": 4,
+      "out": "F",
+      "incoming": "E",
+      "step": -1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "aD",
+        "bE"
+      ],
+      "kept": [
+        "aD"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "aBD",
+        "BDg",
+        "Dgb",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK a",
+      "to": "RED g",
+      "fromKey": 6,
+      "toKey": 4,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "Gd",
+        "BF"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "aD"
+      ],
+      "added": [
+        "Gd"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "bdF",
+        "BDg",
+        "Dgb",
+        "gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK a",
+      "to": "GREEN a",
+      "fromKey": 6,
+      "toKey": 6,
+      "out": "d",
+      "incoming": "e",
+      "step": 2,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "aD",
+        "BF"
+      ],
+      "kept": [
+        "aD",
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "FaB"
+      ],
+      "regrouped": [
+        "aBD",
+        "BDg",
+        "Dgb"
+      ]
+    },
+    {
+      "from": "PINK a",
+      "to": "GREEN B",
+      "fromKey": 6,
+      "toKey": 9,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "aD",
+        "BF"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [
+        "aD"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "aBD",
+        "BDg",
+        "dFa",
+        "FaB"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK A",
+      "to": "WHITE A",
+      "fromKey": 7,
+      "toKey": 7,
+      "out": "e",
+      "incoming": "E",
+      "step": 1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "BDg",
+        "DgA",
+        "gAC",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK A",
+      "to": "BLUE G",
+      "fromKey": 7,
+      "toKey": 5,
+      "out": "g",
+      "incoming": "F",
+      "step": -1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "Ae",
+        "BF"
+      ],
+      "kept": [
+        "Ae"
+      ],
+      "reversed": [],
+      "removed": [
+        "Cg"
+      ],
+      "added": [
+        "BF"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "ACe",
+        "CeG",
+        "eGB",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK A",
+      "to": "RED G",
+      "fromKey": 7,
+      "toKey": 5,
+      "out": "A",
+      "incoming": "a",
+      "step": -1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "aD",
+        "Cg"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [
+        "Ae"
+      ],
+      "added": [
+        "aD"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "BDg",
+        "CeG",
+        "eGB",
+        "GBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK A",
+      "to": "GREEN C",
+      "fromKey": 7,
+      "toKey": 10,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "Cg",
+        "eA"
+      ],
+      "kept": [
+        "Cg"
+      ],
+      "reversed": [
+        "Ae"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "ACe",
+        "CeG",
+        "DgA",
+        "gAC"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK A",
+      "to": "GREEN A",
+      "fromKey": 7,
+      "toKey": 7,
+      "out": "D",
+      "incoming": "E",
+      "step": 2,
+      "before": [
+        "Ae",
+        "Cg"
+      ],
+      "after": [
+        "Ae",
+        "Cg"
+      ],
+      "kept": [
+        "Ae",
+        "Cg"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "gAC"
+      ],
+      "regrouped": [
+        "ACe",
+        "CeG",
+        "eGB"
+      ]
+    },
+    {
+      "from": "PINK b",
+      "to": "WHITE b",
+      "fromKey": 8,
+      "toKey": 8,
+      "out": "E",
+      "incoming": "F",
+      "step": 1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "CeG",
+        "eGb",
+        "Gbd",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK b",
+      "to": "BLUE a",
+      "fromKey": 8,
+      "toKey": 6,
+      "out": "G",
+      "incoming": "g",
+      "step": -1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "bE",
+        "Cg"
+      ],
+      "kept": [
+        "bE"
+      ],
+      "reversed": [],
+      "removed": [
+        "dG"
+      ],
+      "added": [
+        "Cg"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "bdE",
+        "dEa",
+        "EaC",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK b",
+      "to": "RED a",
+      "fromKey": 8,
+      "toKey": 6,
+      "out": "b",
+      "incoming": "A",
+      "step": -1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "Ae",
+        "dG"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [
+        "bE"
+      ],
+      "added": [
+        "Ae"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "CeG",
+        "dEa",
+        "EaC",
+        "aCe"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK b",
+      "to": "GREEN d",
+      "fromKey": 8,
+      "toKey": 11,
+      "out": "C",
+      "incoming": "B",
+      "step": -1,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "dG",
+        "Eb"
+      ],
+      "kept": [
+        "dG"
+      ],
+      "reversed": [
+        "bE"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "bdE",
+        "dEa",
+        "eGb",
+        "Gbd"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK b",
+      "to": "GREEN b",
+      "fromKey": 8,
+      "toKey": 8,
+      "out": "e",
+      "incoming": "F",
+      "step": 2,
+      "before": [
+        "bE",
+        "dG"
+      ],
+      "after": [
+        "bE",
+        "dG"
+      ],
+      "kept": [
+        "bE",
+        "dG"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "Gbd"
+      ],
+      "regrouped": [
+        "bdE",
+        "dEa",
+        "EaC"
+      ]
+    },
+    {
+      "from": "PINK B",
+      "to": "WHITE B",
+      "fromKey": 9,
+      "toKey": 9,
+      "out": "F",
+      "incoming": "g",
+      "step": 1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [],
+      "id": "1010",
+      "effect": "remove",
+      "translation": null,
+      "triads": [
+        "dEa",
+        "EaB",
+        "aBD",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK B",
+      "to": "BLUE A",
+      "fromKey": 9,
+      "toKey": 7,
+      "out": "a",
+      "incoming": "G",
+      "step": -1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "BF",
+        "dG"
+      ],
+      "kept": [
+        "BF"
+      ],
+      "reversed": [],
+      "removed": [
+        "Da"
+      ],
+      "added": [
+        "dG"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "BDF",
+        "DFA",
+        "FAd",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK B",
+      "to": "RED A",
+      "fromKey": 9,
+      "toKey": 7,
+      "out": "B",
+      "incoming": "b",
+      "step": -1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "bE",
+        "Da"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [
+        "BF"
+      ],
+      "added": [
+        "bE"
+      ],
+      "id": "1011",
+      "effect": "replace",
+      "translation": "aligned",
+      "triads": [
+        "dEa",
+        "DFA",
+        "FAd",
+        "AdE"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK B",
+      "to": "GREEN D",
+      "fromKey": 9,
+      "toKey": 0,
+      "out": "d",
+      "incoming": "C",
+      "step": -1,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "Da",
+        "FB"
+      ],
+      "kept": [
+        "Da"
+      ],
+      "reversed": [
+        "BF"
+      ],
+      "removed": [],
+      "added": [],
+      "id": "1100",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "BDF",
+        "DFA",
+        "EaB",
+        "aBD"
+      ],
+      "regrouped": []
+    },
+    {
+      "from": "PINK B",
+      "to": "GREEN B",
+      "fromKey": 9,
+      "toKey": 9,
+      "out": "E",
+      "incoming": "g",
+      "step": 2,
+      "before": [
+        "BF",
+        "Da"
+      ],
+      "after": [
+        "BF",
+        "Da"
+      ],
+      "kept": [
+        "BF",
+        "Da"
+      ],
+      "reversed": [],
+      "removed": [],
+      "added": [],
+      "id": "2000",
+      "effect": "retain",
+      "translation": null,
+      "triads": [
+        "aBD"
+      ],
+      "regrouped": [
+        "BDF",
+        "DFA",
+        "FAd"
+      ]
+    }
+  ]
+}

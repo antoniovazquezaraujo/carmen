@@ -1,0 +1,863 @@
+{
+  "byLength": [
+    {
+      "steps": 1,
+      "endpoints": 132,
+      "routes": 132,
+      "tied": 0,
+      "split": {
+        "pitches": 0,
+        "triads": 0,
+        "oriented": 0,
+        "swaps": 0,
+        "centers": 0,
+        "inversions": 0
+      }
+    },
+    {
+      "steps": 2,
+      "endpoints": 324,
+      "routes": 468,
+      "tied": 144,
+      "split": {
+        "pitches": 0,
+        "triads": 0,
+        "oriented": 12,
+        "swaps": 0,
+        "centers": 72,
+        "inversions": 96
+      }
+    },
+    {
+      "steps": 3,
+      "endpoints": 528,
+      "routes": 1248,
+      "tied": 312,
+      "split": {
+        "pitches": 0,
+        "triads": 0,
+        "oriented": 12,
+        "swaps": 0,
+        "centers": 240,
+        "inversions": 276
+      }
+    },
+    {
+      "steps": 4,
+      "endpoints": 552,
+      "routes": 2280,
+      "tied": 456,
+      "split": {
+        "pitches": 24,
+        "triads": 0,
+        "oriented": 12,
+        "swaps": 0,
+        "centers": 324,
+        "inversions": 384
+      }
+    },
+    {
+      "steps": 5,
+      "endpoints": 228,
+      "routes": 2496,
+      "tied": 216,
+      "split": {
+        "pitches": 138,
+        "triads": 84,
+        "oriented": 12,
+        "swaps": 96,
+        "centers": 216,
+        "inversions": 216
+      }
+    },
+    {
+      "steps": 6,
+      "endpoints": 6,
+      "routes": 48,
+      "tied": 6,
+      "split": {
+        "pitches": 6,
+        "triads": 0,
+        "oriented": 0,
+        "swaps": 6,
+        "centers": 6,
+        "inversions": 6
+      }
+    }
+  ],
+  "retention": {
+    "always": 780,
+    "sometimes": 84,
+    "detours": [
+      {
+        "from": "RED C",
+        "to": "GREEN B",
+        "common": [
+          "dFa"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED C",
+        "to": "PINK d",
+        "common": [
+          "EGB"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED d",
+        "to": "GREEN C",
+        "common": [
+          "DgA"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED d",
+        "to": "PINK D",
+        "common": [
+          "FaC"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED D",
+        "to": "GREEN d",
+        "common": [
+          "eGb"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED D",
+        "to": "PINK e",
+        "common": [
+          "gAd"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED e",
+        "to": "GREEN D",
+        "common": [
+          "EaB"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED e",
+        "to": "PINK E",
+        "common": [
+          "GbD"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED E",
+        "to": "GREEN e",
+        "common": [
+          "FAC"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED E",
+        "to": "PINK F",
+        "common": [
+          "aBe"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED F",
+        "to": "GREEN E",
+        "common": [
+          "gbd"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED F",
+        "to": "PINK g",
+        "common": [
+          "ACE"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED g",
+        "to": "GREEN F",
+        "common": [
+          "GBD"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED g",
+        "to": "PINK G",
+        "common": [
+          "bdF"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED G",
+        "to": "GREEN g",
+        "common": [
+          "aCe"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED G",
+        "to": "PINK a",
+        "common": [
+          "BDg"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED a",
+        "to": "GREEN G",
+        "common": [
+          "AdE"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED a",
+        "to": "PINK A",
+        "common": [
+          "CeG"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED A",
+        "to": "GREEN a",
+        "common": [
+          "bDF"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED A",
+        "to": "PINK b",
+        "common": [
+          "dEa"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED b",
+        "to": "GREEN A",
+        "common": [
+          "Beg"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED b",
+        "to": "PINK B",
+        "common": [
+          "DFA"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED B",
+        "to": "GREEN b",
+        "common": [
+          "CEG"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      },
+      {
+        "from": "RED B",
+        "to": "PINK C",
+        "common": [
+          "egb"
+        ],
+        "shortest": 4,
+        "preserving": 6,
+        "alternatives": 6
+      }
+    ]
+  },
+  "joint": {
+    "feasible": 420,
+    "pairBlocked": 84,
+    "conflict": 36,
+    "stillBlockedWithoutOrientation": 36
+  },
+  "examples": [
+    {
+      "from": "WHITE D",
+      "to": "GREEN F",
+      "routes": [
+        {
+          "pitches": "DFGBC",
+          "triads": [
+            "GBD",
+            "BDF"
+          ],
+          "oriented": [],
+          "swaps": 2,
+          "centers": 7,
+          "inversions": [
+            [
+              "FB"
+            ],
+            [
+              "BF"
+            ]
+          ],
+          "stages": [
+            {
+              "scale": "WHITE D",
+              "swap": "—",
+              "pairs": [
+                "FB"
+              ],
+              "distances": {
+                "GBD": [
+                  4
+                ],
+                "BDF": [
+                  2
+                ]
+              }
+            },
+            {
+              "scale": "BLUE G",
+              "swap": "E → e",
+              "pairs": [
+                "Ae",
+                "BF"
+              ],
+              "distances": {
+                "GBD": [
+                  10,
+                  4
+                ],
+                "BDF": [
+                  8,
+                  2
+                ]
+              }
+            },
+            {
+              "scale": "GREEN F",
+              "swap": "A → a",
+              "pairs": [
+                "FB",
+                "aD"
+              ],
+              "distances": {
+                "GBD": [
+                  4,
+                  6
+                ],
+                "BDF": [
+                  2,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "pitches": "DFGBC",
+          "triads": [
+            "GBD",
+            "BDF"
+          ],
+          "oriented": [
+            "FB"
+          ],
+          "swaps": 2,
+          "centers": 3,
+          "inversions": [
+            [],
+            [
+              "Da"
+            ]
+          ],
+          "stages": [
+            {
+              "scale": "WHITE D",
+              "swap": "—",
+              "pairs": [
+                "FB"
+              ],
+              "distances": {
+                "GBD": [
+                  4
+                ],
+                "BDF": [
+                  2
+                ]
+              }
+            },
+            {
+              "scale": "PINK D",
+              "swap": "A → a",
+              "pairs": [
+                "Da",
+                "FB"
+              ],
+              "distances": {
+                "GBD": [
+                  6,
+                  4
+                ],
+                "BDF": [
+                  4,
+                  2
+                ]
+              }
+            },
+            {
+              "scale": "GREEN F",
+              "swap": "E → e",
+              "pairs": [
+                "FB",
+                "aD"
+              ],
+              "distances": {
+                "GBD": [
+                  4,
+                  6
+                ],
+                "BDF": [
+                  2,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": "RED E",
+      "to": "RED F",
+      "routes": [
+        {
+          "pitches": "EFAC",
+          "triads": [
+            "FAC",
+            "ACE"
+          ],
+          "oriented": [],
+          "swaps": 5,
+          "centers": 9,
+          "inversions": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "stages": [
+            {
+              "scale": "RED E",
+              "swap": "—",
+              "pairs": [
+                "FB",
+                "Ae"
+              ],
+              "distances": {
+                "FAC": [
+                  5,
+                  7
+                ],
+                "ACE": [
+                  10,
+                  5
+                ]
+              }
+            },
+            {
+              "scale": "GREEN D",
+              "swap": "e → D",
+              "pairs": [
+                "Da",
+                "FB"
+              ],
+              "distances": {
+                "FAC": [
+                  10,
+                  5
+                ],
+                "ACE": [
+                  8,
+                  10
+                ]
+              }
+            },
+            {
+              "scale": "WHITE D",
+              "swap": "a → G",
+              "pairs": [
+                "FB"
+              ],
+              "distances": {
+                "FAC": [
+                  5
+                ],
+                "ACE": [
+                  10
+                ]
+              }
+            },
+            {
+              "scale": "WHITE G",
+              "swap": "B → b",
+              "pairs": [
+                "bE"
+              ],
+              "distances": {
+                "FAC": [
+                  8
+                ],
+                "ACE": [
+                  6
+                ]
+              }
+            },
+            {
+              "scale": "PINK G",
+              "swap": "D → d",
+              "pairs": [
+                "Gd",
+                "bE"
+              ],
+              "distances": {
+                "FAC": [
+                  10,
+                  8
+                ],
+                "ACE": [
+                  8,
+                  6
+                ]
+              }
+            },
+            {
+              "scale": "RED F",
+              "swap": "G → g",
+              "pairs": [
+                "gC",
+                "bE"
+              ],
+              "distances": {
+                "FAC": [
+                  6,
+                  8
+                ],
+                "ACE": [
+                  4,
+                  6
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "pitches": "AC",
+          "triads": [],
+          "oriented": [],
+          "swaps": 7,
+          "centers": 7,
+          "inversions": [
+            [],
+            [],
+            [
+              "Ae"
+            ],
+            [],
+            []
+          ],
+          "stages": [
+            {
+              "scale": "RED E",
+              "swap": "—",
+              "pairs": [
+                "FB",
+                "Ae"
+              ],
+              "distances": {
+                "FAC": [
+                  5,
+                  7
+                ],
+                "ACE": [
+                  10,
+                  5
+                ]
+              }
+            },
+            {
+              "scale": "PINK g",
+              "swap": "F → g",
+              "pairs": [
+                "gC",
+                "Ae"
+              ],
+              "distances": {
+                "FAC": null,
+                "ACE": [
+                  7,
+                  5
+                ]
+              }
+            },
+            {
+              "scale": "GREEN g",
+              "swap": "B → d",
+              "pairs": [
+                "gC",
+                "Ae"
+              ],
+              "distances": {
+                "FAC": null,
+                "ACE": null
+              }
+            },
+            {
+              "scale": "PINK e",
+              "swap": "E → F",
+              "pairs": [
+                "eA",
+                "gC"
+              ],
+              "distances": {
+                "FAC": null,
+                "ACE": null
+              }
+            },
+            {
+              "scale": "GREEN e",
+              "swap": "a → b",
+              "pairs": [
+                "eA",
+                "gC"
+              ],
+              "distances": {
+                "FAC": [
+                  4,
+                  6
+                ],
+                "ACE": null
+              }
+            },
+            {
+              "scale": "RED F",
+              "swap": "e → E",
+              "pairs": [
+                "gC",
+                "bE"
+              ],
+              "distances": {
+                "FAC": [
+                  6,
+                  8
+                ],
+                "ACE": [
+                  4,
+                  6
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": "WHITE D",
+      "to": "BLUE D",
+      "routes": [
+        {
+          "pitches": "DEGAC",
+          "triads": [
+            "ACE",
+            "CEG"
+          ],
+          "oriented": [],
+          "swaps": 2,
+          "centers": 10,
+          "inversions": [
+            [],
+            [
+              "bE"
+            ]
+          ],
+          "stages": [
+            {
+              "scale": "WHITE D",
+              "swap": "—",
+              "pairs": [
+                "FB"
+              ],
+              "distances": {
+                "ACE": [
+                  10
+                ],
+                "CEG": [
+                  8
+                ]
+              }
+            },
+            {
+              "scale": "WHITE G",
+              "swap": "B → b",
+              "pairs": [
+                "bE"
+              ],
+              "distances": {
+                "ACE": [
+                  6
+                ],
+                "CEG": [
+                  4
+                ]
+              }
+            },
+            {
+              "scale": "BLUE D",
+              "swap": "F → g",
+              "pairs": [
+                "Eb",
+                "gC"
+              ],
+              "distances": {
+                "ACE": [
+                  6,
+                  7
+                ],
+                "CEG": [
+                  4,
+                  5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "pitches": "DEGAC",
+          "triads": [
+            "ACE",
+            "CEG"
+          ],
+          "oriented": [],
+          "swaps": 2,
+          "centers": 10,
+          "inversions": [
+            [],
+            [
+              "Cg"
+            ]
+          ],
+          "stages": [
+            {
+              "scale": "WHITE D",
+              "swap": "—",
+              "pairs": [
+                "FB"
+              ],
+              "distances": {
+                "ACE": [
+                  10
+                ],
+                "CEG": [
+                  8
+                ]
+              }
+            },
+            {
+              "scale": "WHITE A",
+              "swap": "F → g",
+              "pairs": [
+                "Cg"
+              ],
+              "distances": {
+                "ACE": [
+                  7
+                ],
+                "CEG": [
+                  5
+                ]
+              }
+            },
+            {
+              "scale": "BLUE D",
+              "swap": "B → b",
+              "pairs": [
+                "Eb",
+                "gC"
+              ],
+              "distances": {
+                "ACE": [
+                  6,
+                  7
+                ],
+                "CEG": [
+                  4,
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
