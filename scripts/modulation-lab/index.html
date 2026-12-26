@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modulación · Carmen</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/lab.css">
+  <script type="module" src="/main.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true">
+    <path d="M5 24 19 10l14 14M5 14l14 14 14-14" stroke="currentColor" fill="none" stroke-width="2"/>
+    <circle cx="5" cy="24" r="4"/><circle cx="19" cy="10" r="4"/><circle cx="33" cy="24" r="4"/>
+  </svg>Carmen</div>
+  <h1>Laboratorio de modulación</h1>
+  <div class="sound">
+    <label>Timbre<select id="tone"><option value="triangle">Triangular</option><option value="sine">Senoidal</option><option value="sawtooth">Sierra</option></select></label>
+    <label>Octava<select id="octave"><option value="-2">−2</option><option value="-1">−1</option><option selected>0</option><option value="1">+1</option><option value="2">+2</option></select></label>
+    <label>Volumen<input type="range" min="0" max="100" value="48" id="volume"></label>
+    <button id="stop" type="button">■ Silencio <kbd>Esc</kbd></button>
+  </div>
+</header>
+<main>
+  <aside class="card">
+    <h2>Configurar ruta</h2>
+    <form id="config">
+      <fieldset><legend>Origen</legend><div class="scale"><select id="from" aria-label="Familia de origen"></select><select id="fromKey" aria-label="Centro de origen"></select></div></fieldset>
+      <fieldset><legend>Destino</legend><div class="scale"><select id="to" aria-label="Familia de destino"></select><select id="toKey" aria-label="Centro de destino"></select></div></fieldset>
+      <label>Procedimiento<select id="mode">
+        <option value="shortest">Sustituciones mínimas</option>
+        <option value="exact">Número de pasos</option>
+        <option value="direct">Cambio directo</option>
+      </select></label>
+      <label hidden id="length">Pasos sin repetir escalas<select id="steps"></select></label>
+      <label class="tick"><input id="semitone" type="checkbox">Solo semitonos</label>
+      <hr>
+      <h3>Conservar</h3>
+      <div class="scale">
+        <label>Tritono<select id="pair"></select></label>
+        <label>Tríada<select id="triad"></select></label>
+      </div>
+      <label class="tick"><input type="checkbox" id="orientation" checked>Orientación del tritono</label>
+      <label class="tick"><input type="checkbox" id="fixed">Centro de la escala</label>
+      <fieldset><legend>Notas fijas</legend><div id="pitches"></div></fieldset>
+      <button class="primary" type="submit">Buscar caminos <span>→</span></button>
+      <p id="status" role="status">Cargando el catálogo…</p>
+    </form>
+    <section id="summary" hidden>
+      <hr><h3>En toda la ruta</h3>
+      <div id="held"></div>
+      <div id="travel"></div>
+    </section>
+  </aside>
+  <div class="workspace">
+    <section class="card" id="itinerary">
+      <div class="bar">
+        <h2>Recorrido</h2>
+        <div class="transport">
+          <button id="up" aria-label="Ruta anterior">↑</button>
+          <output id="route"></output>
+          <button id="down" aria-label="Ruta siguiente">↓</button>
+          <button id="listen" title="Toca cada escala de grave a agudo en el mismo registro">▶ Escuchar ruta</button>
+        </div>
+      </div>
+      <div id="frames"></div>
+      <div class="bar footer">
+        <div id="change"></div>
+        <div class="transport">
+          <button id="back" aria-label="Paso anterior">←</button>
+          <output id="position"></output>
+          <button id="next" aria-label="Paso siguiente">→</button>
+        </div>
+      </div>
+    </section>
+    <section class="card" id="instrument">
+      <div class="bar">
+        <h2 id="active">Teclado</h2>
+        <div class="transport">
+          <select id="follow" aria-label="Al cambiar de escala">
+            <option value="pitch">Mantener alturas</option>
+            <option value="degree">Mantener grados</option>
+          </select>
+          <button id="pedal" title="Pulsa para fijar el pedal o mantén la barra espaciadora" aria-pressed="false">Pedal <kbd>Espacio</kbd></button>
+        </div>
+      </div>
+      <div id="keyboard"></div>
+      <div class="hints"><span><kbd>Shift</kbd> +1 octava</span><span>← → paso · ↑ ↓ ruta</span><span>El grado 0 es el centro.</span></div>
+    </section>
+    <section class="card" id="analysis">
+      <div><h3>Última tecla</h3><div id="last"></div></div>
+      <div><h3>Distancia a tritonos</h3><div id="distances"></div></div>
+      <div><h3>Medias de distancia</h3><div id="means"></div></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

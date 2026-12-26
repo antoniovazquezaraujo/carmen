@@ -125,6 +125,13 @@ Edit it in the GUI, in the advanced text view (`.mr` button) or with any editor;
 
 The bundled [Manrope](src/assets/fonts/manrope-OFL.txt) and [Fraunces](src/assets/fonts/fraunces-OFL.txt) fonts use the SIL Open Font License 1.1.
 
+## Modulation lab
+
+Run `npm run lab:modulation` with Node 22 after installing dependencies.
+Open <http://127.0.0.1:4401/> to play the 60 seven-note scales, filter
+routes and compare sustained pitches with sustained degrees. Use left/right
+for steps and up/down for alternative routes. See the [walkthrough in Spanish](docs/developer/laboratorio-modulacion.md).
+
 ## Compact view research
 
 See the [research catalogue](research/README.md) for study reports and reproduction steps.
