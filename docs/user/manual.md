@@ -645,6 +645,32 @@ In the editor header:
 
 ---
 
+### Local modulation lab
+
+From a checkout with Node 22 and dependencies installed, run `npm run lab:modulation`
+and open <http://127.0.0.1:4401/>. This standalone instrument has a Spanish interface.
+Use **Buscar caminos** to apply filters and **Escuchar ruta** to hear each scale.
+Try the two default routes from WHITE D to GREEN F.
+
+| Keys | Action |
+| --- | --- |
+| Q–U, A–J, Z–M | Notes, triads and four-note stacks from degree −3 to +3 |
+| ← / → | Previous or next scale |
+| ↑ / ↓ | Previous or next route |
+| Shift / Space / Esc | Play an octave up, sustain, silence |
+
+Hold a chord while stepping. **Mantener alturas** keeps the original pitches.
+**Mantener grados** updates held notes to follow their scale degrees.
+The lab runs independently of the song editor.
+
+In **Exploración libre**, choose an origin and filter outgoing substitutions by
+tritone effect, orientation, departing pitch and material to preserve. Results
+update immediately. Select a row or press ↑/↓ to try a destination on the
+keyboard. **Escuchar** plays the candidate scale. Click **Actual** to test
+the original again. Press → to commit, ← to undo or Esc to silence and cancel
+the preview. Each accepted step updates the origin. Changing the origin manually
+starts a new history. History is local to the current page.
+
 ## 8. Saving and loading
 
 ### 8.1. Saving
