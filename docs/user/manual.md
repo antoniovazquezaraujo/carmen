@@ -676,8 +676,9 @@ In **Piloto automático**, select a planned route or the confirmed history of
 scale. Each entry shows its degree and notes. Set the tempo and choose 1, 2,
 4 or 8 bars per scale. Press **Reproducir** or Space to start or stop.
 
-The melody plays one note per beat in 4/4. Beats 1 and 3 draw from the triad.
-Beats 2 and 4 draw from the other four notes. Each two-bar block covers all
+The melody plays one note per beat in 4/4 at a constant level. Odd beats
+(1 and 3) draw from the triad. Even beats (2 and 4) draw from the other four
+notes. Each two-bar block covers all
 seven notes. Uncheck **Acompañar con la tríada** to hear the melody alone.
 **Repetir en bucle** repeats the entire sequence. Stop to edit a triad and
 replay with the same random choices, or press **Nueva variación** to redraw.

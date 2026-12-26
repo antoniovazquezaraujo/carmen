@@ -14,7 +14,7 @@ export function createPilot({ synth, unlock, title, diagram }) {
 
   function showStep(step) {
     const node = path[step];
-    const { strong, weak } = parts(node, columns[step]);
+    const { triad, others } = parts(node, columns[step]);
     program.querySelector('[aria-current]')?.removeAttribute('aria-current');
     const row = program.children[step];
     row.setAttribute('aria-current', 'step');
@@ -25,8 +25,8 @@ export function createPilot({ synth, unlock, title, diagram }) {
     $('pilotPosition').textContent = 'Paso ' + (step + 1) + ' / ' + path.length;
     $('pilotTitle').textContent = title(node) + ' · Grado ' + degrees[columns[step]];
     $('pilotFrame').innerHTML = diagram(node);
-    $('strong').textContent = pitches(strong);
-    $('weak').textContent = pitches(weak);
+    $('oddNotes').textContent = pitches(triad);
+    $('evenNotes').textContent = pitches(others);
     $('melody').textContent = '–';
     $('barNumber').textContent = '4/4';
   }
@@ -90,7 +90,7 @@ export function createPilot({ synth, unlock, title, diagram }) {
       const row = document.createElement('label');
       const select = document.createElement('select');
       for (const [col, degree] of degrees.entries()) {
-        select.add(new Option(degree + '  ·  ' + pitches(parts(node, col).strong), col));
+        select.add(new Option(degree + '  ·  ' + pitches(parts(node, col).triad), col));
       }
       select.value = columns[i];
       select.onchange = () => {

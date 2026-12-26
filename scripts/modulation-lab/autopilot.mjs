@@ -3,16 +3,16 @@ import { chord, names } from './instrument.mjs';
 // Keep the melody in a common register across changes of center.
 export function parts(node, column, octave = 0) {
   const bass = chord(node, column, 3, octave - 1);
-  const strong = bass.map(m => 72 + m % 12 + octave * 12);
+  const triad = bass.map(m => 72 + m % 12 + octave * 12);
   const scale = [...node.pitches].map(p => 72 + names.indexOf(p) + octave * 12);
-  return { bass, strong, weak: scale.filter(m => !strong.includes(m)) };
+  return { bass, triad, others: scale.filter(m => !triad.includes(m)) };
 }
 
 // Draw indices so replaying the rhythm with another triad preserves the draw order.
 export function pattern(bars, random = Math.random) {
   const bags = [[], []];
   return Array.from({ length: bars * 4 }, (_, i) => {
-    // The fourth strong beat is a free repeat. Both bags then start empty again.
+    // Beat 7 of each eight-beat block repeats a random triad note. Both bags then start empty again.
     if (i % 8 === 6) return Math.floor(random() * 3);
     const bag = bags[i % 2];
     if (!bag.length) bag.push(...(i % 2 ? [0, 1, 2, 3] : [0, 1, 2]));
@@ -60,11 +60,13 @@ export function play(synth, steps, { bpm, loop, backing, onBeat, onEnd }) {
     if (next > now + 0.09) return;
     // Resume in time after a stalled main thread without playing a burst of notes.
     next = Math.max(next, now);
-    const { bass, strong, weak, order } = steps[step];
+    const { bass, triad, others, order } = steps[step];
     const beat = index % 4;
-    const midi = (beat % 2 ? weak : strong)[order[index]];
+    const beatNumber = index + 1;
+    const pool = beatNumber % 2 === 1 ? triad : others;
+    const midi = pool[order[index]];
     if (backing && !beat) for (const n of bass) sound(n, 0.48, 3.8);
-    sound(midi, [1, 0.65, 0.88, 0.65][beat], 0.8);
+    sound(midi, 0.8, 0.8);
     pending = { time: next, step, beat, bar: Math.floor(index / 4), midi };
     next += period;
     if (++index === order.length) {

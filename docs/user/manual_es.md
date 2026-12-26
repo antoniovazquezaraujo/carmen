@@ -679,8 +679,9 @@ inicial. Cada opción muestra el grado y sus notas. Ajusta el tempo y elige
 1, 2, 4 u 8 compases por escala. Pulsa **Reproducir** o Espacio para empezar
 o detener la reproducción.
 
-La melodía toca una nota por tiempo en 4/4. En el 1 y el 3 elige una nota
-de la tríada y en el 2 y el 4, una de las otras cuatro. Cada bloque de dos
+La melodía toca una nota por tiempo en 4/4 con la misma intensidad. En los
+tiempos impares (1 y 3) elige una nota de la tríada y en los pares (2 y 4),
+una de las otras cuatro. Cada bloque de dos
 compases recorre las siete notas. Desmarca **Acompañar con la tríada** para
 oír la melodía sola. **Repetir en bucle** repite el recorrido completo.
 Detén la reproducción y cambia una tríada para comparar con el mismo sorteo

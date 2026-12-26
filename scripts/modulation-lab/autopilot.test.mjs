@@ -11,11 +11,11 @@ test('every scale and degree splits into the selected triad and the four remaini
     for (let column = 0; column < 7; column++) {
       const expected = node.triads[(column + 4) % 7];
       for (const octave of [-2, 0, 2]) {
-        const { bass, strong, weak } = parts(node, column, octave);
+        const { bass, triad, others } = parts(node, column, octave);
         assert.equal(bass.map(pitch).join(''), expected);
-        assert.equal(strong.map(pitch).join(''), expected);
-        assert.equal(weak.map(pitch).join(''), [...node.pitches].filter(p => !expected.includes(p)).join(''));
-        assert.ok(Math.max(...bass) < Math.min(...strong, ...weak));
+        assert.equal(triad.map(pitch).join(''), expected);
+        assert.equal(others.map(pitch).join(''), [...node.pitches].filter(p => !expected.includes(p)).join(''));
+        assert.ok(Math.max(...bass) < Math.min(...triad, ...others));
       }
     }
   }
@@ -75,10 +75,21 @@ test('two visits to one scale play different programmed triads on a continuous c
       assert.equal(b.step, i);
       assert.equal(b.beat, j);
       assert.equal(b.midi, attacks[j + 3].midi);
-      assert.ok((j % 2 ? step.weak : step.strong).includes(b.midi));
+      assert.ok((j % 2 ? step.others : step.triad).includes(b.midi));
       assert.ok(Math.abs(b.time - beats[0].time - (4 * i + j) / 2) < 1e-8);
     }
   }
+});
+
+test('odd beats use triad notes and even beats use the complement at equal intensity', t => {
+  const { synth, starts, advance } = clock(t);
+  const step = { ...steps[0], order: pattern(2, () => 0.5) };
+  play(synth, [step], { bpm: 120, backing: false, onBeat() {}, onEnd() {} });
+  advance(4200);
+  const chordPitches = step.bass.map(pitch);
+  assert.deepEqual(starts.map(v => chordPitches.includes(pitch(v.midi))),
+    [true, false, true, false, true, false, true, false]);
+  assert.equal(new Set(starts.map(v => v.level)).size, 1);
 });
 
 test('melody-only loop replays the same variation and stops queued attacks', t => {
